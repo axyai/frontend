@@ -1,0 +1,633 @@
+@import "tailwindcss";
+/* @thry/ui: its palettes, tokens, shared classes, keyframes, and the corners and glass every surface reads. It turns Tailwind's literal palette off; every color in the app is one of the kit's tokens. Everything below is Axya's own: its typeface, its two palettes' values, the tokens and rules of its own parts, and the keyframes they and the kit's header menu run. */
+@import "@thry/ui/styles.css";
+
+/* Inter, Axya's interface face (app/layout.tsx loads it as --font-inter), in place of the kit's Proxima Nova. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Axya's palettes. Axya offers two of the kit's palettes, Dark and Light (components/theme/ThemeModeSwitch.tsx), in its own values, written here over the kit's blocks of the same names: its primary is the ink rather than a hue, its secondary a violet, and every other token within a step of the kit's. Each block sets only what Axya changes; every token it leaves out is the kit's. */
+:root,
+:root[data-theme="dark"],
+[data-palette="dark"] {
+  color-scheme: dark;
+  --background: oklch(0.15 0 none);
+  --panel: oklch(0.188 0 none);
+  --card: oklch(0.188 0 none);
+  --surface: oklch(0.238 0 none);
+  --surface-hover: oklch(0.278 0 none);
+  --foreground: oklch(0.972 0 none);
+  --muted-foreground: oklch(0.725 0 none);
+  --line: oklch(0.312 0 none);
+  --focus: oklch(0.86 0 none);
+  /* Axya's primary is ink, not a hue: a near-white here, with dark text on it. Every other value matches TeXeR's palette. */
+  --accent: oklch(0.958 0 none);
+  --on-accent: oklch(0.15 0 none);
+  --secondary: oklch(0.72 0.12 290);
+  --on-secondary: oklch(0.16 0 none);
+  --success: oklch(0.76 0.15 154);
+  --warning: oklch(0.82 0.14 80);
+  --danger: oklch(0.72 0.165 26);
+  --control-highlight: rgb(255 255 255 / 0.1);
+  --control-shadow: rgb(0 0 0 / 0.42);
+  --overlay: rgb(0 0 0 / 0.62);
+  --selection: oklch(0.42 0 none);
+  --selection-foreground: var(--foreground);
+  --scrollbar: oklch(0.36 0 none);
+  --hue-gray: oklch(0.74 0 none);
+  --hue-red: oklch(0.73 0.16 24);
+  --hue-orange: oklch(0.77 0.15 52);
+  --hue-amber: oklch(0.83 0.14 84);
+  --hue-green: oklch(0.77 0.15 150);
+  --hue-teal: oklch(0.79 0.11 188);
+  --hue-blue: oklch(0.74 0.12 248);
+  --hue-indigo: oklch(0.7 0.15 280);
+  --hue-purple: oklch(0.73 0.16 308);
+  --hue-pink: oklch(0.76 0.15 352);
+  --auth-shader-base: var(--background);
+  --auth-shader-mid: color-mix(in oklch, var(--panel) 70%, var(--hue-purple) 30%);
+  --auth-shader-tone: color-mix(in oklch, var(--accent) 65%, var(--background));
+  --auth-shader-light: color-mix(in oklch, var(--foreground) 55%, var(--accent));
+}
+/* Light: the mirror of Dark. A near-white page under light gray panes and cards, controls a step grayer, and the primary ink. */
+:root[data-theme="light"],
+[data-palette="light"] {
+  color-scheme: light;
+  --background: oklch(0.99 0 none);
+  --panel: oklch(0.967 0 none);
+  --card: oklch(0.967 0 none);
+  --surface: oklch(0.94 0 none);
+  --surface-hover: oklch(0.915 0 none);
+  --foreground: oklch(0.17 0 none);
+  --muted-foreground: oklch(0.48 0 none);
+  --line: oklch(0.875 0 none);
+  --focus: oklch(0.3 0 none);
+  /* Axya's primary is ink, not a hue: the dark ground here, with white text on it. Every other value matches TeXeR's palette. */
+  --accent: oklch(0.15 0 none);
+  --on-accent: oklch(0.958 0 none);
+  --secondary: oklch(0.5 0.17 290);
+  --on-secondary: oklch(1 0 none);
+  --success: oklch(0.51 0.13 152);
+  --warning: oklch(0.6 0.13 72);
+  --danger: oklch(0.52 0.18 27);
+  --control-highlight: rgb(255 255 255 / 0.95);
+  --control-shadow: rgb(0 0 0 / 0.11);
+  --overlay: rgb(0 0 0 / 0.5);
+  --selection: oklch(0.86 0 none);
+  --selection-foreground: var(--foreground);
+  --scrollbar: oklch(0.8 0 none);
+  --hue-gray: oklch(0.5 0 none);
+  --hue-red: oklch(0.54 0.19 25);
+  --hue-orange: oklch(0.6 0.16 50);
+  --hue-amber: oklch(0.6 0.14 78);
+  --hue-green: oklch(0.54 0.15 150);
+  --hue-teal: oklch(0.54 0.1 192);
+  --hue-blue: oklch(0.52 0.16 252);
+  --hue-indigo: oklch(0.5 0.18 280);
+  --hue-purple: oklch(0.53 0.19 308);
+  --hue-pink: oklch(0.57 0.19 352);
+  --auth-shader-base: var(--background);
+  --auth-shader-mid: color-mix(in oklch, var(--panel) 70%, var(--hue-purple) 30%);
+  --auth-shader-tone: color-mix(in oklch, var(--accent) 65%, var(--background));
+  --auth-shader-light: color-mix(in oklch, var(--foreground) 55%, var(--accent));
+}
+
+/* Code tokens, shared by the code editor, CodeSnippet, Markdown's code, the diff, and the Terminal: the Thry editor theme, the one TeXeR's editor uses (Thry/theme: src/tokens.css and the roles in its palette.json), read against this palette's named hues. Each token kind takes the Thry role that colors it there: keywords, functions, and properties the command color; types and tags the name color; attributes the reference color; strings the string color; numbers and constants the math color; variables the math text; operators the operator color; punctuation the bracket color; comments muted and italic. The light mode deepens each hue toward the ink by Thry's own amounts, so small code text holds on a pale ground. */
+:root {
+  --thry-command: var(--hue-blue);
+  --thry-structure: var(--hue-purple);
+  --thry-name: var(--hue-teal);
+  --thry-reference: var(--hue-pink);
+  --thry-citation: var(--hue-green);
+  --thry-math: var(--hue-orange);
+  --thry-math-text: color-mix(in oklch, var(--hue-orange) 62%, var(--foreground));
+  --thry-operator: var(--hue-amber);
+  --thry-string: var(--hue-green);
+  --thry-comment: var(--muted-foreground);
+  --thry-bracket: color-mix(in oklch, var(--foreground) 45%, var(--muted-foreground));
+}
+:root[data-mode="light"],
+[data-palette="light"] {
+  --thry-command: color-mix(in oklch, var(--hue-blue) 78%, var(--foreground));
+  --thry-structure: color-mix(in oklch, var(--hue-purple) 78%, var(--foreground));
+  --thry-name: color-mix(in oklch, var(--hue-teal) 72%, var(--foreground));
+  --thry-reference: color-mix(in oklch, var(--hue-pink) 76%, var(--foreground));
+  --thry-citation: color-mix(in oklch, var(--hue-green) 72%, var(--foreground));
+  --thry-math: color-mix(in oklch, var(--hue-orange) 78%, var(--foreground));
+  --thry-math-text: color-mix(in oklch, var(--hue-orange) 48%, var(--foreground));
+  --thry-operator: color-mix(in oklch, var(--hue-amber) 70%, var(--foreground));
+  --thry-string: color-mix(in oklch, var(--hue-green) 72%, var(--foreground));
+}
+.code-tok-keyword,
+.code-tok-function,
+.code-tok-property {
+  color: var(--thry-command);
+}
+.code-tok-type,
+.code-tok-tag {
+  color: var(--thry-name);
+}
+.code-tok-attribute {
+  color: var(--thry-reference);
+}
+.code-tok-string {
+  color: var(--thry-string);
+}
+.code-tok-number,
+.code-tok-constant {
+  color: var(--thry-math);
+}
+.code-tok-variable,
+.code-tok-regex {
+  color: var(--thry-math-text);
+}
+.code-tok-operator {
+  color: var(--thry-operator);
+}
+.code-tok-punctuation {
+  color: var(--thry-bracket);
+}
+.code-tok-comment {
+  color: var(--thry-comment);
+  font-style: italic;
+}
+/* The kit deepens its own token colors in the light mode with rules of its own; Axya's roles already deepen there (the light block above), so the same tokens read Axya's roles in the light mode too. */
+:root[data-mode="light"] .code-tok-keyword,
+:root[data-mode="light"] .code-tok-function {
+  color: var(--thry-command);
+}
+:root[data-mode="light"] .code-tok-type,
+:root[data-mode="light"] .code-tok-tag {
+  color: var(--thry-name);
+}
+:root[data-mode="light"] .code-tok-attribute {
+  color: var(--thry-reference);
+}
+:root[data-mode="light"] .code-tok-string {
+  color: var(--thry-string);
+}
+:root[data-mode="light"] :is(.code-tok-number, .code-tok-constant) {
+  color: var(--thry-math);
+}
+:root[data-mode="light"] :is(.code-tok-variable, .code-tok-regex) {
+  color: var(--thry-math-text);
+}
+/* Theorem blocks, ported from Thry's appearance.css: colored left rule per kind, bold type and number in the kind color, italic name. */
+:root {
+  --theorem-definition: hsl(0 60% 65%);
+  --theorem-theorem: hsl(220 70% 70%);
+  --theorem-lemma: hsl(30 60% 60%);
+  --theorem-corollary: hsl(280 50% 70%);
+  --theorem-proposition: hsl(210 60% 70%);
+  --theorem-example: hsl(175 50% 60%);
+  --theorem-remark: hsl(215 15% 65%);
+}
+/* Deep enough that the bold type reads at 4.5:1 on the light ground. */
+:root[data-mode="light"] {
+  --theorem-definition: hsl(0 70% 43%);
+  --theorem-theorem: hsl(220 70% 45%);
+  --theorem-lemma: hsl(30 75% 33%);
+  --theorem-corollary: hsl(280 50% 44%);
+  --theorem-proposition: hsl(210 60% 40%);
+  --theorem-example: hsl(175 60% 27%);
+  --theorem-remark: hsl(215 15% 40%);
+}
+/* Axya's six highlight colors (the PDF reader's marks, the onboarding discs), the same light tints in every palette; the kit's own find-in-page flash reads --highlight-yellow too. */
+:root {
+  --highlight-yellow: oklch(88.5% 0.108 95.2);
+  --highlight-green: oklch(78.4% 0.138 164.5);
+  --highlight-blue: oklch(76.1% 0.098 244.9);
+  --highlight-red: oklch(73.1% 0.145 25.3);
+  --highlight-purple: oklch(76.3% 0.127 302.7);
+  --highlight-orange: oklch(76.9% 0.145 47.5);
+  /* Ink on a highlight tint (the onboarding discs' letters): the tints are the same light colors in every palette, so one dark value serves all six. */
+  --on-highlight: oklch(20% 0 0);
+}
+/* Display math sits in a bordered plate of the panel's tone, at the card radius. */
+.math-block {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+/* An inline link in running text: the accent, underlined. */
+.link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The dock holds the progress card between the list and the profile footer; no background of its own, so it sits on whatever the pane is. */
+.dock-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tray);
+  background: var(--background);
+  /* Both shadows fall along the key light (the soft one 8px down at the default angle). */
+  box-shadow:
+    var(--lit-drop),
+    calc(var(--light-x) * 8) calc(var(--light-y) * 8) 24px -8px var(--control-shadow);
+}
+.workspace[data-floating="true"] > .sidebar .dock-card {
+  background: var(--background);
+}
+.dock-glyph {
+  border-radius: 9999px;
+  background: var(--surface);
+  color: var(--muted-foreground);
+}
+.dock-card-button {
+  color: var(--foreground);
+  cursor: pointer;
+  transition:
+    border-color var(--motion-control-duration),
+    background-color var(--motion-control-duration);
+}
+.dock-card-button:hover {
+  border-color: color-mix(in oklch, var(--line), var(--foreground) 20%);
+}
+/* The LaTeX editor's palettes, keyed by the data-editor-theme LatexEditor sets on its root. The default, "Match app theme", is the palette's own: its ground and ink, and the named hues each palette tunes for its own ground, so the source reads right in all six. The named themes below are third-party code themes a reader picks on purpose, kept at their published values like the paper fixtures. */
+[data-editor-theme] {
+  --code-bg: var(--background);
+  --code-fg: var(--foreground);
+  --code-gutter: var(--muted-foreground);
+  --code-comment: var(--muted-foreground);
+  --code-command: var(--hue-blue);
+  --code-math: var(--hue-amber);
+  --code-brace: var(--hue-purple);
+  --code-bracket: var(--hue-teal);
+}
+/* On the light palettes the hues lean a fifth toward the ink so the source clears AA on the ground; only the app theme, never a named one. */
+:root[data-mode="light"] [data-editor-theme="app"] {
+  --code-command: color-mix(in oklch, var(--hue-blue) 80%, var(--foreground));
+  --code-math: color-mix(in oklch, var(--hue-amber) 80%, var(--foreground));
+  --code-brace: color-mix(in oklch, var(--hue-purple) 80%, var(--foreground));
+  --code-bracket: color-mix(in oklch, var(--hue-teal) 80%, var(--foreground));
+}
+/* Editor themes, keyed like TeXeR's lib/editor/themes.ts. */
+[data-editor-theme="vscode-dark"] {
+  --code-bg: #1e1e1e;
+  --code-fg: #d4d4d4;
+  --code-gutter: #858585;
+  --code-comment: #6a9955;
+  --code-command: #569cd6;
+  --code-math: #ce9178;
+  --code-brace: #ffd700;
+  --code-bracket: #da70d6;
+}
+[data-editor-theme="github-dark"] {
+  --code-bg: #0d1117;
+  --code-fg: #c9d1d9;
+  --code-gutter: #6e7681;
+  --code-comment: #8b949e;
+  --code-command: #ff7b72;
+  --code-math: #a5d6ff;
+  --code-brace: #79c0ff;
+  --code-bracket: #d2a8ff;
+}
+[data-editor-theme="dracula"] {
+  --code-bg: #282a36;
+  --code-fg: #f8f8f2;
+  --code-gutter: #6272a4;
+  --code-comment: #6272a4;
+  --code-command: #ff79c6;
+  --code-math: #f1fa8c;
+  --code-brace: #bd93f9;
+  --code-bracket: #8be9fd;
+}
+[data-editor-theme="monokai"] {
+  --code-bg: #272822;
+  --code-fg: #f8f8f2;
+  --code-gutter: #90908a;
+  --code-comment: #75715e;
+  --code-command: #f92672;
+  --code-math: #e6db74;
+  --code-brace: #a6e22e;
+  --code-bracket: #66d9ef;
+}
+[data-editor-theme="tokyo-night"] {
+  --code-bg: #1a1b26;
+  --code-fg: #a9b1d6;
+  --code-gutter: #3b4261;
+  --code-comment: #565f89;
+  --code-command: #7aa2f7;
+  --code-math: #e0af68;
+  --code-brace: #bb9af7;
+  --code-bracket: #7dcfff;
+}
+[data-editor-theme="nord"] {
+  --code-bg: #2e3440;
+  --code-fg: #d8dee9;
+  --code-gutter: #4c566a;
+  --code-comment: #616e88;
+  --code-command: #81a1c1;
+  --code-math: #ebcb8b;
+  --code-brace: #b48ead;
+  --code-bracket: #88c0d0;
+}
+[data-editor-theme="vscode-light"] {
+  --code-bg: #ffffff;
+  --code-fg: #000000;
+  --code-gutter: #237893;
+  --code-comment: #008000;
+  --code-command: #0000ff;
+  --code-math: #a31515;
+  --code-brace: #0431fa;
+  --code-bracket: #7b3814;
+}
+[data-editor-theme="github-light"] {
+  --code-bg: #ffffff;
+  --code-fg: #24292f;
+  --code-gutter: #8c959f;
+  --code-comment: #6e7781;
+  --code-command: #cf222e;
+  --code-math: #0a3069;
+  --code-brace: #0550ae;
+  --code-bracket: #8250df;
+}
+[data-editor-theme="solarized-light"] {
+  --code-bg: #fdf6e3;
+  --code-fg: #657b83;
+  --code-gutter: #93a1a1;
+  --code-comment: #93a1a1;
+  --code-command: #268bd2;
+  --code-math: #b58900;
+  --code-brace: #d33682;
+  --code-bracket: #2aa198;
+}
+[data-editor-theme="quietlight"] {
+  --code-bg: #f5f5f5;
+  --code-fg: #333333;
+  --code-gutter: #6c6c6c;
+  --code-comment: #aaaaaa;
+  --code-command: #4b69c6;
+  --code-math: #448c27;
+  --code-brace: #777777;
+  --code-bracket: #7a3e9d;
+}
+/* Board sheets draw the product's background tiles (lib/canvas/backgrounds.ts): a 24 unit pitch in page units, so the ruling grows and shrinks with the page and its ink at any zoom. Grid and Graph rule the bottom and right edge of each tile (Graph a little bolder, as the product draws it), Lined the bottom edge, and Dots sit on the tile corners, drawn as four quarters so each is whole. The ink is dark on light paper and light on dark paper. */
+.board-sheet {
+  --paper-rule: rgb(0 0 0 / 0.08);
+  --paper-rule-bold: rgb(0 0 0 / 0.11);
+  --paper-dot: rgb(0 0 0 / 0.18);
+  --paper-rule-dark: rgb(255 255 255 / 0.12);
+  --paper-rule-bold-dark: rgb(255 255 255 / 0.17);
+  --paper-dot-dark: rgb(255 255 255 / 0.22);
+  --tile-x: calc(100% * 24 / 794);
+  --tile-y: calc(100% * 24 / 1123);
+  --board-accent: color-mix(in oklch, var(--accent) 72%, black);
+  --board-danger: color-mix(in oklch, var(--danger) 78%, black);
+  --board-tag: color-mix(in oklch, var(--foreground), black 82%);
+  --board-tag-text: color-mix(in oklch, var(--background), white 92%);
+}
+/* The ruler (BoardRuler.tsx) lies on the paper as a pale blue glass instrument with dark graduations, light ones on dark paper; the numbers read along their edge. */
+.board-ruler {
+  --ruler-ink: rgb(15 23 42 / 0.85);
+  --ruler-body: rgb(59 130 246 / 0.14);
+}
+.note-desk[data-dark] .board-ruler {
+  --ruler-ink: rgb(255 255 255 / 0.85);
+  --ruler-body: rgb(96 165 250 / 0.18);
+}
+/* An empty state in a pane washes the pane's own panel color behind its words (EmptyState reads --empty-ground), so the wash never shows as a darker blob on the pane. */
+.sidebar {
+  --empty-ground: var(--panel);
+}
+/* Everything in the right pane (a paper, a panel, a note) scrolls plainly: its body draws no fading edges. */
+.sidebar[data-side="right"] > .sidebar-inner > .scroll-fade > [aria-hidden="true"] {
+  display: none;
+}
+/* Axya's rail starts closed in the overlay style (components/products/axya/Shell.tsx), so its first frame, before the shell is ready, has it closed too. */
+html[data-workspace-variant="overlay"] [data-axya-shell] .workspace:not([data-ready]) > .workspace-left {
+  opacity: 0;
+  visibility: hidden;
+  translate: calc(-100% - 8px) 0;
+}
+/* Axya's site column is the kit's page column (--page-width), with gutters that grow from 24px to 32px with the page at every width. */
+.site {
+  --site-gutter: clamp(24px, 4cqi, 32px);
+}
+/* Sections rise into view once: 12px and a fade under Full, the fade alone under Reduced, nothing under Off (data-reveal is only set while motion is on). */
+.site [data-reveal] {
+  transition:
+    opacity 700ms var(--site-ease),
+    translate 700ms var(--site-ease);
+}
+.site [data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 12px;
+}
+:root[data-motion="reduced"] .site [data-reveal="hidden"] {
+  translate: none;
+}
+/* Model providers' marks in their own brand colors, for BrandMark's `paint` (components/products/Shared.tsx). These are the brands' colors, so they are literal and do not follow the theme; OpenAI's mark is monochrome and takes the page's ink. */
+.brand-paint-anthropic {
+  background: #d97757;
+}
+.brand-paint-openai {
+  background: var(--foreground);
+}
+.brand-paint-googlegemini {
+  background:
+    radial-gradient(circle at 50% 4%, #fc413d 0, transparent 42%),
+    radial-gradient(circle at 4% 50%, #ffe432 0, transparent 40%),
+    radial-gradient(circle at 50% 96%, #00b95c 0, transparent 42%),
+    #3186ff;
+}
+.brand-paint-mistralai {
+  background: linear-gradient(180deg, #ffd800 0%, #ffaf00 28%, #ff8205 52%, #fa500f 76%, #e10500 100%);
+}
+.brand-paint-deepseek {
+  background: #4d6bfe;
+}
+
+/* The marks of the places files and papers come from, in their own colors: GitHub's mark is monochrome and takes the page's ink, Drive's three arms are yellow, blue, and green, Dropbox is its blue, OneDrive's cloud runs from its light blue to its dark, and Zotero is its red. */
+.brand-paint-github {
+  background: var(--foreground);
+}
+.brand-paint-googledrive {
+  background: conic-gradient(from 0deg at 50% 62%, #ffba00 0deg 120deg, #2684fc 120deg 240deg, #00ac47 240deg 360deg);
+}
+.brand-paint-dropbox {
+  background: #0061ff;
+}
+.brand-paint-onedrive {
+  background: linear-gradient(160deg, #28a8ea 0%, #0078d4 55%, #0364b8 100%);
+}
+.brand-paint-zotero {
+  background: #cc2936;
+}
+/* The header floats over the page (SiteShell.tsx), so a section opened by its address stops clear of it. */
+#content [id] {
+  scroll-margin-top: 80px;
+}
+/* Keyframes Axya's own parts run (named in their Tailwind classes), and the four the kit's header menu (HeaderNav) names for sliding its panel between triggers, which the kit's stylesheet does not define. */
+@keyframes artifact-flow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+/* The cited passage's highlight pulses twice under Full (products/axya/HomeSections.tsx). */
+@keyframes axya-mark-pulse {
+  50% {
+    background: color-mix(in oklch, var(--hl) 85%, transparent);
+  }
+}
+/* The model picker's charge (axya/ModelPicker.tsx), inside the button's own box. One soft field: a wide, blurred gradient of accent and light that warps through the face from left to right and fades as it leaves, while the label brightens for a moment. No edges, no shapes. The outer glow ramps and settles at the same time, and the border highlight sweeps once. */
+@keyframes model-charge-warp {
+  0% {
+    background-position:
+      -90% 50%,
+      -120% 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    background-position:
+      190% 50%,
+      220% 0;
+    opacity: 0;
+  }
+}
+@keyframes model-charge-label {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  40% {
+    filter: brightness(1.6);
+  }
+}
+/* The border highlight sweeps once while the layers play. */
+@keyframes model-charge-glow {
+  0% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--charge) 25%, transparent),
+      0 0 0 color-mix(in oklch, var(--charge) 0%, transparent);
+  }
+  45% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--charge) 70%, transparent),
+      0 0 32px color-mix(in oklch, var(--charge) 65%, transparent),
+      0 0 72px color-mix(in oklch, var(--charge) 30%, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--charge) 25%, transparent),
+      0 0 14px color-mix(in oklch, var(--charge) 28%, transparent);
+  }
+}
+@keyframes model-charge-sweep {
+  0% {
+    background-position:
+      0 0,
+      100% 0;
+  }
+  100% {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+/* Onboarding flow (products/axya/OnboardingFlow.tsx): each step's stage slides in from the side it came from (--direction), which Reduced turns into a fade and Off into a swap; the step dots widen on the current step. */
+@keyframes axya-onboarding-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--direction, 1) * var(--onboarding-flip, 1) * var(--motion-distance) * 2.5));
+  }
+}
+@keyframes axya-onboarding-pop {
+  from {
+    transform: scale(0);
+  }
+}
+/* The pulse a PDF highlight plays when the reader is taken to it (axya/PdfPanel.tsx). */
+@keyframes pdf-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--hl) 70%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--hl) 0%, transparent);
+  }
+}
+/* The menu rises into place above the composer. */
+@keyframes dropdown-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* The binding outline (BoardGuides.tsx) fades in on the fade duration, opacity only, which Off zeroes. */
+@keyframes board-binding-in {
+  from {
+    opacity: 0;
+  }
+}
+/* The popover enters from the toolbar it opens beside, fades out the same way, and flips its drift with the side it lands on. */
+@keyframes tool-popover-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--tool-popover-x), var(--tool-popover-y)) scale(0.98);
+  }
+}
+@keyframes tool-popover-exit {
+  to {
+    opacity: 0;
+    transform: translate(var(--tool-popover-x), var(--tool-popover-y)) scale(0.98);
+  }
+}
+/* The recording dot's pulse, under Full motion. */
+@keyframes voice-button-pulse {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in oklch, var(--danger) 8%, transparent);
+  }
+}
+/* Moving between triggers, the panel's content slides in from one side and out toward the other; HeaderNav names which in data-motion. */
+@keyframes dropdown-from-start {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--nav-slide)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes dropdown-from-end {
+  from {
+    opacity: 0;
+    transform: translateX(var(--nav-slide));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes dropdown-to-start {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--nav-slide)));
+  }
+}
+@keyframes dropdown-to-end {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--nav-slide));
+  }
+}
