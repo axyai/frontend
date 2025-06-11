@@ -2,6 +2,7 @@
 
 import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
+import { AxyaPageError } from "@/components/products/axya/site/SitePages";
 
 /* A page that failed to render. The error is reported to Sentry when it is set up (lib/monitoring/sentry.ts); a no-op otherwise. */
 export default function PageError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -9,4 +10,5 @@ export default function PageError({ error, reset }: { error: Error & { digest?: 
   useEffect(() => {
     if (!error.digest) Sentry.captureException(error);
   }, [error]);
+  return <AxyaPageError digest={error.digest} onRetry={reset} />;
 }
