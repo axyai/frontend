@@ -11,6 +11,7 @@ import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { HomeSection, homeStage } from "@/components/products/axya/site/HomeParts";
 import { axyaSiteQuestion, axyaSiteSources, type AxyaSiteSource } from "@/lib/axya/Site";
+import { entryHref } from "@/lib/navigation";
 import { demoChatTitle } from "@/data/axya-demo";
 
 /* Sources that open on the passage: one surface split as the chat page is, the answer on one side and the reader on the other. Every claim in the answer names its paper; hovering or focusing a name reads the passage, and Open page on its card (or a source under the answer) brings that paper to the front of the reader, scrolled to the passage, which flashes as the reader's does. Each half has the same header row: the chat's title over the answer, and the open papers as tabs over the reader, with the page tools under them. Live, fed by lib/axya/Site.ts, calling nothing. */

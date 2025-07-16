@@ -8,6 +8,7 @@ import { homeStage } from "@/components/products/axya/site/HomeParts";
 import { SiteAction, useReveal } from "@/components/site/Site";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import { axyaPages, axyaSiteSources } from "@/lib/axya/Site";
+import { entryHref } from "@/lib/navigation";
 
 /* The last call before the footer: one stage across the site's column with a faint shader of its own (Light rays, falling onto the composer; the hero has Aurora), the invitation set large and centered with one short sentence, then the chat's composer as the app draws it, solid, with the two papers the page has been reading attached and a question being typed, held, and erased for the next one, as a person starts; under it Start researching and the second way in, both at the site's large size. The questions are real ones a reader of those papers might ask. The typing runs only under Full motion while the stage is in view; under Reduced and Off the first question stands still. The composer is hidden from assistive technology and out of the tab order. */
 
@@ -82,7 +83,7 @@ export function ClosingCall({ secondary = { label: "See pricing", href: axyaPage
             <SiteComposer text={text} className="bg-panel shadow-(--popover-shadow)" />
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <SiteAction size="lg">
+            <SiteAction size="lg" href={entryHref("sign-up")}>
               Start researching
               <ArrowRight aria-hidden="true" />
             </SiteAction>

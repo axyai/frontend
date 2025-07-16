@@ -9,6 +9,7 @@ import { SiteAction } from "@/components/site/Site";
 
 import { SiteWindow } from "@thry/ui/site/SiteHero";
 import { axyaPages } from "@/lib/axya/Site";
+import { entryHref } from "@/lib/navigation";
 
 /* The hero's background: Aurora, soft curtains of light, faint, fading in under the header and out above the window. Each page of the site has a look of its own (sign-in Silk, sign-up Contours). */
 const HERO_LOOK = "aurora" as const;
@@ -48,7 +49,7 @@ export function HomeHero({ className }: HomeHeroProps) {
           </h1>
           <p className="site-lede mt-7! text-[clamp(17px,1.45cqi,20px)]!">Ask about your papers. Get answers you can check.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <SiteAction size="lg">
+            <SiteAction size="lg" href={entryHref("sign-up")}>
               Start researching
               <ArrowRight aria-hidden="true" />
             </SiteAction>

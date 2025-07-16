@@ -13,6 +13,7 @@ import {
   axyaSocials,
   type AxyaSiteLink,
 } from "@/lib/axya/Site";
+import { entryHref } from "@/lib/navigation";
 import { cn } from "@thry/ui/lib/utils";
 
 /* The site's footer, on the site's column so its edges line up with every section above. The start side holds the mark, one line on what Axya is, and the ways to reach it (LinkedIn, X, the address, and the theme beside them); the end side is the site map in four columns (two on a narrow footer). Under a hairline, the copyright line: the year and the name, that the source is open (Forgejo and the GitHub mirror, each with its mark), and the two legal pages, which a reader looks for at the very foot. No newsletter and no wordmark mat. Every address comes from lib/axya/Site.ts, and through it from config/site.ts. */
@@ -131,6 +132,7 @@ export function SiteFooter({ className }: { className?: string }) {
         <div className="grid w-full min-w-0 grid-cols-1 gap-12 pt-16 pb-14 @min-[960px]/axya-footer:grid-cols-12 @min-[960px]/axya-footer:gap-8 @min-[960px]/axya-footer:pt-20 @min-[960px]/axya-footer:pb-20">
           <div className="flex min-w-0 flex-col items-start gap-5 @min-[960px]/axya-footer:col-span-4">
             <a
+              href={entryHref("axya-home")}
               aria-label="Axya home"
               className="-ms-1 inline-flex items-center gap-2 rounded-(--radius) px-1 py-0.5 text-foreground no-underline"
             >

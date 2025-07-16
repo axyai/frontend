@@ -6,6 +6,7 @@ import { Loader } from "@thry/ui/feedback/Loader";
 import { ErrorPage } from "@thry/ui/special/ErrorPage";
 import { LoadingPage } from "@thry/ui/special/SpecialPage";
 import { useEffect, useState } from "react";
+import { entryHref } from "@/lib/navigation";
 
 /* The screens Axya shows in place of a page, all on the kit's special pages so they share one frame (the Axya mark as a minimal header, a centered body, the error shader of the status behind it): the page that does not exist, the page that failed, and the load. Each offers a way forward, and none of them flashes on a fast load. */
 
@@ -21,7 +22,7 @@ export function AxyaNotFound() {
       actions={
         <>
           <SiteAction href="/">Go home</SiteAction>
-          <SiteAction variant="raised">
+          <SiteAction variant="raised" href={entryHref("docs")}>
             Read the docs
           </SiteAction>
         </>

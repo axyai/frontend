@@ -4,12 +4,14 @@ import { useEffect, useState, type ReactNode } from "react";
 import { BrandMarks } from "@/components/BrandMarks";
 import { BookOpen, CreditCard, Info, Mail, Menu, ScrollText, Sigma } from "@thry/ui/icons";
 import { Button } from "@thry/ui/buttons/Button";
+import { ProfileMenu } from "@/components/account/ProfileMenu";
 import { HeaderNav, HeaderNavList, type HeaderMenu } from "@thry/ui/navigation/HeaderNav";
 import { Drawer } from "@thry/ui/overlays/Drawer";
 import { ProductMark } from "@thry/ui/brand/ProductLogo";
 import { SiteAction } from "@/components/site/Site";
 import { ThemeToggle } from "@thry/ui/theme/ThemeToggle";
 import { axyaPages, axyaResources } from "@/lib/axya/Site";
+import { entryHref } from "@/lib/navigation";
 import { cn } from "@thry/ui/lib/utils";
 
 /* The site's header: the Axya mark and name on the start side, the menubar in the true middle (Features and Pricing, each a page; Resources, a panel of the docs, the changelog, the about and contact pages, and the source), and on the end side Sign in as a quiet text action beside Start researching, the one filled button. A visitor who is signed in sees Open Axya and their account menu instead. Below 760px of the frame's width the menubar and the actions move into a Menu sheet. Every switch is a container query on the frame, so the server's render and the browser's agree at every width and nothing moves on hydration; only the signed-in state waits for the browser, in a slot that keeps its place and fades in. */
@@ -55,17 +57,18 @@ function Actions({ signedIn, sheet = false }: { signedIn: boolean; sheet?: boole
   if (signedIn)
     return (
       <>
-        <SiteAction className={sheet ? "flex-1" : undefined}>
+        <SiteAction href={entryHref("axya-new")} className={sheet ? "flex-1" : undefined}>
           Open Axya
         </SiteAction>
+        {!sheet && <ProfileMenu product="axya" compact />}
       </>
     );
   return (
     <>
-      <SiteAction variant="quiet" className={sheet ? "flex-1" : undefined}>
+      <SiteAction variant="quiet" href={entryHref("sign-in")} className={sheet ? "flex-1" : undefined}>
         Sign in
       </SiteAction>
-      <SiteAction className={sheet ? "flex-1" : undefined}>
+      <SiteAction href={entryHref("sign-up")} className={sheet ? "flex-1" : undefined}>
         {sheet ? (
           "Start researching"
         ) : (
@@ -96,6 +99,7 @@ export function FrameHeader({ signedIn, ready, scrolled }: { signedIn: boolean; 
     >
       <div className="mx-auto grid h-16 w-full max-w-(--page-width) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-[clamp(24px,4cqi,32px)]">
         <a
+          href={entryHref("axya-home")}
           aria-label="Axya home"
           className="-ms-1.5 inline-flex items-center gap-2 justify-self-start rounded-(--radius) px-1.5 py-1 text-foreground no-underline"
         >
