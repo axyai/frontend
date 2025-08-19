@@ -7,7 +7,9 @@ import { Button } from "@thry/ui/buttons/Button";
 import { Message } from "@thry/ui/chat/Conversation";
 import { MathText } from "@thry/ui/content/Math";
 import { ColorRow } from "@thry/ui/pickers/ColorSelect";
+import { CitedReply } from "@/components/products/axya/CitedReply";
 import { PaperSheet, type PaperSheetContent } from "@/components/products/axya/site/PaperSheet";
+import type { ContextItem } from "@/lib/axya/ContextItems";
 import type { AxyaSiteSource } from "@/lib/axya/Site";
 
 /* The working pieces the students page shows, one per kind of student work, all on the fixtures below and none of them calling anything: a paper read for a seminar, marked and commented; a Fitch proof checked step by step against its rules, with the step that fails and the corrected proof; an answer whose citations open on the passage before you quote it; and a thesis project with its papers and instructions. The papers are real and cited correctly (Hawking's 1974 letter in Nature and his 1975 paper in Communications in Mathematical Physics, and Bekenstein's 1973 paper in Physical Review D); each passage paraphrases the paper's own abstract or opening. The people are historical scientists. */
@@ -98,6 +100,12 @@ export function StudentsCitedDemo() {
         <Message from="user">
           <span className="type-base">Why do black holes radiate, according to Hawking?</span>
         </Message>
+        <CitedReply
+          idPrefix="students-cited"
+          sources={sources}
+          onOpenSource={show}
+          text="Hawking showed that quantum effects make a black hole radiate as a hot body does, at a temperature set by its surface gravity [@hawking-1975]. The radiation carries mass away, the black hole grows hotter as it shrinks, and a small one should end in an explosion [@hawking-1974]."
+        />
       </div>
       <div className="min-w-0" aria-live="polite">
           <PaperSheet page={paperOf(open)} color="blue" pulse={pulse} rest={2} className="pb-6" />
@@ -107,7 +115,7 @@ export function StudentsCitedDemo() {
   );
 }
 
-const thesisFiles: any[] = [
+const thesisFiles: ContextItem[] = [
   { id: "th-1975", kind: "pdf", text: "hawking-1975.pdf", fileName: "hawking-1975.pdf", preview: "Particle creation by black holes" },
   { id: "th-1974", kind: "pdf", text: "hawking-1974.pdf", fileName: "hawking-1974.pdf", preview: "Black hole explosions?" },
   { id: "th-1973", kind: "pdf", text: "bekenstein-1973.pdf", fileName: "bekenstein-1973.pdf", preview: "Black holes and entropy" },

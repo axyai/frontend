@@ -1,4 +1,5 @@
 import type { ReferenceSource } from "@thry/ui/content/References";
+import type { ContextItem } from "@/lib/axya/ContextItems";
 
 export const demoReader = { name: "Maryam Mirzakhani", plan: "Pro plan" };
 
@@ -161,7 +162,7 @@ export const demoMap = {
 } as const;
 
 /* The marked passage as a chip for the next message, in the highlight's color. */
-export function demoPassageChip(color: string): any {
+export function demoPassageChip(color: string): ContextItem {
   return { id: "passage", kind: "pdf", text: demoReaderPage.passage, fileName: demoReaderPage.paper.file, page: 1, color, preview: demoReaderPage.passage };
 }
 

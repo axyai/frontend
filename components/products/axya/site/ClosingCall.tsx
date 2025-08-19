@@ -7,6 +7,7 @@ import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { homeStage } from "@/components/products/axya/site/HomeParts";
 import { SiteAction, useReveal } from "@/components/site/Site";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import type { ContextItem } from "@/lib/axya/ContextItems";
 import { axyaPages, axyaSiteSources } from "@/lib/axya/Site";
 import { entryHref } from "@/lib/navigation";
 
@@ -19,7 +20,7 @@ const questions = [
   "Which results extend Montgomery's pair correlation to higher correlations of zeta zeros?",
 ];
 
-const attached: any[] = axyaSiteSources.map((source) => ({ id: `cc-${source.key}`, kind: "pdf", text: source.file, fileName: source.file, preview: source.title }));
+const attached: ContextItem[] = axyaSiteSources.map((source) => ({ id: `cc-${source.key}`, kind: "pdf", text: source.file, fileName: source.file, preview: source.title }));
 
 /* Types a question, holds it, erases it, and goes on to the next, while `running`. */
 function useTypedQuestion(running: boolean) {

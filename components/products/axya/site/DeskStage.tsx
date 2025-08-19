@@ -11,6 +11,7 @@ import { Slider } from "@thry/ui/inputs/Slider";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Menu } from "@thry/ui/overlays/Menu";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import type { ContextItem } from "@/lib/axya/ContextItems";
 import { cn } from "@thry/ui/lib/utils";
 
 /* The desk beside a chat, as a visitor can try it: a graph, a note, a code panel, and a panel's history, switched from the strip in its header. The graph is a damped oscillator drawn by the plot the app's answers and panels share (GraphPlot), with the damping γ and the frequency ω on sliders, and roots and turning points found numerically by the Graph panel's own finders (lib/axya/panels/Graph.ts) and marked on the curve; the view pans by dragging and zooms with the keys or the buttons. The note is Markdown with its mathematics typeset; the code panel holds the same curve in TikZ; the history lists the graph's versions and shows any of them against the current one as a diff. Ask about this puts the open panel on the next message as a chip, as the app does. Nothing here is saved or sent. */
@@ -193,7 +194,7 @@ function HistoryView() {
 
 export function DeskStage({ className }: { className?: string }) {
   const [item, setItem] = useState<Item>("graph");
-  const [asked, setAsked] = useState<any | null>(null);
+  const [asked, setAsked] = useState<ContextItem | null>(null);
   const glyph = { graph: <ChartSpline />, note: <NotebookPen />, code: <FileCode />, history: <History /> }[item];
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-5", className)}>

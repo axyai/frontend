@@ -9,12 +9,13 @@ import { BentoGrid, BentoTile } from "@thry/ui/layout/BentoGrid";
 import { AvatarGroup } from "@thry/ui/people/Avatar";
 import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
 import { HomeSection } from "@/components/products/axya/site/HomeParts";
+import type { ContextItem } from "@/lib/axya/ContextItems";
 import { cn } from "@thry/ui/lib/utils";
 import { demoPapers, demoPeople, demoProjects, demoReaderPage, demoTyping } from "@/data/axya-demo";
 
 /* The pieces of the home page's feature bento (HomeBento, at the end of this file): each a still picture of a part of the product, built from the product's own components and the site's demo data. */
 
-const projectPapers: any[] = [demoPapers.bourgade, demoPapers.benArousBourgade].map((paper) => ({ id: paper.file, kind: "pdf", text: paper.file, fileName: paper.file, preview: paper.title }));
+const projectPapers: ContextItem[] = [demoPapers.bourgade, demoPapers.benArousBourgade].map((paper) => ({ id: paper.file, kind: "pdf", text: paper.file, fileName: paper.file, preview: paper.title }));
 
 const instructions = "Use the notation of Anderson, Guionnet, and Zeitouni. Cite the page a claim comes from, and say when an argument is a heuristic.";
 

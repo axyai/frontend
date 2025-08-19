@@ -7,10 +7,11 @@ import { Source, chatBubble } from "@thry/ui/chat/Conversation";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { TransitionPanel } from "@thry/ui/motion/TransitionPanel";
 import { plainMath } from "@thry/ui/content/Math";
+import { CitedReply } from "@/components/products/axya/CitedReply";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { HomeSection, homeStage } from "@/components/products/axya/site/HomeParts";
-import { axyaSiteQuestion, axyaSiteSources, type AxyaSiteSource } from "@/lib/axya/Site";
+import { axyaSiteAnswer, axyaSiteQuestion, axyaSiteSources, type AxyaSiteSource } from "@/lib/axya/Site";
 import { entryHref } from "@/lib/navigation";
 import { demoChatTitle } from "@/data/axya-demo";
 
@@ -39,6 +40,7 @@ export function SourcesStage() {
         <div className="flex justify-end">
           <div className={`max-w-[88%] px-4 py-3 ${chatBubble}`}>{axyaSiteQuestion}</div>
         </div>
+        <CitedReply text={axyaSiteAnswer} sources={cardSources} onOpenSource={show} idPrefix="axya-home-sources" />
         <div className="flex flex-col gap-1.5 border-t border-line pt-4">
           <p className="m-0 font-medium text-muted-foreground">Sources</p>
           <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-label="Sources">

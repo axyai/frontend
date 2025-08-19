@@ -10,6 +10,7 @@ import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Avatar, AvatarGroup } from "@thry/ui/people/Avatar";
 import { TypingIndicator } from "@thry/ui/people/Presence";
 import { homeStage, sitePiece } from "@/components/products/axya/site/HomeParts";
+import { modelById } from "@/lib/axya/Models";
 import { cn } from "@thry/ui/lib/utils";
 import { demoPeople, demoProjects } from "@/data/axya-demo";
 
@@ -125,6 +126,9 @@ export function ResearchStage({ className }: { className?: string }) {
   );
 }
 
+/* The three models that draft and the one that writes, by the names the app's own model list gives them. */
+const modelName = (id: string, fallback: string) => modelById(id)?.name ?? fallback;
+
 const draft = (label: any, provider: string, providerName: string, model: string, name: string, claims: string[], at: number): any => ({ label, provider, provider_name: providerName, model, name, status: "complete", note: null, text: claims.map((claim, index) => `${index + 1}. ${claim}`).join("\n"), cut: false, claims, offered: claims.length, input_tokens: 0, output_tokens: 0, start_ms: 0, end_ms: at });
 
 const fusionRecord: any = {
@@ -132,8 +136,11 @@ const fusionRecord: any = {
   source: "site",
   mode: "fused",
   note: null,
-  writer: { provider: "axya", provider_name: "Axya", model: "axya-r1" },
-  drafts: [,
+  writer: { provider: "axya", provider_name: "Axya", model: "axya-r1", name: modelName("axya-r1", "Axya R1") },
+  drafts: [
+    draft("A", "anthropic", "Anthropic", "claude-sonnet-4-5", modelName("claude-sonnet-4-5", "Claude Sonnet 4.5"), ["In its usual order the series sums to $\\ln 2$.", "The absolute values form the harmonic series, which diverges, so the convergence is only conditional.", "By Riemann's rearrangement theorem, a conditionally convergent series can be reordered to reach any real sum.", "Two positive terms for each negative one give $\\tfrac32 \\ln 2$.", "One positive term for every two negative ones gives $\\tfrac12 \\ln 2$."], 5200),
+    draft("B", "openai", "OpenAI", "gpt-5", modelName("gpt-5", "GPT-5"), ["The sum is $\\ln 2$, by Abel's theorem applied to the series of $\\ln(1+x)$.", "It does not converge absolutely, since $\\sum \\tfrac1n$ diverges.", "Reordering the terms can change the sum, to any real number.", "With one positive term for every two negative ones the sum is $\\tfrac12 \\ln 2$."], 6100),
+    draft("C", "axya", "Axya", "axya-fast", modelName("axya-fast", "Axya Fast"), ["The series converges to $\\ln 2$.", "The convergence is conditional, not absolute.", "A rearrangement can converge to a different sum.", "One positive term for every two negative ones gives $\\ln 2 - \\tfrac12$."], 3400),
   ],
   support: { checked: 13, dropped: 0, unverifiable: 0, own: 0, marks: 4 },
   calls: 4,

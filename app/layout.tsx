@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { AxyaAccountAdapter } from "@/components/app/AccountAdapter";
+import { NavigationBridge } from "@/components/app/NavigationBridge";
 import { ThemeProvider } from "@thry/ui/theme/ThemeProvider";
 import { siteConfig } from "@/config/site";
 import { RADIUS_STORAGE_KEY, serializeAppearanceScript } from "@thry/ui/lib/themes";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <ThemeProvider>
           <AxyaAccountAdapter>
+            <NavigationBridge />
             {children}
           </AxyaAccountAdapter>
         </ThemeProvider>
