@@ -2,6 +2,7 @@ import Cookies from "js-cookie";
 import { refreshAccessToken } from "@/lib/api-client";
 import { ApiError } from "@/lib/api/http";
 import type { MessageRow } from "@/lib/api/messages";
+import type { FusionLineup } from "@/lib/api/fusion";
 import { answeredWithError, unreachable } from "@thry/ui/lib/failure";
 import { API_URL } from "@/lib/site-urls";
 
@@ -20,7 +21,7 @@ export type StreamRequest = {
   /* Panels from beside the chat that go with the question, each with the part selected in it when there is one. */
   panels?: { panel_id: string; selection?: string }[];
   /* Several models at once, then one fused answer: the drafting models and the one that writes it (lib/axya/fusion). */
-  fusion?: any;
+  fusion?: FusionLineup;
   /* Learning mode: the model teaches as a tutor (backend/src/ai/learning-instructions.ts). */
   learn?: boolean;
   /* Moves a learning chat to a phase: measuring a new subject (/learn), practice (/practice), or teaching. */

@@ -10,6 +10,7 @@ import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Avatar, AvatarGroup } from "@thry/ui/people/Avatar";
 import { TypingIndicator } from "@thry/ui/people/Presence";
 import { homeStage, sitePiece } from "@/components/products/axya/site/HomeParts";
+import type { DraftLabel, FusionRecord, StoredDraft } from "@/lib/axya/fusion/FusionFormat";
 import { modelById } from "@/lib/axya/Models";
 import { cn } from "@thry/ui/lib/utils";
 import { demoPeople, demoProjects } from "@/data/axya-demo";
@@ -129,9 +130,9 @@ export function ResearchStage({ className }: { className?: string }) {
 /* The three models that draft and the one that writes, by the names the app's own model list gives them. */
 const modelName = (id: string, fallback: string) => modelById(id)?.name ?? fallback;
 
-const draft = (label: any, provider: string, providerName: string, model: string, name: string, claims: string[], at: number): any => ({ label, provider, provider_name: providerName, model, name, status: "complete", note: null, text: claims.map((claim, index) => `${index + 1}. ${claim}`).join("\n"), cut: false, claims, offered: claims.length, input_tokens: 0, output_tokens: 0, start_ms: 0, end_ms: at });
+const draft = (label: DraftLabel, provider: string, providerName: string, model: string, name: string, claims: string[], at: number): StoredDraft => ({ label, provider, provider_name: providerName, model, name, status: "complete", note: null, text: claims.map((claim, index) => `${index + 1}. ${claim}`).join("\n"), cut: false, claims, offered: claims.length, input_tokens: 0, output_tokens: 0, start_ms: 0, end_ms: at });
 
-const fusionRecord: any = {
+const fusionRecord: FusionRecord = {
   v: 1,
   source: "site",
   mode: "fused",

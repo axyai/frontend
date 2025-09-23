@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blockJson, withoutBlock } from "./StoredBlock";
+import { plainAnswer, readFusion, SUPPORT_PATTERN, withoutFusionBlock } from "./fusion/FusionFormat";
 import { parseMarkdown, settleStreaming } from "@thry/ui/content/MarkdownParser";
 /* The server's own reader, so the page and the server leave out the same block. */
 import { withoutBlocks } from "../../../backend/src/ai/stored-block";
@@ -33,6 +34,10 @@ const hostile: [string, string][] = [
 describe("reading hostile text in linear time", () => {
   it.each(hostile)("reads %s quickly", (_label, text) => {
     for (const read of [
+      () => readFusion(text),
+      () => withoutFusionBlock(text),
+      () => plainAnswer(text),
+      () => text.split(new RegExp(SUPPORT_PATTERN.source, "g")),
       () => parseMarkdown(text),
       () => parseMarkdown(text, { streaming: true, inlineSpoilers: true }),
       () => settleStreaming(text),
