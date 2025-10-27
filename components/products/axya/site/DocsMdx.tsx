@@ -5,6 +5,7 @@ import { Link2 } from "@thry/ui/icons";
 import { Callout as KitCallout, CodeBlock, ReferenceTable, ShortcutTable, Step as KitStep, Steps as KitSteps, type CalloutKind } from "@thry/ui/docs/Blocks";
 import { Shortcut as Keys } from "@thry/ui/foundations/Shortcut";
 import { DocsArtifact } from "@/components/products/axya/site/DocsArtifact";
+import { fenceNames } from "@/lib/axya/artifacts/Fence";
 import { cn } from "@thry/ui/lib/utils";
 
 /* How a docs page's Markdown is drawn (mdx-components.tsx hands this to every page), and the few components a page may use by name. The pages are written in the docs repository and cannot import anything, so what is listed in `docsPageComponents` is the whole vocabulary beyond Markdown; lib/docs/allowed.mjs lists the same names with their attributes, and the sync refuses anything else. Headings arrive with their ids from lib/docs/anchors.mjs, the same ids the contents beside the page and the search use. */
@@ -56,12 +57,16 @@ function DocsLink({ href = "", children }: ComponentProps<"a">) {
 
 type CodeProps = { className?: string; children?: ReactNode };
 
+/* The answer blocks Axya draws (lib/axya/artifacts/Fence.ts), but for TikZ and LaTeX, whose Compile asks the server for a signed-in person: a docs page shows those as source only. */
+const drawn = new Set(fenceNames.filter((name) => !["tikz", "latex"].includes(name)));
+
 /* Fenced code is the kit's CodeBlock, with its copy button; the fence's language names the highlighting. A block in one of Axya's answer formats is followed by the piece as a reply draws it (site/DocsArtifact.tsx). */
 function DocsPre({ children }: ComponentProps<"pre">) {
   const code = isValidElement(children) ? (children as ReactElement<CodeProps>).props : null;
   const text = typeof code?.children === "string" ? code.children.replace(/\n$/, "") : "";
   const language = /language-([\w+-]+)/.exec(code?.className ?? "")?.[1] ?? "text";
   const block = <CodeBlock variants={[{ id: "code", label: language, language, code: text }]} />;
+  if (!drawn.has(language)) return block;
   return (
     <div className="flex min-w-0 flex-col gap-3">
       {block}

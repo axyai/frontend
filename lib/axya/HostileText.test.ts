@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blockJson, withoutBlock } from "./StoredBlock";
 import { plainAnswer, readFusion, SUPPORT_PATTERN, withoutFusionBlock } from "./fusion/FusionFormat";
+import { artifactOfFence, checkArtifact, fenceNames } from "./artifacts/Fence";
 import { parseMarkdown, settleStreaming } from "@thry/ui/content/MarkdownParser";
 /* The server's own reader, so the page and the server leave out the same block. */
 import { withoutBlocks } from "../../../backend/src/ai/stored-block";
@@ -46,6 +47,13 @@ describe("reading hostile text in linear time", () => {
   });
 
   it.each(hostile.filter(([label]) => label.includes("spaces") || label.includes("line breaks")))("reads a fence of %s quickly, in every artifact reader", (_label, text) => {
+    for (const name of fenceNames)
+      expect(
+        timed(() => {
+          const artifact = artifactOfFence(name, text);
+          if (artifact) checkArtifact(artifact);
+        }),
+      ).toBeLessThan(BOUND_MS);
   });
 
   it("leaves out a block as the server does", () => {

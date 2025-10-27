@@ -8,6 +8,7 @@ import { Message } from "@thry/ui/chat/Conversation";
 import { MathText } from "@thry/ui/content/Math";
 import { ColorRow } from "@thry/ui/pickers/ColorSelect";
 import { CitedReply } from "@/components/products/axya/CitedReply";
+import { FitchArtifact } from "@/components/products/axya/artifacts/LogicArtifacts";
 import { PaperSheet, type PaperSheetContent } from "@/components/products/axya/site/PaperSheet";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import type { AxyaSiteSource } from "@/lib/axya/Site";
@@ -76,6 +77,7 @@ export function StudentsProofDemo() {
       <p className="m-0 type-base leading-[1.7] text-foreground">
         {fixed ? <MathText text="Assume $p$, derive $q$, and the contradiction with $\neg q$ discharges the assumption. Every step now passes." /> : <MathText text="Line 3 does not follow: $\to$E needs $p$ to give $q$, not $\neg q$ to give $\neg p$. Assume $p$ and argue by contradiction instead." />}
       </p>
+      <FitchArtifact key={fixed ? "fixed" : "slip"} content={fixed ? corrected : slip} />
       <Button variant={fixed ? "quiet" : "raised"} onClick={() => setFixed((value) => !value)} aria-pressed={fixed} className="self-start">
         {fixed ? <Undo2 aria-hidden="true" /> : <BookCheck aria-hidden="true" />}
         {fixed ? "Show my version again" : "Show the corrected proof"}
