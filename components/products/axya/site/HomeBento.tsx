@@ -8,6 +8,7 @@ import { Loader } from "@thry/ui/feedback/Loader";
 import { BentoGrid, BentoTile } from "@thry/ui/layout/BentoGrid";
 import { AvatarGroup } from "@thry/ui/people/Avatar";
 import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
+import { CommentCard } from "@/components/products/axya/CommentCard";
 import { HomeSection } from "@/components/products/axya/site/HomeParts";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import { cn } from "@thry/ui/lib/utils";
@@ -104,6 +105,7 @@ function HighlightPiece() {
         {demoReaderPage.before} <mark className="rounded-[2px] bg-(--highlight-yellow) px-0.5 text-inherit">{demoReaderPage.passage}</mark>
       </p>
       <div className="ms-auto w-[88%] rounded-(--radius-tray) border border-line bg-panel p-1 shadow-(--popover-shadow)">
+        <CommentCard readOnly currentUser={demoReaderPage.comment.author} highlight={{ id: "bento", pageNumber: 1, text: demoReaderPage.passage, tone: "yellow", note: demoReaderPage.comment.note, isComment: true, createdBy: demoReaderPage.comment.author, createdAt: demoReaderPage.comment.createdAt }} onColor={ignore} onEdit={ignore} onDelete={ignore} onCopy={ignore} onAddToChat={ignore} />
       </div>
     </div>
   );

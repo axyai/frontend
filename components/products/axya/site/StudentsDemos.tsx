@@ -8,9 +8,12 @@ import { Message } from "@thry/ui/chat/Conversation";
 import { MathText } from "@thry/ui/content/Math";
 import { ColorRow } from "@thry/ui/pickers/ColorSelect";
 import { CitedReply } from "@/components/products/axya/CitedReply";
+import { CommentCard } from "@/components/products/axya/CommentCard";
 import { FitchArtifact } from "@/components/products/axya/artifacts/LogicArtifacts";
+import { ContextChip } from "@/components/products/axya/ContextChip";
 import { PaperSheet, type PaperSheetContent } from "@/components/products/axya/site/PaperSheet";
 import type { ContextItem } from "@/lib/axya/ContextItems";
+import { highlightColors } from "@/lib/axya/PdfAnnotations";
 import type { AxyaSiteSource } from "@/lib/axya/Site";
 
 /* The working pieces the students page shows, one per kind of student work, all on the fixtures below and none of them calling anything: a paper read for a seminar, marked and commented; a Fitch proof checked step by step against its rules, with the step that fails and the corrected proof; an answer whose citations open on the passage before you quote it; and a thesis project with its papers and instructions. The papers are real and cited correctly (Hawking's 1974 letter in Nature and his 1975 paper in Communications in Mathematical Physics, and Bekenstein's 1973 paper in Physical Review D); each passage paraphrases the paper's own abstract or opening. The people are historical scientists. */
@@ -49,10 +52,19 @@ export function StudentsReadingDemo() {
   return (
     <div className="flex w-full min-w-0 max-w-[540px] flex-col items-center gap-4">
       <div className="flex w-max items-center rounded-(--radius-popover) border border-line bg-panel px-2 py-1.5 shadow-(--popover-shadow)">
-        <ColorRow value={color} onChange={setColor} label="Highlight color" />
+        <ColorRow value={color} onChange={setColor} colors={highlightColors} label="Highlight color" />
       </div>
       <PaperSheet page={paperOf(hawking1975)} color={color} rest={3} />
       <div className="w-full rounded-(--radius-tray) border border-line bg-panel p-1 shadow-(--popover-shadow)">
+        <CommentCard
+          currentUser={reader}
+          highlight={{ id: "students-comment", pageNumber: 1, text: "Quantum effects make a black hole create and emit particles as a hot body would, at a temperature ħκ/2πk, where κ is its surface gravity.", tone: color, note: "Why the surface gravity and not the mass? Work it out before Thursday's seminar.", isComment: true, createdBy: reader, createdAt: "2026-11-09T10:00:00.000Z" }}
+          onColor={setColor}
+          onEdit={ignore}
+          onDelete={ignore}
+          onCopy={ignore}
+          onAddToChat={() => setAdded(true)}
+        />
       </div>
       <p role="status" className="m-0 min-h-5 type-small text-muted-foreground">
         {added ? "The passage is in your next message, with its page." : ""}
@@ -142,6 +154,7 @@ export function StudentsThesisDemo() {
         {files.map((item) => (
           <div key={item.id} role="listitem" className="flex min-w-0 items-center gap-2 rounded-(--radius) px-1 py-1 hover:bg-surface-hover">
             <ul className="m-0 flex min-w-0 flex-1 list-none p-0">
+              <ContextChip item={item} className="min-w-0" />
             </ul>
             <TrashButton label={`Remove ${item.text}`} tone="neutral" onClick={() => setFiles((current) => current.filter((entry) => entry.id !== item.id))} />
           </div>

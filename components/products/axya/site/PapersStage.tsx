@@ -5,20 +5,23 @@ import { Bookmark, ExternalLink, FileText, LockOpen, MessageSquarePlus, Search }
 import { BookmarkCheck } from "@/components/AxyaIcons";
 import { Button } from "@thry/ui/buttons/Button";
 import { MathText } from "@thry/ui/content/Math";
+import { PaperCite } from "@/components/products/axya/PaperCite";
+import { PaperSourceDot, PaperSourceMark } from "@/components/products/axya/PaperResult";
 import { homeStage } from "@/components/products/axya/site/HomeParts";
 import { Input } from "@thry/ui/inputs/Input";
+import { PAPER_SOURCE_NAMES, type PaperRow, type PaperSourceId } from "@/lib/api/papers";
 import { cn } from "@thry/ui/lib/utils";
 import { demoFoundPapers, demoPaperQuery } from "@/data/axya-demo";
 
 /* Papers, as a visitor can try it without an account: the search the app's own page suggests, the five indexes it asks named with the marks each result wears, and what the merged list returns for it (real papers, data/axya-demo.ts), each with its people, year, and venue, its abstract with the mathematics typeset, which indexes found it, that it is free to read, and its actions: the PDF and the publisher's page (both real links, in a new tab), Save (which here only marks the result Saved, as the app's button turns when the paper is in the library), Cite (the app's own popover: BibTeX and a plain reference, written from the paper's fields), and Add to chat, which here puts the paper on the next message as the app's chip, and takes it off again. Nothing is searched or sent. */
 
-const sources: any[] = ["openalex", "crossref", "arxiv", "semantic_scholar", "pubmed"];
-const papers = demoFoundPapers as unknown as readonly any[];
+const sources: PaperSourceId[] = ["openalex", "crossref", "arxiv", "semantic_scholar", "pubmed"];
+const papers = demoFoundPapers as unknown as readonly PaperRow[];
 const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
 
 const linkButton = "button inline-flex h-(--control-height) min-h-(--control-height) shrink-0 items-center justify-center gap-2 whitespace-nowrap px-3 no-underline [&>svg]:size-4 [&>svg]:shrink-0";
 
-function Result({ paper, added, onAdd }: { paper: any; added: boolean; onAdd: () => void }) {
+function Result({ paper, added, onAdd }: { paper: PaperRow; added: boolean; onAdd: () => void }) {
   const [saved, setSaved] = useState(false);
   return (
     <article aria-labelledby={`site-paper-${paper.id}`} className="@container/result px-4 py-5 @min-[640px]/content:px-5">
@@ -47,6 +50,9 @@ function Result({ paper, added, onAdd }: { paper: any; added: boolean; onAdd: ()
           )}
           <li className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="sr-only">Found in </span>
+            {paper.sources.map((source) => (
+              <PaperSourceMark key={source} source={source} />
+            ))}
           </li>
         </ul>
         <div className="-ms-3 flex min-w-0 flex-wrap items-center gap-1 @min-[600px]/result:ms-0 @min-[600px]/result:-me-1.5 @min-[600px]/result:shrink-0 @min-[600px]/result:flex-nowrap">
@@ -60,6 +66,7 @@ function Result({ paper, added, onAdd }: { paper: any; added: boolean; onAdd: ()
             {saved ? <BookmarkCheck /> : <Bookmark />}
             {saved ? "Saved" : "Save"}
           </Button>
+          <PaperCite paper={paper} />
           <Button variant={added ? "raised" : "framed"} aria-pressed={added} onClick={onAdd} aria-label={added ? `Take “${paper.title}” off the message` : `Add “${paper.title}” to the chat`}>
             <MessageSquarePlus />
             {added ? "Added" : "Add to chat"}
@@ -90,6 +97,8 @@ export function PapersStage({ className }: { className?: string }) {
           <ul className="m-0 flex list-none flex-wrap items-center gap-x-3.5 gap-y-1 p-0" aria-label="Indexes searched">
             {sources.map((source) => (
               <li key={source} className="inline-flex items-center gap-1.5">
+                <PaperSourceDot source={source} />
+                {PAPER_SOURCE_NAMES[source]}
               </li>
             ))}
           </ul>

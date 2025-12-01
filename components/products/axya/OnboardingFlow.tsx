@@ -6,6 +6,7 @@ import { Button } from "@thry/ui/buttons/Button";
 import { Modal } from "@thry/ui/overlays/Modal";
 import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
 import { finishAxyaOnboarding } from "@/lib/axya/Onboarding";
+import { highlightColors } from "@/lib/axya/PdfAnnotations";
 
 /* Port of Axya's onboarding/OnboardingFlow.tsx, which the product opens on Home (/new) for an account that has not finished or skipped it. Its structure is the product's: three steps, each a title, a sentence, and an illustration in a recessed stage; "1 of 3" beside the step dots; Skip on the first step and Back after it on the left, Next and then Finish on the right; the close button and Finish both end the flow. The steps' titles are the product's, but its sentences and pictures are template filler about spreadsheets and a person who is not in the sample cast, so the sentences here are Axya's own features (PDF highlights, collaboration, the Panels pane) and the pictures are drawn from the kit: the six highlight colors, a presence stack with a typing line, and the panel tiles. The finish button drops the product's emoji. A step slides in from the side it came from under Full, fades under Reduced, and swaps under Off. The host decides when it opens; with `account`, Skip, Close, and Finish remember it per account in browser storage under the product's key (lib/axya/Onboarding.ts), and the host reads `useAxyaOnboardingDone` to open it only on a first visit. */
 
@@ -30,6 +31,15 @@ const steps: Step[] = [
     description: "Select a passage in a PDF to highlight it, comment on it, or bring it into the chat.",
     illustration: (
       <div className="flex flex-wrap items-center justify-center gap-2">
+        {highlightColors.map((color, index) => (
+          <span
+            key={color.id}
+            className="inline-flex size-10 items-center justify-center type-small font-semibold rounded-full bg-(--disc) text-[color-mix(in_oklch,var(--disc)_22%,var(--on-highlight))] [animation:axya-onboarding-pop_300ms_var(--motion-ease)_both] [animation-delay:calc(var(--i,0)_*_100ms)] motion-reduced:[animation:none] motion-off:[animation:none] motion-reduce:[html:not([data-motion])_&]:[animation:none]"
+            style={{ "--disc": color.value, "--i": index } as CSSProperties}
+          >
+            A
+          </span>
+        ))}
       </div>
     ),
   },

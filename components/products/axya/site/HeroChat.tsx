@@ -5,10 +5,11 @@ import { ChevronDown, ChevronLeft, ChevronRight, FilePlus, StickyNote, ZoomIn, Z
 import { Button } from "@thry/ui/buttons/Button";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { CommentCard } from "@/components/products/axya/CommentCard";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import { cn } from "@thry/ui/lib/utils";
-import { demoCitedPage, demoConversation, demoFollowUp, demoLeanFollowUp, demoPlanFollowUp, demoReaderPage } from "@/data/axya-demo";
+import { demoCitedPage, demoConversation, demoFollowUp, demoLeanFollowUp, demoPlanFollowUp, demoReader, demoReaderPage } from "@/data/axya-demo";
 
 /* Axya's chat page as the hero's window shows it: the app's own shell (components/products/axya/Shell.tsx) in the floating style everyone starts with, on the sample session, so its sidebar, search, header, and desk are the app's; the chat's title (the star, the bell, and the chat's menu do nothing in a picture, so they are left out); and the desk open on the PDF reader in the desk's card, playing a short research scene on a loop, in three versions taken in turn: the reader types a follow-up (in TeX, why the smallest gap is of order n^(-4/3); a Lean proof that the first n odd numbers sum to n squared; the plan of Bourgade's proof), sends it, Axya thinks, and the answer streams back with its mathematics typeset and what it needs beside the words (a graph and a citation; Lean 4 with its goals; the proof's plan as a diagram and its citations); then, where the answer cites, the pointer presses the citation and the reader opens the paper on the passage it rests on, marked. Every part is the product's own (the shell, the thread's messages, reasoning, Markdown with KaTeX and citation chips, the reply's artifacts, the paper, the comment) or drawn with its classes (the composer, without the research modes the app does not have), fed by the fixtures in data/axya-demo.ts; nothing calls an API. The paper tabs switch when pressed (the host passes presses through, see useWheelThrough.ts), and the thread and the reader scroll under the wheel; a paper the visitor chose stays in front. It runs only while it is on screen, and under Reduced and Off it is the scene's last frame, still. */
 
@@ -91,6 +92,7 @@ function Reader({ paper, pulse, pulsed, scrollRef }: { paper: Paper; pulse: numb
           aside={
             cited ? undefined : (
               <div className="my-2 w-[86%] self-end rounded-(--radius-tray) border border-line bg-panel p-1 text-foreground shadow-(--popover-shadow) [font-family:var(--font-sans)]">
+                <CommentCard readOnly currentUser={demoReader.name} highlight={{ id: "c1", pageNumber: 1, text: demoReaderPage.passage, tone: "yellow", note: demoReaderPage.comment.note, isComment: true, createdBy: demoReaderPage.comment.author, createdAt: demoReaderPage.comment.createdAt }} onColor={ignore} onEdit={ignore} onDelete={ignore} onCopy={ignore} onAddToChat={ignore} />
               </div>
             )
           }

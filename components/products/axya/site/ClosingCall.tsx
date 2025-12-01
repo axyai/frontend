@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "@thry/ui/icons";
+import { ContextChipList } from "@/components/products/axya/ContextChip";
 import { ShaderLayer } from "@thry/ui/backgrounds/ShaderBackground";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { homeStage } from "@/components/products/axya/site/HomeParts";
@@ -81,7 +82,7 @@ export function ClosingCall({ secondary = { label: "See pricing", href: axyaPage
             <p className="site-lede mx-auto!">Start free with your own papers.</p>
           </div>
           <div aria-hidden="true" inert className="mt-12 w-full max-w-[640px]">
-            <SiteComposer text={text} className="bg-panel shadow-(--popover-shadow)" />
+            <SiteComposer text={text} context={<ContextChipList items={attached} label="Context for this message" />} className="bg-panel shadow-(--popover-shadow)" />
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <SiteAction size="lg" href={entryHref("sign-up")}>
