@@ -25,6 +25,7 @@ import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
 import { Dialog } from "@thry/ui/overlays/Modal";
 import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
 import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { PaperAddToChat } from "@/components/products/axya/PaperAddToChat";
 import { LibraryDetail } from "@/components/products/axya/LibraryDetail";
 import { LibraryRow, LibraryRowsSkeleton } from "@/components/products/axya/LibraryRow";
 import { LibrarySidebar, placeOf } from "@/components/products/axya/LibrarySidebar";
@@ -635,4 +636,15 @@ export function paperRowOf(item: LibraryItem): PaperRow {
 /* The add-to-chat dialog for a saved paper; when it closes the library is read again, so a PDF brought in shows as Open in the reader. */
 export function LibraryAddToChat({ item, library, onClose }: { item: LibraryItem | null; library: LibraryState; onClose: () => void }) {
   const row = useMemo(() => (item ? paperRowOf(item) : null), [item]);
+  return (
+    <PaperAddToChat
+      paper={row}
+      zotero={item?.zotero?.pdf ? { itemId: item.id } : null}
+      onClose={() => {
+        onClose();
+        library.refreshOverview();
+        window.setTimeout(library.reload, 600);
+      }}
+    />
+  );
 }

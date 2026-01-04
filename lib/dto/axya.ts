@@ -1,3 +1,5 @@
+/* The shapes Axya's pages read and write: chats, messages and their sources, projects and what they hold, documents, annotations, usage, and trash. lib/axya/AxyaApi.ts maps the backend's snake_case rows into these; a field the backend does not have yet is its honest empty value (null, false, [], 0), never an invented one. */
+import type { LearningPath } from "@/lib/api/projects";
 import type { Person, Page } from "@/lib/dto/common";
 
 export type Role = "owner" | "admin" | "editor" | "viewer";
@@ -106,7 +108,7 @@ export type ProjectDto = ProjectSummaryDto & {
   /* What the backend stores per project beyond the shapes above, kept so a page can say what is connected. */
   githubRepoUrl: string | null;
   /* A learning path's steps, when the project is one (ai/learn/paths.service.ts on the backend). */
-  path: any | null;
+  path: LearningPath | null;
   /* How many messages each chat holds, by chat id: a path's step counts as started once its chat has any. */
   chatMessages: Record<string, number>;
 };

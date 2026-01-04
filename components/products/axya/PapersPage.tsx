@@ -13,6 +13,7 @@ import { LoadFailure } from "@/components/feedback/LoadFailure";
 import { toast } from "@thry/ui/feedback/Toast";
 import { FilterBar, type FilterBarProps, type FilterField } from "@/components/navigation/FilterBar";
 import { useLibraryPage, useLibraryPane, type LibraryPage, type PapersMode } from "@/components/products/axya/LibraryView";
+import { PaperAddToChat } from "@/components/products/axya/PaperAddToChat";
 import { PaperResult, PaperResultsSkeleton, PaperSourceDot } from "@/components/products/axya/PaperResult";
 import { ApiError, errorMessage } from "@/lib/api/http";
 import {
@@ -343,6 +344,7 @@ function PaperSearch() {
           />
         </>
       )}
+      <PaperAddToChat paper={adding} onClose={() => setAdding(null)} />
     </>
   );
 }

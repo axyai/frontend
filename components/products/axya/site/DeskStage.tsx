@@ -11,12 +11,15 @@ import { Slider } from "@thry/ui/inputs/Slider";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Menu } from "@thry/ui/overlays/Menu";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { ArtifactCode } from "@/components/products/axya/artifacts/Frame";
+import { findExtrema, findRoots } from "@/lib/axya/panels/Graph";
+import type { Viewport } from "@/lib/axya/artifacts/Expression";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import { cn } from "@thry/ui/lib/utils";
 
 /* The desk beside a chat, as a visitor can try it: a graph, a note, a code panel, and a panel's history, switched from the strip in its header. The graph is a damped oscillator drawn by the plot the app's answers and panels share (GraphPlot), with the damping γ and the frequency ω on sliders, and roots and turning points found numerically by the Graph panel's own finders (lib/axya/panels/Graph.ts) and marked on the curve; the view pans by dragging and zooms with the keys or the buttons. The note is Markdown with its mathematics typeset; the code panel holds the same curve in TikZ; the history lists the graph's versions and shows any of them against the current one as a diff. Ask about this puts the open panel on the next message as a chip, as the app does. Nothing here is saved or sent. */
 
-const home: any = { xmin: -0.6, xmax: 10.4, ymin: -1.25, ymax: 1.25 };
+const home: Viewport = { xmin: -0.6, xmax: 10.4, ymin: -1.25, ymax: 1.25 };
 
 const note = [
   "## Damped oscillator",
@@ -56,22 +59,26 @@ const at = (value: number) => String(Number(value.toFixed(3)));
 function GraphView() {
   const [gamma, setGamma] = useState(0.25);
   const [omega, setOmega] = useState(3);
-  const [view, setView] = useState<any>(home);
+  const [view, setView] = useState<Viewport>(home);
   const [find, setFind] = useState({ roots: true, extrema: false });
   const f = useMemo(() => (x: number) => Math.exp(-gamma * x) * Math.cos(omega * x), [gamma, omega]);
+  const roots = useMemo(() => (find.roots ? findRoots(f, Math.max(0, view.xmin), view.xmax) : []), [f, find.roots, view]);
+  const turns = useMemo(() => (find.extrema ? findExtrema(f, Math.max(0, view.xmin), view.xmax) : []), [f, find.extrema, view]);
   const g = short(gamma);
   const w = short(omega);
   const expressions = [
     { id: "envelope-up", latex: `y=e^{-${g}x}`, hue: "gray" as const },
     { id: "envelope-down", latex: `y=-e^{-${g}x}`, hue: "gray" as const },
-    { id: "curve", latex: `y=e^{-${g}x}\\cos(${w}x)`, hue: "blue" as const },,
+    { id: "curve", latex: `y=e^{-${g}x}\\cos(${w}x)`, hue: "blue" as const },
+    ...roots.slice(0, 24).map((point, index) => ({ id: `root-${index}`, latex: `(${point.x.toFixed(4)},0)`, hue: "red" as const })),
+    ...turns.slice(0, 24).map((point, index) => ({ id: `turn-${index}`, latex: `(${point.x.toFixed(4)},${point.y.toFixed(4)})`, hue: "green" as const })),
   ];
   const zoom = (factor: number) => {
     const cx = (view.xmin + view.xmax) / 2;
     const cy = (view.ymin + view.ymax) / 2;
     setView({ xmin: cx - ((cx - view.xmin) * factor), xmax: cx + ((view.xmax - cx) * factor), ymin: cy - ((cy - view.ymin) * factor), ymax: cy + ((view.ymax - cy) * factor) });
   };
-  const found = [].filter(Boolean);
+  const found = [find.roots && roots.length > 0 && `Roots at x ≈ ${roots.slice(0, 3).map((point) => at(point.x)).join(", ")}${roots.length > 3 ? ", …" : ""}`, find.extrema && turns.length > 0 && `Turning points at x ≈ ${turns.slice(0, 3).map((point) => at(point.x)).join(", ")}${turns.length > 3 ? ", …" : ""}`].filter(Boolean);
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <TooltipGroup>
@@ -221,6 +228,7 @@ export function DeskStage({ className }: { className?: string }) {
           )}
           {item === "code" && (
             <div className="flex flex-col gap-3 p-3">
+              <ArtifactCode code={tikz} language="latex" numbers />
               <p className="m-0 px-1 type-tiny text-muted-foreground">In the app, Compile sends this to Axya&apos;s compiler and shows the first page of the PDF, or the compiler&apos;s own error lines.</p>
             </div>
           )}

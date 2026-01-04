@@ -6,6 +6,7 @@ import { Button } from "@thry/ui/buttons/Button";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { CommentCard } from "@/components/products/axya/CommentCard";
+import { KindGlyph } from "@/components/products/axya/panels/PanelParts";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import { cn } from "@thry/ui/lib/utils";
@@ -40,6 +41,7 @@ function DeskSwitcher() {
   return (
     <div className="flex min-w-0 flex-1 items-center gap-1">
       <Button variant="quiet" className="min-w-0 max-w-full shrink gap-2 px-2" aria-label="PDF reader. Choose what to show">
+        <KindGlyph kind="pdf" />
         <Clamp className="min-w-0 font-medium">PDF reader</Clamp>
         <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       </Button>

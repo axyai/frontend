@@ -26,6 +26,7 @@ import {
   useModelInUse,
   type ModelEntry,
 } from "@/lib/axya/Models";
+import { updateAxyaChat, type AxyaChat } from "@/lib/axya/SidebarState";
 
 /* Port of Axya's chat/ChatSettingsModal.tsx, opened from the chat's options menu. Three tabs as in the product: General (the title, auto-generated titles, notifications), AI model (the model and its version, and the note that a change applies to later messages only), and Collaboration (typing indicators, and the online status as a read-only line). Cancel drops the draft; Save changes writes the title and the model to the chat's row (through the sidebar store) and the rest to lib/axya/ChatSettings.ts. The product's card frames become Settings groups, its tab icons are dropped as on the kit's other dialog tabs, its helper lines that restate their labels are left out, and its bulleted "Collaboration features" list is explanatory filler and is not carried over. The model list is the models the account has turned on in Settings, Models, plus the chat's own model, rather than the product's hard-coded five; while the dialog is open that model counts as in use, so Settings cannot turn it off. */
 
@@ -50,7 +51,7 @@ export function ChatSettingsDialog({
 }: {
   open: boolean;
   onClose: () => void;
-  chat: any | undefined;
+  chat: AxyaChat | undefined;
   /* The model the open conversation is running on, when the host tracks it; otherwise the saved one. */
   model?: string;
   onSave?: (settings: AxyaChatSettings) => void;
@@ -89,11 +90,11 @@ export function ChatSettingsDialog({
   const save = () => {
     if (!chat) return;
     const label = title.trim() || chat.label;
-    const patch: Partial<any> = {};
+    const patch: Partial<AxyaChat> = {};
     if (label !== chat.label) patch.label = label;
     if (draft.model !== (chat.model ?? chatModel)) patch.model = draft.model;
-    if (patch.label !== undefined) {}
-    if (patch.model !== undefined) {}
+    if (patch.label !== undefined) updateAxyaChat(chat.id, { label: patch.label });
+    if (patch.model !== undefined) updateAxyaChat(chat.id, { model: patch.model });
     saveAxyaChatSettings(chat.id, draft);
     onSave?.(draft);
     onClose();
