@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { plainStored, readGrounding, readResearch, reportSections, researchMarkdown, withoutStoredBlocks, type ResearchRecord } from "./StoredBlocks";
 import { carryHomeSearch, chooseSearch, searchBody, searchChoiceOf } from "./SearchChoice";
 /* The server's own modules, read from the backend beside this repository, so the page and the server never read the stored forms differently. */
 import * as grounding from "../../../../backend/src/ai/web/grounding-format";
@@ -7,7 +8,7 @@ import * as research from "../../../../backend/src/ai/research/research-format";
 const found: grounding.StoredFound = { label: "Source 2", kind: "web", title: "Noether’s theorem ```", url: "https://encyclopedia.example.org/noethers-theorem", site: "Encyclopedia Example", date: "2025-06-02", snippet: "Every differentiable symmetry…", flagged: null, read: "page", paper: null };
 const paper: grounding.StoredFound = { ...found, label: "Source 3", kind: "paper", title: "Ueber die Theorie der algebraischen Formen", url: "https://doi.org/10.1007/bf01208503", read: "abstract", paper: { id: "doi:10.1007/bf01208503", doi: "10.1007/bf01208503", arxiv_id: null, authors: ["David Hilbert"], year: 1890, venue: "Mathematische Annalen", pdf_url: null, is_open: false } };
 
-const run: any = {
+const run: ResearchRecord = {
   v: 1,
   phase: "complete",
   question: "How were rings of invariants shown to be finitely generated?",
@@ -40,26 +41,43 @@ const REPORT = ["Hilbert proved it [Source 1].", "", "## The basis theorem", "",
 describe("the grounding block, as the server writes it", () => {
   it("reads the sources the server stored, and draws the answer without them", () => {
     const stored = grounding.withGrounding("Answer [Source 2] [Source 3].", { v: 1, mode: "both", queries: { papers: "q", web: "q" }, provider: "local", development: true, sources: [found, paper], offered: 4, notices: ["One page could not be read."] });
+    expect(readGrounding(stored)).toEqual(grounding.readGrounding(stored));
+    expect(readGrounding(stored)?.sources.map((s) => s.title)).toEqual(["Noether’s theorem ```", "Ueber die Theorie der algebraischen Formen"]);
+    expect(withoutStoredBlocks(stored)).toBe("Answer [Source 2] [Source 3].");
+    expect(plainStored(stored)).toBe("Answer [Source 2] [Source 3].");
+    expect(readGrounding("no block")).toBeNull();
   });
 
   it("drops what the server would drop", () => {
     const tampered = "A\n\n```grounding\n" + JSON.stringify({ v: 1, mode: "web", queries: {}, sources: [found, { ...found, url: "javascript:alert(1)" }, { label: "nope" }], notices: [] }) + "\n```";
+    expect(readGrounding(tampered)?.sources).toHaveLength(1);
     expect(grounding.readGrounding(tampered)?.sources).toHaveLength(1);
   });
 });
 
 describe("the research block, as the server writes it", () => {
   it("reads a stored run back whole, and its text without the block", () => {
-    const stored = research.withResearch(REPORT, run as any);
+    const stored = research.withResearch(REPORT, run as research.ResearchRecord);
+    expect(readResearch(stored)).toEqual(research.readResearch(stored));
+    expect(readResearch(stored)).toEqual(run);
+    expect(withoutStoredBlocks(stored)).toBe(REPORT);
+    expect(researchMarkdown(stored)).toBe(research.researchMarkdown(stored));
+    expect(plainStored(stored)).toContain("## Skipped");
   });
 
   it("splits a report into its summary, sections, and what remains uncertain", () => {
+    const parsed = reportSections(REPORT);
+    expect(parsed.summary).toBe("Hilbert proved it [Source 1].");
+    expect(parsed.sections).toEqual([{ id: "s1", heading: "The basis theorem", body: "Every ideal is finitely generated [Source 1]." }]);
+    expect(parsed.uncertain).toBe("- Whether constructive bounds exist.");
     expect(research.uncertainOf(REPORT)).toEqual(["Whether constructive bounds exist."]);
   });
 
   it("a plan waiting for approval reads as the plan", () => {
     const proposed = { ...run, phase: "proposed" as const };
-    const stored = research.withResearch(research.planMarkdown(proposed as any), proposed as any);
+    const stored = research.withResearch(research.planMarkdown(proposed as research.ResearchRecord), proposed as research.ResearchRecord);
+    expect(readResearch(stored)?.phase).toBe("proposed");
+    expect(withoutStoredBlocks(stored)).toBe("**Research plan: Finite generation of rings of invariants**\n\n1. What did Hilbert prove in 1890? (scholarly indexes, the web)");
   });
 });
 

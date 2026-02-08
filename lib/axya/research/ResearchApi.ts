@@ -3,13 +3,14 @@
 import { useSyncExternalStore } from "react";
 import { apiFetch } from "@/lib/api/http";
 import type { MessageRow } from "@/lib/api/messages";
+import type { ResearchCeilings, SearchMode, Where } from "@/lib/axya/research/StoredBlocks";
 
 /* The deep research routes (backend/src/ai/research/research.controller.ts), and the grounded answer's search state from this page's own stream. */
 
 export type ResearchOptions = {
   plan: string;
   plan_name: string;
-  ceilings: any;
+  ceilings: ResearchCeilings;
   messages: number;
   web: { available: boolean; provider: string | null; name: string | null; development: boolean; message: string | null };
   running: { chat_id: string; message_id: string } | null;
@@ -23,7 +24,7 @@ export const researchOptions = (signal?: AbortSignal) => apiFetch<ResearchOption
 export const proposeResearch = (chatId: string, body: ({ content: string; client_message_id?: string } | { regenerate_of: string }) & { provider?: string; model?: string }, live?: string | null) =>
   apiFetch<{ user_message: ResearchRow; assistant_message: ResearchRow }>(`/chats/${encodeURIComponent(chatId)}/research`, { method: "POST", body, query: { live: live ?? undefined } });
 
-export const approveResearch = (chatId: string, messageId: string, steps?: { question: string; where: any[] }[]) =>
+export const approveResearch = (chatId: string, messageId: string, steps?: { question: string; where: Where[] }[]) =>
   apiFetch<ResearchRow>(`/chats/${encodeURIComponent(chatId)}/research/${encodeURIComponent(messageId)}/approve`, { method: "POST", body: steps ? { sub_questions: steps } : {} });
 
 export const cancelResearch = (chatId: string, messageId: string) => apiFetch<ResearchRow>(`/chats/${encodeURIComponent(chatId)}/research/${encodeURIComponent(messageId)}/cancel`, { method: "POST", body: {} });
@@ -52,7 +53,7 @@ function store<T>(initial: T) {
 }
 
 /* A grounded answer's search, from this page's own stream: searching (with the searches made), then done with what went wrong. Keyed by chat. */
-export type SearchState = { state: "searching"; mode: any; queries: { papers: string | null; web: string | null } } | { state: "done"; mode: any; found: number; notices: string[] };
+export type SearchState = { state: "searching"; mode: SearchMode; queries: { papers: string | null; web: string | null } } | { state: "done"; mode: SearchMode; found: number; notices: string[] };
 const searches = store<Record<string, SearchState | undefined>>({});
 
 export function applySearchEvent(chatId: string, event: { type: string } & Record<string, unknown>) {

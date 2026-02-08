@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { SearchMode } from "@/lib/axya/research/StoredBlocks";
 
 /* What the composer's Search control is set to, remembered per chat in this browser: Off, Papers, Web, Papers and web (the server searches before answering), or Deep research (the next question becomes a research plan). Home keeps its own choice, which a chat started from Home takes as its first. */
 
 /* `auto`, the default: the server decides per question whether to search papers, the web, both, or nothing (backend src/ai/web/search-decision.ts). The others narrow it by hand or turn it off. */
-export type SearchChoice = "auto" | "off" | any | "research";
+export type SearchChoice = "auto" | "off" | SearchMode | "research";
 export const SEARCH_CHOICES: readonly SearchChoice[] = ["auto", "off", "papers", "web", "both", "research"];
 
 const KEY = "axya-search";
@@ -68,7 +69,7 @@ export function useSearchChoice(chatId: string | null): SearchChoice {
 }
 
 /* What a message's request carries for the choice: `search` for Auto, Papers, Web, or both; nothing when Off or Deep research (which asks through its own route). */
-export function searchBody(chatId: string): { search: any | "auto" } | Record<string, never> {
+export function searchBody(chatId: string): { search: SearchMode | "auto" } | Record<string, never> {
   const choice = searchChoiceOf(chatId);
   return choice === "auto" || choice === "papers" || choice === "web" || choice === "both" ? { search: choice } : {};
 }

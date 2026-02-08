@@ -8,6 +8,7 @@ import { MathText, plainMath } from "@thry/ui/content/Math";
 import { ColorDot } from "@thry/ui/pickers/ColorSelect";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import type { ContextItem } from "@/lib/axya/ContextItems";
+import { clock } from "@/lib/axya/media/Transcript";
 import { defaultHighlightColor, highlightColors } from "@/lib/axya/PdfAnnotations";
 import { cn } from "@thry/ui/lib/utils";
 import { attachmentChip, attachmentRemove, attachmentList } from "@thry/ui/chat/Attachments";
@@ -18,7 +19,7 @@ import { attachmentChip, attachmentRemove, attachmentList } from "@thry/ui/chat/
 export function contextLabel(item: ContextItem): string {
   if (item.kind === "highlight") return `Highlight (p.${item.page ?? "?"})`;
   if (item.kind === "panel") return item.panel ?? "Panel";
-  if (item.kind === "transcript") {}
+  if (item.kind === "transcript") return `${item.fileName || "Recording"}, ${clock(item.startMs ?? 0)}`;
   if (item.kind === "file") {}
   return `PDF: ${item.fileName ?? "Parsed"}`;
 }

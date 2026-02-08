@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blockJson, withoutBlock } from "./StoredBlock";
+import { readGrounding, readResearch, withoutStoredBlocks } from "./research/StoredBlocks";
 import { plainAnswer, readFusion, SUPPORT_PATTERN, withoutFusionBlock } from "./fusion/FusionFormat";
 import { artifactOfFence, checkArtifact, fenceNames } from "./artifacts/Fence";
 import { parseMarkdown, settleStreaming } from "@thry/ui/content/MarkdownParser";
@@ -35,6 +36,9 @@ const hostile: [string, string][] = [
 describe("reading hostile text in linear time", () => {
   it.each(hostile)("reads %s quickly", (_label, text) => {
     for (const read of [
+      () => readGrounding(text),
+      () => readResearch(text),
+      () => withoutStoredBlocks(text),
       () => readFusion(text),
       () => withoutFusionBlock(text),
       () => plainAnswer(text),
