@@ -9,6 +9,7 @@ import { Math as Tex } from "@thry/ui/content/Math";
 import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
 import { Slider } from "@thry/ui/inputs/Slider";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { artifactSeries } from "@/components/products/axya/GraphPlot";
 import { PanelFoot, PanelSave, SaveNotices, ToolGap, ToolRow, ViewOnlyRow } from "@/components/products/axya/panels/PanelParts";
 import { setPanelSelection } from "@/components/products/axya/panels/PanelSelection";
 import { tickStep } from "@/lib/axya/artifacts/Expression";
@@ -20,6 +21,7 @@ import { cn } from "@thry/ui/lib/utils";
 /* A graph on the desk, Axya's own plotter: the expressions in a list (beside the plot from 560px of the pane, above it below that), each a line typed the way it is written ("y = sin(a x)", "(cos(t), sin(t))", "(1, 2)", "a = 2") and read by lib/axya/panels/Graph.ts on the answers' own safe evaluator, never eval. A constant gets a slider; a parametric curve its range of t; a line that cannot be drawn says why under it. The plot pans by dragging, zooms with the wheel (or a pinch) about the pointer, and with the keyboard (arrows, plus, minus, 0 for home); pointing near a curve traces it with its coordinates. Roots, extrema, and intersections are found numerically when asked for (Find), drawn as rings that name their point. x and y keep one scale. The expressions and the view are the panel's content, saved as they change. */
 
 const hueOrder = ["blue", "red", "green", "purple", "orange", "teal", "pink", "indigo", "amber"] as const;
+const lineClass = cn("fill-[none] stroke-(--series) [stroke-width:2.25] [stroke-linejoin:round] [stroke-linecap:round]", artifactSeries);
 
 let made = 0;
 const newId = () => `g${Date.now().toString(36)}${(made++).toString(36)}`;
@@ -299,7 +301,7 @@ function GraphPlotArea({ content, lines, editable, analysis, onView }: { content
           {width > 0 &&
             visible.map(({ item, line }) => {
               const hue = item.hue ?? "gray";
-              if (line.kind === "function") return <path key={item.id} d={functionPath(line.f, view, width, height, line.from, line.to)} data-hue={hue} />;
+              if (line.kind === "function") return <path key={item.id} d={functionPath(line.f, view, width, height, line.from, line.to)} className={lineClass} data-hue={hue} />;
               if (line.kind === "sideways") {
                 const swapped = {
                   xmin: view.ymin,
@@ -307,17 +309,17 @@ function GraphPlotArea({ content, lines, editable, analysis, onView }: { content
                   ymin: view.xmin,
                   ymax: view.xmax,
                 };
-                return <path key={item.id} d={parametricPath(line.g, (y) => y, swapped.xmin, swapped.xmax, view, width, height)} data-hue={hue} />;
+                return <path key={item.id} d={parametricPath(line.g, (y) => y, swapped.xmin, swapped.xmax, view, width, height)} className={lineClass} data-hue={hue} />;
               }
-              if (line.kind === "parametric") return <path key={item.id} d={parametricPath(line.fx, line.fy, line.from, line.to, view, width, height)} data-hue={hue} />;
-              if (line.kind === "vertical") return <line key={item.id} x1={toX(line.x)} x2={toX(line.x)} y1={0} y2={height} data-hue={hue} />;
-              if (line.kind === "point") return <circle key={item.id} cx={toX(line.x)} cy={toY(line.y)} r={4.5} data-hue={hue} />;
+              if (line.kind === "parametric") return <path key={item.id} d={parametricPath(line.fx, line.fy, line.from, line.to, view, width, height)} className={lineClass} data-hue={hue} />;
+              if (line.kind === "vertical") return <line key={item.id} x1={toX(line.x)} x2={toX(line.x)} y1={0} y2={height} className={lineClass} data-hue={hue} />;
+              if (line.kind === "point") return <circle key={item.id} cx={toX(line.x)} cy={toY(line.y)} r={4.5} className={cn("fill-(--series)", artifactSeries)} data-hue={hue} />;
               return null;
             })}
           {marked.map((point, index) => (
-            <circle key={`m${index}`} cx={toX(point.x)} cy={toY(point.y)} r={4} data-hue={point.hue} />
+            <circle key={`m${index}`} cx={toX(point.x)} cy={toY(point.y)} r={4} className={cn("fill-background stroke-(--series) [stroke-width:2]", artifactSeries)} data-hue={point.hue} />
           ))}
-          {trace && <circle cx={toX(trace.point.x)} cy={toY(trace.point.y)} r={5} data-hue={trace.hue} />}
+          {trace && <circle cx={toX(trace.point.x)} cy={toY(trace.point.y)} r={5} className={cn("fill-(--series) stroke-background [stroke-width:2]", artifactSeries)} data-hue={trace.hue} />}
         </g>
       </svg>
       {trace && (

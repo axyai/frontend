@@ -1,0 +1,279 @@
+"use client";
+
+import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import { Network } from "@thry/ui/icons";
+import { Button } from "@thry/ui/buttons/Button";
+import { Clamp } from "@thry/ui/foundations/Clamp";
+import { MathText } from "@thry/ui/content/Math";
+import { EmptyState } from "@/components/feedback/EmptyState";
+import { useShellControls, type ShellPane } from "@thry/ui/workspace/Shell";
+import {
+  buildAxyaGraph,
+  type GraphNode,
+  type GraphNodeKind,
+} from "@/lib/axya/GraphData";
+import {
+  navigateAxya,
+  selectAxyaChat,
+  selectAxyaProject,
+  useAxyaSidebarState,
+} from "@/lib/axya/SidebarState";
+import { cn } from "@thry/ui/lib/utils";
+import type { ShellVariant } from "@thry/ui/lib/workspace";
+import { sidebarNavSectionTitle } from "@thry/ui/navigation/SidebarNav";
+
+/* Proposed for Axya, not a port: the Axya frontend lists Graph in its rail but has no page behind it. The map fills the content area. Nodes are dots sized by how connected they are, labelled beside them, over an SVG of edges; the layout is the one in lib/axya/GraphData.ts (each project with its chats fanned beside it, chats in no project in short columns), where no label meets another label, a dot, or another project's line, and the same chats and projects always land in the same place. Drag to pan, wheel or the buttons to zoom, Fit to come back; a node reached with Tab is panned into view. Hovering or focusing lights a neighbourhood, selecting pins it and opens the details card; double-click opens the chat or project. No physics at runtime. The projects and chats are the database's, through the sidebar store: every project and the chats loaded so far (the first page unless the Chats page loaded more), with a muted line saying how many of the total that is. */
+
+export type AxyaGraphPageProps = { variant?: ShellVariant; signedIn?: boolean };
+
+/* A kind is told apart by its dot's color and, for a project, its size; no glyph is drawn on a node or in the filters. */
+const kinds: { kind: GraphNodeKind; label: string }[] = [
+  { kind: "project", label: "Projects" },
+  { kind: "chat", label: "Chats" },
+  { kind: "paper", label: "Papers" },
+];
+const kindNames: Record<GraphNodeKind, string> = {
+  project: "Project",
+  chat: "Chat",
+  paper: "Paper",
+};
+const ZOOM_MIN = 0.4;
+const ZOOM_MAX = 2.5;
+
+export function AxyaGraphPage({
+  variant = DEFAULT_SHELL_VARIANT,
+  signedIn = true,
+}: AxyaGraphPageProps) {
+  const { chats, projects, chatTotal, archivedTotal, nextOffset, live, status, error } =
+    useAxyaSidebarState();
+  /* Archived chats stay off the map, so both counts leave them out. */
+  const loadedChats = chats.filter((chat) => !chat.archived).length;
+  const activeTotal = Math.max(loadedChats, chatTotal - archivedTotal);
+  const graph = useMemo(
+    () =>
+      buildAxyaGraph(
+        chats.filter((chat) => !chat.archived),
+        projects,
+        { samples: !live },
+      ),
+    [chats, projects, live],
+  );
+  const [hidden, setHidden] = useState<Set<GraphNodeKind>>(new Set());
+  const [selected, setSelected] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  /* Pan is relative to the centred position; zoom null means "fit the stage". */
+  const [view, setView] = useState<{
+    x: number;
+    y: number;
+    zoom: number | null;
+  }>({ x: 0, y: 0, zoom: null });
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const stage = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setSize({
+        width: entry.contentRect.width,
+        height: entry.contentRect.height,
+      }),
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const focus = hovered ?? selected;
+  const visible = graph.nodes.filter((node) => !hidden.has(node.kind));
+  const visibleIds = new Set(visible.map((node) => node.id));
+  const edges = graph.edges.filter(
+    (edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to),
+  );
+  const neighbours = (id: string) =>
+    edges
+      .filter((edge) => edge.from === id || edge.to === id)
+      .map((edge) => (edge.from === id ? edge.to : edge.from));
+  const active = selected
+    ? (graph.nodes.find((node) => node.id === selected) ?? null)
+    : null;
+  const related = active
+    ? neighbours(active.id)
+        .map((id) => graph.nodes.find((node) => node.id === id))
+        .filter((node): node is GraphNode => Boolean(node))
+    : [];
+  const linked = focus ? new Set([focus, ...neighbours(focus)]) : null;
+  const byId = new Map(graph.nodes.map((node) => [node.id, node]));
+  const open = (node: GraphNode) => {
+    if (node.kind === "chat") {
+      const chatId = node.id.slice("chat:".length);
+      selectAxyaChat(chatId);
+      if (live) navigateAxya("chat", chatId);
+      else navigateAxya("chat");
+    } else if (node.kind === "project") {
+      const projectId = node.id.slice("project:".length);
+      selectAxyaProject(projectId);
+      if (live) navigateAxya("project", projectId);
+      else navigateAxya("project");
+    }
+  };
+
+  /* The map is drawn at the size its layout gives it (lib/axya/GraphData.ts) and only moved and scaled as a whole, so a resize recentres it and never stretches an edge. */
+  const world = { width: Math.max(1, graph.width), height: Math.max(1, graph.height) };
+  /* Fit leaves the header clear; the details are in the right pane, beside the map rather than over it. */
+  const fitZoom = Math.min(1, Math.max(0, size.width - 96) / world.width, Math.max(0, size.height - 160) / world.height);
+  const zoom = view.zoom ?? fitZoom;
+  const centre = { x: size.width / 2, y: size.height / 2 + 24 };
+
+  /* Zoom about a point: the world point under it stays under it. */
+  const zoomTo = (target: number, at?: { x: number; y: number }) =>
+    setView((current) => {
+      const from = current.zoom ?? fitZoom;
+      const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, target));
+      const anchor = at ?? centre;
+      const ratio = next / from;
+      return {
+        zoom: next,
+        x: anchor.x - centre.x - (anchor.x - centre.x - current.x) * ratio,
+        y: anchor.y - centre.y - (anchor.y - centre.y - current.y) * ratio,
+      };
+    });
+  /* The wheel zooms the map and must not scroll the gallery or page around it, so it is a native listener that is not passive (React's wheel handler cannot prevent the default); it reads the latest zoom through the handler it calls. */
+  const onWheel = (event: WheelEvent) => {
+    event.preventDefault();
+    const element = stage.current;
+    if (!element) return;
+    const bounds = element.getBoundingClientRect();
+    zoomTo(zoom * (event.deltaY < 0 ? 1.1 : 1 / 1.1), {
+      x: event.clientX - bounds.left,
+      y: event.clientY - bounds.top,
+    });
+  };
+  const wheel = useRef(onWheel);
+  useEffect(() => {
+    wheel.current = onWheel;
+  });
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const listener = (event: WheelEvent) => wheel.current(event);
+    element.addEventListener("wheel", listener, { passive: false });
+    return () => element.removeEventListener("wheel", listener);
+  }, []);
+  /* A node reached from the keyboard may sit outside the stage: pan just enough to bring it in, keeping clear of the header. */
+  const reveal = (node: GraphNode) => {
+    const x = centre.x + view.x + (node.x - world.width / 2) * zoom;
+    const y = centre.y + view.y + (node.y - world.height / 2) * zoom;
+    const margin = 48;
+    const right = size.width - margin;
+    const top = 120;
+    const bottom = size.height - 80;
+    const dx = x < margin ? margin - x : x > right ? right - x : 0;
+    const dy = y < top ? top - y : y > bottom ? bottom - y : 0;
+    if (dx || dy)
+      setView((current) => ({ ...current, x: current.x + dx, y: current.y + dy }));
+  };
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("button")) return;
+    drag.current = { x: event.clientX, y: event.clientY, moved: false };
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const dx = event.clientX - drag.current.x;
+    const dy = event.clientY - drag.current.y;
+    drag.current = { x: event.clientX, y: event.clientY, moved: true };
+    setView((current) => ({
+      ...current,
+      x: current.x + dx,
+      y: current.y + dy,
+    }));
+  };
+  const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    if (!drag.current.moved) setSelected(null);
+    drag.current = null;
+    setDragging(false);
+    event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+
+  /* The details live in the shell's right pane, like a paper in Papers: the chosen node's kind, name, and what it is, Open, and what it connects to; with nothing chosen, how to choose. Choosing a node opens the pane (GraphPaneSync); closing it keeps the choice. */
+  const kindDot = "size-2.5 shrink-0 rounded-full bg-muted-foreground data-[kind=project]:bg-hue-blue data-[kind=chat]:bg-transparent data-[kind=chat]:shadow-[inset_0_0_0_1.5px_var(--foreground)] data-[kind=paper]:bg-hue-green";
+  const pane: ShellPane = {
+    title: "Details",
+    sheet: "interactive",
+    body: active ? (
+      <div className="flex flex-col gap-6 px-4 pt-4 pb-10">
+        <div>
+          <p className="muted flex items-center gap-2 type-tiny">
+            <span className={kindDot} data-kind={active.kind} aria-hidden="true" />
+            {kindNames[active.kind]}
+          </p>
+          <h2 className="mt-2 type-lead font-semibold leading-snug">
+            <MathText text={active.label} />
+          </h2>
+          <p className="muted mt-1 type-small">{active.detail}</p>
+        </div>
+        {active.kind !== "paper" && (
+          <Button className="self-start" onClick={() => open(active)}>
+            {active.kind === "chat" ? "Open chat" : "Open project"}
+          </Button>
+        )}
+        <section aria-labelledby="graph-related">
+          <h3 id="graph-related" className={cn("flex items-center justify-between py-1", sidebarNavSectionTitle)}>
+            Connected <span className="tabular-nums">{related.length}</span>
+          </h3>
+          {related.length === 0 ? (
+            <p className="muted px-2 type-small">No visible connections.</p>
+          ) : (
+            <ul className="flex flex-col gap-0.5">
+              {related.map((node) => (
+                <li key={node.id}>
+                  <button
+                    type="button"
+                    className="sidebar-nav-item flex min-h-8 w-full items-center gap-2 px-2 py-1.5 bg-transparent text-foreground border-0 rounded-(--radius) align-left type-small transition-[background-color,color] duration-(--motion-control-duration) ease-[ease] hover:not-disabled:bg-surface-hover focus-visible:bg-surface-hover data-[selected=true]:bg-surface-hover data-[selected=true]:font-semibold disabled:opacity-45! disabled:cursor-not-allowed"
+                    onClick={() => setSelected(node.id)}
+                    onMouseEnter={() => setHovered(node.id)}
+                    onMouseLeave={() => setHovered(null)}
+                  >
+                    <span
+                      className="size-2 shrink-0 rounded-full bg-muted-foreground data-[kind=project]:bg-hue-blue data-[kind=chat]:bg-transparent data-[kind=chat]:shadow-[inset_0_0_0_1.5px_currentColor] data-[kind=paper]:bg-hue-green group-aria-[pressed=false]/graph-chip:opacity-35"
+                      data-kind={node.kind}
+                      aria-hidden="true"
+                    />
+                    <Clamp className="min-w-0 flex-1">
+                      <MathText text={node.label} />
+                    </Clamp>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    ) : (
+      <div className="flex h-full items-center justify-center p-(--pad-surface)">
+        <EmptyState icon={<Network />} title="No node chosen" description="Choose a chat, a project, or a paper on the map to see what it connects to." />
+      </div>
+    ),
+  };
+}
+
+/* Opens the right pane when a node is chosen, once per choice; on a phone the shell knows it is one only after its first measure, so it is asked again then. */
+function GraphPaneSync({ id }: { id: string | null }) {
+  const { openRight, mobile } = useShellControls();
+  useEffect(() => {
+    if (id) openRight();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, mobile]);
+  return null;
+}

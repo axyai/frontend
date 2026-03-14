@@ -7,6 +7,7 @@ import type { MarkdownFence, MarkdownFenceRenderer } from "@thry/ui/content/Mark
 import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+import { ArtifactView } from "@/components/products/axya/Artifacts";
 import { PendingArtifact } from "@/components/products/axya/artifacts/Frame";
 import type { ArtifactData } from "@/lib/axya/Artifacts";
 import { artifactOfFence, fenceLabel, fenceNames } from "@/lib/axya/artifacts/Fence";
@@ -171,6 +172,7 @@ export function ReplyArtifact({ artifact }: { artifact: ArtifactData }) {
   if (!artifactIsLarge(artifact))
     return (
       <div className="my-3 flex min-w-0 flex-col items-start gap-1 [&>:first-child]:w-full">
+        <ArtifactView artifact={artifact} />
       </div>
     );
   const title = artifactTitle(artifact);
@@ -196,6 +198,7 @@ export function ReplyArtifact({ artifact }: { artifact: ArtifactData }) {
       <DisclosureBody open={open} id={id}>
         {opened && (
           <div className="flex flex-col items-start gap-1 px-3 pb-3 [&>:first-child]:w-full">
+            <ArtifactView artifact={artifact} />
           </div>
         )}
       </DisclosureBody>

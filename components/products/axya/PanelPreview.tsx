@@ -7,6 +7,7 @@ import { Clamp } from "@thry/ui/foundations/Clamp";
 import { Select } from "@thry/ui/pickers/Select";
 import { toast } from "@thry/ui/feedback/Toast";
 import { useA4Frame } from "@thry/ui/workspace/useA4Frame";
+import { type AxyaPanelSaving } from "@/components/products/axya/AxyaGraphPanel";
 import { Board, type BoardCollaborator, type BoardPageDefinition } from "@/components/products/eigennote/Board";
 import { axyaPanelPeople } from "@/lib/axya/ChatPeople";
 import type { AxyaVersionedPanel } from "@/lib/axya/PanelVersions";
@@ -65,7 +66,7 @@ export function AxyaPanelPreview({
   /* Forces the PDF panel's look, for the library. */
   pdfState?: any;
   /* How the Graph and Code panels' saves behave, for the library: instant, slow, or fails. */
-  saving?: any;
+  saving?: AxyaPanelSaving;
 }) {
   /* Only the PDF lays out A4 paper, so only it sets the pane's width; the other panels fill the pane as it stands, and switching tabs never resizes it (their frames differ by a toolbar's height or a gutter, which would each ask for a slightly different width). */
   const sizesPane = panel === "PDF";

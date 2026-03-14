@@ -14,6 +14,8 @@ import { parseDerivation, parseFlashcards, parseQuiz, parseWalkthrough, quizRepo
 import { useArtifactHost } from "@/components/products/axya/artifacts/ArtifactHost";
 import { toast } from "@thry/ui/feedback/Toast";
 import { errorMessage } from "@/lib/api/http";
+import { saveCardRows } from "@/lib/api/cards";
+import { refreshCardsDue } from "@/lib/axya/CardsDue";
 import { openEntry } from "@/lib/navigation";
 import { cn } from "@thry/ui/lib/utils";
 
@@ -402,7 +404,9 @@ export function FlashcardsArtifact({ content }: { content: string }) {
     if (!host || saving !== "idle") return;
     setSaving("saving");
     try {
+      await saveCardRows(deck.cards, host.chatId);
       setSaving("saved");
+      void refreshCardsDue();
     } catch (error) {
       setSaving("idle");
       toast({ title: "The cards were not saved", description: errorMessage(error), tone: "failure" });

@@ -11,6 +11,7 @@ import { Slider } from "@thry/ui/inputs/Slider";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Menu } from "@thry/ui/overlays/Menu";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { GraphPlot } from "@/components/products/axya/GraphPlot";
 import { ArtifactCode } from "@/components/products/axya/artifacts/Frame";
 import { findExtrema, findRoots } from "@/lib/axya/panels/Graph";
 import type { Viewport } from "@/lib/axya/artifacts/Expression";
@@ -144,6 +145,7 @@ function GraphView() {
           </li>
         </ol>
         <div className="min-w-0 p-3">
+          <GraphPlot expressions={expressions} view={view} onViewChange={setView} home={home} label="Damped oscillator" className="overflow-hidden rounded-(--radius-card) border border-line" />
         </div>
       </div>
     </div>
