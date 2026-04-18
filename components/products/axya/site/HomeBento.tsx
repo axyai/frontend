@@ -2,6 +2,7 @@
 
 import { Check } from "@thry/ui/icons";
 import { BrandMarks } from "@/components/BrandMarks";
+import { BrandMark } from "@/components/products/Shared";
 import { siteConfig } from "@/config/site";
 import { chatBubble } from "@thry/ui/chat/Conversation";
 import { Loader } from "@thry/ui/feedback/Loader";
@@ -49,6 +50,7 @@ export function Keys() {
     <ul aria-label="Providers" className="m-0 flex w-full min-w-0 list-none flex-wrap items-center gap-x-6 gap-y-3.5 p-0">
       {providers.map((provider) => (
         <li key={provider.brand} className="flex items-center gap-2">
+          <BrandMark brand={provider.brand} paint className="size-[18px]" />
           <span>{provider.name}</span>
         </li>
       ))}

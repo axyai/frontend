@@ -13,6 +13,7 @@ import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import { PaneFooter } from "@thry/ui/workspace/Pane";
 import { Badge } from "@thry/ui/feedback/Badge";
+import { BrandMark } from "@/components/products/Shared";
 import { ProductMark } from "@thry/ui/brand/ProductLogo";
 import { SectionLabel } from "@thry/ui/foundations/SectionLabel";
 import {
@@ -50,7 +51,7 @@ export function ProviderMark({
       </span>
     );
   if (provider.brand)
-    {}
+    return <BrandMark brand={provider.brand} paint className={className} />;
   return null;
 }
 
@@ -414,6 +415,7 @@ function LiveProviderMark({ provider }: { provider: string }) {
       </span>
     );
   const brand = providerBrands[provider];
+  return brand ? <BrandMark brand={brand} paint /> : null;
 }
 
 /* The composer's model control in the signed-in app, on the backend's own list (lib/axya/ChatModels.ts): one section per provider the person can use (the platform's model when their plan includes it, each provider they hold a key for, and the local test model while developing), the current one checked, then Fusion (several models at once, fusion/FusionPicker.tsx: a choice for this chat, never saved as the default), then Manage models, which opens Settings at Models. Choosing a single model saves it as the person's default. With nothing that can answer, the trigger reads No model and the menu says how to add a key; while the list is read the trigger says so, and a failed read offers Try again. */

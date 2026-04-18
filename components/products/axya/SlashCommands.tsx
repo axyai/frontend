@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { AlertCircle, BookOpen, Slash, ChartLine, CheckCircle, CircleHelp, FileText, FunctionSquare, GitCompare, GraduationCap, Library, Lightbulb, ListChecks, ListTree, Microscope, PenLine, PencilRuler, Quote, RotateCcw, Route, ScrollText, Search, Shapes, Sigma, Telescope, X } from "@thry/ui/icons";
 import { Flashcards } from "@/components/AxyaIcons";
 import { entryHref } from "@/lib/navigation";
+import { BrandMark } from "@/components/products/Shared";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { Loader } from "@thry/ui/feedback/Loader";
 import { Shortcut } from "@thry/ui/foundations/Shortcut";
@@ -113,6 +114,8 @@ export const promptCommands: SlashCommand[] = [
   ask("cite", "Cite", "BibTeX and a formatted reference", <Quote />, "research", [option("paper", "A paper's title, arXiv id, or DOI"), option("style", "The reference style; BibTeX when empty", false, [{ value: "BibTeX", label: "BibTeX" }, { value: "APA", label: "APA" }, { value: "MLA", label: "MLA" }, { value: "Chicago", label: "Chicago" }, { value: "IEEE", label: "IEEE" }])], (v) => `Give the citation for ${v.paper} in ${or(v.style, "BibTeX")}.`, ["bibtex"]),
   ask("quiz", "Quiz me", "Questions one at a time, with feedback", <ScrollText />, "ai", [option("subject", "What to be quizzed on"), option("questions", "How many questions; 5 when empty", false, [{ value: "3", label: "3 questions" }, { value: "5", label: "5 questions" }, { value: "10", label: "10 questions" }])], (v) => `Quiz me on ${v.subject} with ${or(v.questions, "5")} questions, one at a time, and tell me after each answer what I got right or wrong.`, ["test"]),
   ask("flashcards", "Flashcards", "Cards to save and review later", <Flashcards />, "ai", [option("subject", "What the cards cover; empty for this chat", false)], (v) => `Make flashcards on ${or(v.subject, "this chat")}, one idea per card, a question on the front and the answer on the back.`, ["cards"]),
+  ask("lean", "Formalize in Lean", "A Lean 4 statement and proof with Mathlib", <BrandMark brand="lean" />, "code", [option("statement", "The statement to formalize")], (v) => `Formalize in Lean 4 with Mathlib: ${v.statement}. Give the statement and then a proof.`, ["formalize"]),
+  ask("latex", "LaTeX", "Typeset it in LaTeX", <BrandMark brand="latex" />, "code", [option("content", "What to typeset")], (v) => `Write in LaTeX: ${v.content}`, ["tex"]),
   ask("tikz", "TikZ figure", "A figure drawn in TikZ", <Shapes />, "code", [option("figure", "What the figure shows")], (v) => `Draw as a TikZ figure: ${v.figure}`, ["figure"]),
   ask("plot", "Plot", "A graph of a function or data", <ChartLine />, "math", [option("what", "A function or data to plot")], (v) => `Plot ${v.what}.`),
   ask("write", "Improve writing", "Clearer, more precise prose", <PenLine />, "ai", [option("text", "The text to improve, or leave it for the message", false)], (v) => (v.text ? `Improve the writing, clearer and more precise, keeping the meaning:\n\n${v.text}` : "Improve the writing below, clearer and more precise, keeping the meaning."), ["edit"]),

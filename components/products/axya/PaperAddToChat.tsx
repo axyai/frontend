@@ -15,6 +15,7 @@ import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
 import { errorMessage } from "@/lib/api/http";
 import { paperImportOf, type PaperRow } from "@/lib/api/papers";
 import { fetchArxivPdf, fetchDoiPdf } from "@/lib/api/pdfs";
+import { zoteroPdfToChat } from "@/lib/api/connections";
 import { deleteAxyaChat, startAxyaChat, useAxyaSidebarState } from "@/lib/axya/SidebarState";
 import { openEntry } from "@/lib/navigation";
 
@@ -82,7 +83,7 @@ function AddDialog({ open, paper, zotero, onClose }: { open: boolean; paper: Pap
         chatId = (await startAxyaChat(chatTitle)).id;
         madeChat.current = chatId;
       }
-      if (route.kind === "zotero") {}
+      if (route.kind === "zotero") await zoteroPdfToChat(route.itemId, chatId);
       else if (route.kind === "arxiv") await fetchArxivPdf(chatId, route.id);
       else await fetchDoiPdf(chatId, route.doi);
       /* A chat made on an earlier try, before the person chose another, is not left behind empty. */
