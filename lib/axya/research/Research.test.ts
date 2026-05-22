@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plainStored, readGrounding, readResearch, reportSections, researchMarkdown, withoutStoredBlocks, type ResearchRecord } from "./StoredBlocks";
 import { carryHomeSearch, chooseSearch, searchBody, searchChoiceOf } from "./SearchChoice";
+import { applyResearchText, heldResearchText, seedResearchText } from "./ResearchText";
 /* The server's own modules, read from the backend beside this repository, so the page and the server never read the stored forms differently. */
 import * as grounding from "../../../../backend/src/ai/web/grounding-format";
 import * as research from "../../../../backend/src/ai/research/research-format";
@@ -100,5 +101,14 @@ describe("the Search choice", () => {
 
 describe("a report written live", () => {
   it("joins pieces at their offsets and drops a piece past a gap", () => {
+    seedResearchText("m1", "Hilbert ");
+    applyResearchText({ type: "research.text", message_id: "m1", offset: 8, delta: "proved " });
+    applyResearchText({ type: "research.text", message_id: "m1", offset: 40, delta: "lost" });
+    applyResearchText({ type: "research.text", message_id: "m1", offset: 15, delta: "it." });
+    expect(heldResearchText("m1")).toBe("Hilbert proved it.");
+    seedResearchText("m1", "Hilbert");
+    expect(heldResearchText("m1")).toBe("Hilbert proved it.");
+    seedResearchText("m1", "Hilbert proved it. More stored.");
+    expect(heldResearchText("m1")).toBe("Hilbert proved it. More stored.");
   });
 });

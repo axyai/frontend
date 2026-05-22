@@ -11,6 +11,7 @@ import { ArtifactView } from "@/components/products/axya/Artifacts";
 import { PendingArtifact } from "@/components/products/axya/artifacts/Frame";
 import type { ArtifactData } from "@/lib/axya/Artifacts";
 import { artifactOfFence, fenceLabel, fenceNames } from "@/lib/axya/artifacts/Fence";
+import { fusionFences, fusionMarks } from "@/components/products/axya/fusion/FusionMarks";
 
 /* The fenced blocks of a chat reply that Axya draws as artifacts (the fence names and formats are in lib/axya/artifacts/Fence.ts), each drawn by Artifacts.tsx's ArtifactView. Plain code fences stay Markdown's own CodeSnippet. A small artifact is drawn in the flow; a large one (TikZ and LaTeX always, the rest past the sizes below) is a one-line titled card that opens the artifact in place. While the reply is still arriving, a fence that has not closed is a quiet pending block naming what is being written, never a half-parsed figure; it becomes the artifact when its fence closes. */
 
@@ -214,4 +215,7 @@ const drawFence: MarkdownFenceRenderer = (fence) => {
   return <ReplyArtifact key={`fence-${fence.index}`} artifact={artifact} />;
 };
 
-export const replyFences: Record<string, MarkdownFenceRenderer> = { ...Object.fromEntries(fenceNames.map((name) => [name, drawFence])) };
+export const replyFences: Record<string, MarkdownFenceRenderer> = { ...Object.fromEntries(fenceNames.map((name) => [name, drawFence])), ...fusionFences };
+
+/* A reply's inline marks beside its citation chips: a fused answer's support marks (fusion/FusionMarks.tsx). */
+export const replyMarks = fusionMarks;

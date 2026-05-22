@@ -1,11 +1,13 @@
 "use client";
 
 import { toast } from "@thry/ui/feedback/Toast";
+import type { ChatMessage } from "@/components/products/axya/ChatPanel";
 import { deleteMessageRow, restoreMessageRow } from "@/lib/api/messages";
+import type { ThreadChange } from "@/lib/axya/live/ThreadFeed";
 import { failureSentence } from "@thry/ui/lib/failure";
 
 /* Deletes a message from a chat at once, for everyone in it, with Undo in its toast. `rows` is everything that goes (a question takes every version of its reply), the message itself last; `apply` changes this page's thread without waiting for the live connection to say so. The server keeps what was deleted for 30 days, so Undo puts back exactly what left; a refusal puts it back at once with the server's sentence. */
-export function deleteMessage(message: any, rows: readonly any[], apply: (change: any) => void) {
+export function deleteMessage(message: ChatMessage, rows: readonly ChatMessage[], apply: (change: ThreadChange) => void) {
   const rowId = message.rowId;
   if (!rowId) return;
   const putBack = () => apply({ kind: "restored", messages: [...rows] });

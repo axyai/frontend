@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { toast } from "@thry/ui/feedback/Toast";
 import { addSource, listSources, refreshSource, removeSource, type LinkedSource, type LinkTarget, type Owner, type ProviderId } from "@/lib/api/connections";
 import { failureSentence } from "@thry/ui/lib/failure";
+import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { onStreamEvent } from "@/lib/notifications";
 
 /* A chat's live connection is for a chat the server knows (a draft chat has no id yet). */
@@ -79,7 +80,13 @@ export function useLinkedSources(owner: Owner | null): SourcesState {
     if (!owner) return;
     if ("chatId" in owner) {
       if (!isId(owner.chatId)) return;
+      const live = acquireLive(owner.chatId);
+      const off = live.on((event) => {
+        if (event.type === "source.changed" || event.type === "source.removed") applyEvent(event);
+      });
       return () => {
+        off();
+        releaseLive(owner.chatId);
       };
     }
     return onStreamEvent((event) => {

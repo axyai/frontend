@@ -10,6 +10,7 @@ import type { MenuSection } from "@thry/ui/overlays/Menu";
 import { Modal } from "@thry/ui/overlays/Modal";
 import { Select } from "@thry/ui/pickers/Select";
 import { PaneFooter } from "@thry/ui/workspace/Pane";
+import { LaneDot } from "@/components/products/axya/fusion/FusionParts";
 import { candidateOf, chooseFusion, setFusionLineup, useFusionChoice } from "@/lib/axya/fusion/FusionChoice";
 import { DRAFT_LABELS } from "@/lib/axya/fusion/FusionFormat";
 import type { FusionCandidate, FusionOptions, FusionRef } from "@/lib/api/fusion";
@@ -65,6 +66,7 @@ function DrafterRow({ candidate, index, disabled, onChange }: { candidate: Fusio
       />
       {label && (
         <span className="inline-flex shrink-0 items-center gap-1.5 type-tiny tabular-nums text-muted-foreground">
+          <LaneDot label={label} provider={candidate.maker || candidate.provider} />
           {label}
         </span>
       )}

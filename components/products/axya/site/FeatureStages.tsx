@@ -9,6 +9,9 @@ import { MessageSquare } from "@thry/ui/icons";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
 import { Avatar, AvatarGroup } from "@thry/ui/people/Avatar";
 import { TypingIndicator } from "@thry/ui/people/Presence";
+import { fusionFences, fusionMarks } from "@/components/products/axya/fusion/FusionMarks";
+import { FusionContext } from "@/components/products/axya/fusion/FusionParts";
+import { FusionSummary } from "@/components/products/axya/fusion/FusionSummary";
 import { homeStage, sitePiece } from "@/components/products/axya/site/HomeParts";
 import type { DraftLabel, FusionRecord, StoredDraft } from "@/lib/axya/fusion/FusionFormat";
 import { modelById } from "@/lib/axya/Models";
@@ -177,6 +180,12 @@ export function FusionStage({ className }: { className?: string }) {
   return (
     <ChatFrame title="Rearranging the alternating harmonic series" className={cn("mx-auto max-w-[920px]", className)}>
       <Asked text={fused.question} />
+      <FusionContext.Provider value={view}>
+        <div className="flex min-w-0 flex-col gap-3">
+          <FusionSummary record={fusionRecord} answer={fused.answer} />
+          <MessageMarkdown text={fused.answer} fences={fusionFences} marks={fusionMarks} idPrefix="axya-site-fused" />
+        </div>
+      </FusionContext.Provider>
     </ChatFrame>
   );
 }

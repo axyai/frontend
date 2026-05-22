@@ -1,3 +1,4 @@
+import type { ChatMessage } from "@/components/products/axya/ChatPanel";
 
 /* A chat as a tree of turns rather than a list, so a reply can have versions (Regenerate) and a prompt can be edited and sent again (a fork) without losing what came before. Pure functions over immutable values: each returns a new tree and leaves its input alone. Every node has a parent (ROOT for the first turns), its children in order, and the child its active path follows; `activePath` is the list of turns the thread shows. `restore` makes a node the end of that path without deleting anything, so the next turn forks from it and the old path stays one version away. Versions and forks live only in the session: Axya's messages table has no parent column, so a stored history loads as one path. Ids are the host's, from a counter, never Date.now(). */
 
@@ -12,7 +13,7 @@ export type TreeNode<M> = {
   active: number;
 };
 
-export type MessageTree<M = any> = {
+export type MessageTree<M = ChatMessage> = {
   nodes: Readonly<Record<string, TreeNode<M>>>;
   /* A restored end of the active path; null follows the active branches to a leaf. */
   end: string | null;
@@ -22,12 +23,12 @@ type Identified = { id: string };
 
 const rootNode = <M>(): TreeNode<M> => ({ id: ROOT, message: null, parent: null, children: [], active: 0 });
 
-export function emptyTree<M extends Identified = any>(): MessageTree<M> {
+export function emptyTree<M extends Identified = ChatMessage>(): MessageTree<M> {
   return { nodes: { [ROOT]: rootNode<M>() }, end: null };
 }
 
 /* A list of turns as one path. */
-export function fromLinear<M extends Identified = any>(messages: readonly M[]): MessageTree<M> {
+export function fromLinear<M extends Identified = ChatMessage>(messages: readonly M[]): MessageTree<M> {
   let tree = emptyTree<M>();
   for (const message of messages) tree = append(tree, message);
   return tree;

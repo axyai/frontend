@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/http";
 import { finishRecordingUpload, getRecording, getTranscript, listChatRecordings, renameRecordingRow, retryRecordingRow, startRecording, trashRecordingRow, type RecordingKind, type RecordingRow, type RecordingStatus, type TranscriptRow } from "@/lib/api/recordings";
 import { putToBucket } from "@/lib/api/storage";
 import { planLimitOf, type PlanLimitRefusal } from "@/lib/api/usage";
+import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { followRecording } from "@/lib/axya/media/MediaOpen";
 import { failureSentence } from "@thry/ui/lib/failure";
 import { mediaKindOf } from "@/lib/axya/media/Transcript";
@@ -167,7 +168,54 @@ export function useChatRecordings(chatId: string): ChatMedia & { retry: () => vo
   }, [chatId]);
   useEffect(() => {
     if (!isId(chatId)) return;
+    const live = acquireLive(chatId);
+    const off = live.on((event) => {
+      if (event.type !== "recording.changed") return;
+      const id = typeof event.recording_id === "string" ? event.recording_id : null;
+      const known = id ? current(chatId).items.find((item) => item.id === id) : undefined;
+      const change = event.change;
+      if (id && known && (change === "progress" || change === "ready" || change === "failed")) {
+        const total = typeof event.pieces_total === "number" ? event.pieces_total : 0;
+        const done = typeof event.pieces_done === "number" ? event.pieces_done : 0;
+        const status = change === "ready" ? "ready" : change === "failed" ? "failed" : event.status === "queued" ? "queued" : "transcribing";
+        patch(chatId, id, { status, error: typeof event.error === "string" ? event.error : null, ...(total > 0 ? { progress: done / total } : {}), ...(typeof event.duration_ms === "number" ? { durationMs: event.duration_ms } : {}) });
+        if (status !== "transcribing" && status !== "queued") {
+          watching.delete(id);
+          /* The finished row says the rest: who transcribed it, and its length as the file has it. */
+          void getRecording(id).then(
+            (row) => applyRow(chatId, row),
+            () => undefined,
+          );
+        }
+        void readTranscript(id, true);
+        return;
+      }
+      if (id && known && change === "stills") {
+        if (typeof event.stills_status === "string") patch(chatId, id, { stills: event.stills_status as MediaItem["stills"] });
+        void readTranscript(id, true);
+        return;
+      }
+      /* The stored file was written again with a seek index: a player on the stored file reads it from its new address (one still on the file just recorded keeps that). */
+      if (id && known && change === "seekable") {
+        if (!known.url?.startsWith("blob:")) void refreshRecordingUrl(chatId, id);
+        return;
+      }
+      if (id && known && change === "renamed" && typeof event.title === "string") {
+        patch(chatId, id, { title: event.title });
+        return;
+      }
+      void readChatRecordings(chatId);
+    });
+    /* What changed while the line was down is read once it is back; the first welcome is the page's start, read already. */
+    let welcomes = live.current.state === "live" || live.current.state === "reconnecting" ? 1 : 0;
+    const offWelcome = live.onWelcome(() => {
+      welcomes += 1;
+      if (welcomes > 1) void readChatRecordings(chatId);
+    });
     return () => {
+      off();
+      offWelcome();
+      releaseLive(chatId);
     };
   }, [chatId]);
   useSyncExternalStore(subscribe, () => version, () => 0);

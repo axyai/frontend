@@ -1,3 +1,6 @@
+/* The fixtures the public site shows Axya with: one research conversation about the smallest gaps between eigenvalues of Wigner matrices, the papers it cites (real papers, cited with their real authors, venues, and years; each passage paraphrases the paper's abstract), the people in the chat (historical mathematicians), and the reader's projects and chats in the sidebar. Nothing here is fetched or sent anywhere. */
+
+import type { ChatMessage } from "@/components/products/axya/ChatPanel";
 import type { ReferenceSource } from "@thry/ui/content/References";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 
@@ -40,7 +43,7 @@ const firstSources: ReferenceSource[] = [
   source("s3", "Source 3", demoPapers.erdosSchleinYau, "Dyson Brownian motion relaxes the local statistics of the eigenvalues to equilibrium after a short time, which proves universality for matrices with a small Gaussian part.", 0.82),
 ];
 
-export const demoConversation: any[] = [
+export const demoConversation: ChatMessage[] = [
   {
     id: "d1",
     role: "user",
@@ -170,7 +173,7 @@ export function demoPassageChip(color: string): ContextItem {
 export const demoFollowUp = { typed: "Why are the smallest gaps so much smaller than the typical spacing?", reply: demoConversation[3] };
 
 /* The hero's Lean scene: the reader asks for a formal proof, and the reply gives the induction in words and then in Lean 4 with Mathlib (the proof in demoArtifacts.lean below, which checks). */
-export const demoLeanFollowUp: { typed: string; reply: any } = {
+export const demoLeanFollowUp: { typed: string; reply: ChatMessage } = {
   typed: "Prove in Lean that the first n odd numbers sum to n squared.",
   reply: {
     id: "d4-lean",
@@ -197,7 +200,7 @@ export const demoLeanFollowUp: { typed: string; reply: any } = {
 };
 
 /* The hero's second scene: the reader asks for the proof's plan, and the reply outlines Bourgade's argument with its sources and draws the plan as a diagram. */
-export const demoPlanFollowUp: { typed: string; reply: any } = {
+export const demoPlanFollowUp: { typed: string; reply: ChatMessage } = {
   typed: "Sketch the plan of Bourgade's proof.",
   reply: {
     id: "d4-plan",

@@ -16,6 +16,7 @@ import {
 } from "@/lib/api/panels";
 import { emptyContent, kindOfType, panelKindNames, readContent, type AnyPanelContent } from "@/lib/axya/panels/PanelContent";
 import { failureSentence } from "@thry/ui/lib/failure";
+import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 
 /* The panels beside each chat, kept in module memory so the pane, its rail, the phone's sheet, and the composer read one copy, and a panel's unsaved edits survive switching panels, closing the pane, or the sheet moving the editor.
 
@@ -113,10 +114,25 @@ export function useChatPanels(chatId: string) {
   useEffect(() => {
     if (!chatId) return;
     if (!lists.has(chatId)) void readChatPanels(chatId);
+    const live = acquireLive(chatId);
+    const offEvent = live.on((event) => {
+      if (event.type !== "panel.changed") return;
+      if (event.change === "deleted") {
+        const id = String(event.panel_id);
+        if (chatPanelsOf(chatId).panels.some((panel) => panel.id === id)) patchList(chatId, (panels) => panels.filter((panel) => panel.id !== id));
+      }
+      void readChatPanels(chatId);
+    });
+    /* What changed while the line was down is read once it is back. */
+    const offWelcome = live.onWelcome(() => void readChatPanels(chatId));
     const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible" && !live.open) void readChatPanels(chatId);
     }, POLL_MS);
     return () => {
+      offEvent();
+      offWelcome();
       window.clearInterval(timer);
+      releaseLive(chatId);
     };
   }, [chatId]);
   return { ...state, retry: () => readChatPanels(chatId) };

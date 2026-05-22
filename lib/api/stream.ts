@@ -3,6 +3,7 @@ import { refreshAccessToken } from "@/lib/api-client";
 import { ApiError } from "@/lib/api/http";
 import type { MessageRow } from "@/lib/api/messages";
 import type { FusionLineup } from "@/lib/api/fusion";
+import type { FusionStreamEvent } from "@/lib/axya/fusion/FusionRuns";
 import { answeredWithError, unreachable } from "@thry/ui/lib/failure";
 import { API_URL } from "@/lib/site-urls";
 
@@ -47,7 +48,7 @@ export type StreamEvent =
   | { type: "done"; assistant_message: StoredReply }
   | { type: "error"; message: string; code: string; retryable: boolean; assistant_message: StoredReply | null }
   /* A fusion's drafts, between `sources` and the fused answer's text (lib/axya/fusion/FusionRuns.ts). */
-  | any;
+  | FusionStreamEvent;
 
 /* The refusal bodies the stream route sends before it starts. */
 export type NoKeyRefusal = { message: string; code: "no_key"; upgrade: boolean; can_store_keys: boolean; local_model: boolean };

@@ -10,6 +10,7 @@ import { BentoGrid, BentoTile } from "@thry/ui/layout/BentoGrid";
 import { AvatarGroup } from "@thry/ui/people/Avatar";
 import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
 import { CommentCard } from "@/components/products/axya/CommentCard";
+import { LaneStack } from "@/components/products/axya/fusion/FusionParts";
 import { HomeSection } from "@/components/products/axya/site/HomeParts";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import { cn } from "@thry/ui/lib/utils";
@@ -73,6 +74,7 @@ function FusionPiece() {
   return (
     <div aria-hidden="true" inert className="flex w-full min-w-0 flex-col gap-4">
       <p className="m-0 flex min-w-0 items-center gap-2.5">
+        <LaneStack labels={["A", "B", "C"]} providers={["anthropic", "openai", "gemini"]} />
         <span className="font-medium">Fused from 3 models</span>
         <span className="truncate text-muted-foreground">1 disagreement</span>
       </p>
@@ -82,6 +84,7 @@ function FusionPiece() {
           {sides.map((side) => (
             <li key={side.who} className="flex min-w-0 flex-col gap-1.5 border-t border-line px-4 py-3 first:border-t-0">
               <span className="flex min-w-0 items-center gap-2 type-small text-muted-foreground">
+                <LaneStack labels={side.providers.map((_, index) => (["A", "B", "C"] as const)[index])} providers={side.providers} />
                 <span className="min-w-0 truncate">{side.who}</span>
               </span>
               <span>{side.claim}</span>
