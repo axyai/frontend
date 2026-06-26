@@ -5,6 +5,8 @@ import { createContext, createElement, useContext, useEffect, useLayoutEffect, u
 import { toast } from "@thry/ui/feedback/Toast";
 import type { ChatSummaryDto, ProjectSummaryDto } from "@/lib/dto/axya";
 import { createChat, createProject, listChats, listProjects, updateChat, updateProject } from "@/lib/axya/AxyaApi";
+import { starRow, trashChatRow, trashProjectRow, unstarRow } from "@/lib/api/trash";
+import { movedManyToTrashToast, movedToTrashToast, onAxyaRestored } from "@/lib/axya/Trash";
 import { axyaMe, onAxyaMe } from "@/lib/axya/Me";
 import { failureSentence } from "@thry/ui/lib/failure";
 import { openEntry } from "@/lib/navigation";
@@ -235,6 +237,9 @@ export function useAxyaSidebarState() {
 export function refreshAxyaLists() {
   if (isLive() && started) void read();
 }
+onAxyaRestored((result) => {
+  if (result.kind === "chat" || result.kind === "project") refreshAxyaLists();
+});
 
 /* Forgets the live rows, as signing out does. */
 export function resetAxyaSidebar() {
@@ -332,6 +337,17 @@ export function trashAxyaChat(id: string, title?: string) {
   const index = list.findIndex((entry) => entry.id === id);
   const chats = list.filter((entry) => entry.id !== id);
   update({ chats, chatTotal: Math.max(0, state().chatTotal - (record ? 1 : 0)), archivedTotal: Math.max(0, state().archivedTotal - (record?.archived ? 1 : 0)) });
+  commit(
+    "move the chat to the trash",
+    () => trashChatRow(id),
+    () => {
+      if (!record) return;
+      const restored = [...state().chats];
+      restored.splice(Math.min(index, restored.length), 0, record);
+      update({ chats: restored, chatTotal: state().chatTotal + 1, archivedTotal: state().archivedTotal + (record.archived ? 1 : 0) });
+    },
+    () => movedToTrashToast({ kind: "chat", id, title: record?.label ?? title ?? "" }),
+  );
 }
 /* Several chats at once (the chats page's selection): one toast and one Undo; any the server refused come back with its sentence. */
 export function trashAxyaChats(ids: string[]) {
@@ -340,6 +356,15 @@ export function trashAxyaChats(ids: string[]) {
   const gone = new Set(ids);
   const leaving = before.filter((chat) => gone.has(chat.id));
   update({ chats: before.filter((chat) => !gone.has(chat.id)), chatTotal: Math.max(0, state().chatTotal - leaving.length), archivedTotal: Math.max(0, state().archivedTotal - leaving.filter((chat) => chat.archived).length) });
+  void Promise.allSettled(ids.map((id) => trashChatRow(id))).then((results) => {
+    const moved = ids.filter((_, index) => results[index].status === "fulfilled");
+    const refused = results.find((result) => result.status === "rejected") as PromiseRejectedResult | undefined;
+    if (refused) {
+      toast({ title: moved.length ? `Could not move ${ids.length - moved.length} of the chats` : "Could not move the chats to the trash", description: failureSentence(refused.reason, "The change was not saved."), tone: "failure" });
+      void read();
+    }
+    movedManyToTrashToast(moved.map((id) => ({ kind: "chat" as const, id })));
+  });
 }
 
 /* The older name, kept for pages that still call it: deleting a chat is moving it to the trash. */
@@ -349,6 +374,11 @@ export const deleteAxyaChat = trashAxyaChat;
 export function setAxyaChatStarred(id: string, starred: boolean) {
   const previous = state().chats.find((chat) => chat.id === id)?.starred;
   patchChat(id, { starred: starred || undefined });
+  commit(
+    starred ? "star the chat" : "unstar the chat",
+    () => (starred ? starRow("chat", id) : unstarRow("chat", id)),
+    () => patchChat(id, { starred: previous }),
+  );
 }
 
 /* Whether the reader may delete a chat: only its owner may. */
@@ -362,6 +392,11 @@ export function canDeleteAxyaChat(chat: Pick<AxyaChat, "ownerId"> | undefined) {
 export function setAxyaProjectStarred(id: string, starred: boolean) {
   const previous = state().projects.find((project) => project.id === id)?.starred;
   patchProject(id, { starred: starred || undefined });
+  commit(
+    starred ? "star the project" : "unstar the project",
+    () => (starred ? starRow("project", id) : unstarRow("project", id)),
+    () => patchProject(id, { starred: previous }),
+  );
 }
 
 /* A project's title or description; shown at once and sent; the route refuses what the reader's role does not allow. A star goes through setAxyaProjectStarred. */
@@ -404,11 +439,22 @@ export function trashAxyaProject(id: string, title?: string) {
   const list = state().projects;
   const project = list.find((entry) => entry.id === id);
   if (!project) {
+    commit("move the project to the trash", () => trashProjectRow(id), () => undefined, () => movedToTrashToast({ kind: "project", id, title: title ?? "" }));
     return;
   }
   const index = list.indexOf(project);
   const chats = state().chats;
   update({ projects: list.filter((entry) => entry.id !== id), chats: chats.filter((chat) => chat.projectId !== id) });
+  commit(
+    "move the project to the trash",
+    () => trashProjectRow(id),
+    () => {
+      const projects = [...state().projects];
+      projects.splice(Math.min(index, projects.length), 0, project);
+      update({ projects, chats });
+    },
+    () => movedToTrashToast({ kind: "project", id, title: project.title }),
+  );
 }
 
 export function canDeleteAxyaProject(project: Pick<AxyaProject, "role"> | undefined) {

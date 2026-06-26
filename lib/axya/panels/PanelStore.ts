@@ -3,6 +3,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { toast } from "@thry/ui/feedback/Toast";
 import { ApiError } from "@/lib/api/http";
+import { trashPanelRow } from "@/lib/api/trash";
+import { movedToTrashToast } from "@/lib/axya/Trash";
 import {
   createPanelRow,
   getPanelRow,
@@ -195,6 +197,21 @@ export function deletePanel(chatId: string, id: string) {
   patchList(chatId, (panels) => panels.filter((panel) => panel.id !== id));
   cancelSave(id);
   forgetDraft(id);
+  trashPanelRow(id).then(
+    () => {
+      docs.delete(id);
+      notify();
+      movedToTrashToast({ kind: "panel", id, title: removed.title, onRestored: () => void readChatPanels(chatId) });
+    },
+    (error: unknown) => {
+      patchList(chatId, (panels) => {
+        const next = [...panels];
+        next.splice(Math.min(at, next.length), 0, removed);
+        return next;
+      });
+      toast({ title: `Could not move ${removed.title} to the trash`, description: failureSentence(error), tone: "failure" });
+    },
+  );
 }
 
 /* ---------- A panel's document ---------- */

@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/http";
 import { finishRecordingUpload, getRecording, getTranscript, listChatRecordings, renameRecordingRow, retryRecordingRow, startRecording, trashRecordingRow, type RecordingKind, type RecordingRow, type RecordingStatus, type TranscriptRow } from "@/lib/api/recordings";
 import { putToBucket } from "@/lib/api/storage";
 import { planLimitOf, type PlanLimitRefusal } from "@/lib/api/usage";
+import { movedToTrashToast } from "@/lib/axya/Trash";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { followRecording } from "@/lib/axya/media/MediaOpen";
 import { failureSentence } from "@thry/ui/lib/failure";
@@ -431,6 +432,14 @@ export function trashRecording(chatId: string, id: string) {
   if (!item) return;
   publish(chatId, { ...list, items: list.items.filter((entry) => entry.id !== id) });
   watching.delete(id);
+  trashRecordingRow(id).then(
+    () => movedToTrashToast({ kind: "recording", id, title: item.title, onRestored: () => void readChatRecordings(chatId) }),
+    (error: unknown) => {
+      const after = current(chatId);
+      if (!after.items.some((entry) => entry.id === id)) publish(chatId, { ...after, items: [item, ...after.items] });
+      toast({ title: "Could not move the recording to the trash", description: failureSentence(error), tone: "failure" });
+    },
+  );
 }
 
 /* Transcribes a failed recording again, from the piece that failed. */

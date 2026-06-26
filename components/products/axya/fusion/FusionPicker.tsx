@@ -13,6 +13,7 @@ import { PaneFooter } from "@thry/ui/workspace/Pane";
 import { LaneDot } from "@/components/products/axya/fusion/FusionParts";
 import { candidateOf, chooseFusion, setFusionLineup, useFusionChoice } from "@/lib/axya/fusion/FusionChoice";
 import { DRAFT_LABELS } from "@/lib/axya/fusion/FusionFormat";
+import { openAxyaSettings } from "@/lib/axya/SettingsRequest";
 import type { FusionCandidate, FusionOptions, FusionRef } from "@/lib/api/fusion";
 import { cn } from "@thry/ui/lib/utils";
 
@@ -35,7 +36,7 @@ const key = (ref: FusionRef) => `${ref.provider}:${ref.model}`;
 /* Fusion as a menu item: chosen like a model when it can run; without the plan it says which plan has it and opens the plans; without two working providers it says so and opens AI settings. */
 function fusionItem(options: FusionOptions, on: boolean) {
   if (!options.entitled) return { id: "fusion", label: "Fusion", description: `Comes with the ${options.plans} plan. See plans`, icon: <GitMerge /> };
-  if (!options.available) return { id: "fusion", label: "Fusion", description: options.reason === "keys" ? "Needs keys for two providers" : (options.message ?? "Fewer than two models can answer"), icon: <GitMerge /> };
+  if (!options.available) return { id: "fusion", label: "Fusion", description: options.reason === "keys" ? "Needs keys for two providers" : (options.message ?? "Fewer than two models can answer"), icon: <GitMerge />, onSelect: () => openAxyaSettings("models") };
   return { id: "fusion", label: "Fusion", description: "Several models, one fused answer", icon: <GitMerge />, checked: on, onSelect: () => chooseFusion(true) };
 }
 

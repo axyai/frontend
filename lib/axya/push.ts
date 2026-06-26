@@ -1,5 +1,7 @@
 "use client";
 
+import { removePushSubscription, savePushSubscription } from "@/lib/api/notifications";
+
 /* Push messages on this device: the service worker (public/notify-sw.js) shows them and opens the place they are about. The browser's permission is asked only from `enablePush`, which only a person's press on the settings control calls, never on page load. */
 
 const WORKER = "/notify-sw.js";
@@ -40,6 +42,7 @@ export async function enablePush(publicKey: string): Promise<PushState> {
   const existing = await worker.pushManager.getSubscription();
   const subscription = existing ?? (await worker.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }));
   try {
+    await savePushSubscription(subscription.toJSON());
   } catch (reason) {
     if (!existing) await subscription.unsubscribe().catch(() => undefined);
     throw reason;
@@ -52,6 +55,7 @@ export async function disablePush(): Promise<PushState> {
   const found = await registration();
   const subscription = await found?.pushManager.getSubscription();
   if (subscription) {
+    await removePushSubscription(subscription.endpoint);
     await subscription.unsubscribe().catch(() => undefined);
   }
   return pushSupported() && Notification.permission === "denied" ? "denied" : "off";

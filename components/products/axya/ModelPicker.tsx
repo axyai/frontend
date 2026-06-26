@@ -25,6 +25,7 @@ import {
   type ModelEntry,
   type ModelStrength,
 } from "@/lib/axya/Models";
+import { openAxyaSettings, useAxyaSettingsAvailable } from "@/lib/axya/SettingsRequest";
 import { chooseChatModel, retryChatModels, useChatModels } from "@/lib/axya/ChatModels";
 import { cn } from "@thry/ui/lib/utils";
 import { glyphTile } from "@thry/ui/pickers/EmojiPicker";
@@ -103,6 +104,7 @@ export function ModelPicker({
   const empty = offered.length === 0;
   const current = modelById(value);
   useModelInUse(empty ? null : value);
+  const settings = useAxyaSettingsAvailable();
   const { motion } = useAppearance();
   /* Switching to one of Axya's own models charges the trigger: a soft field sweeps through it in the accent and the button settles into its lit state. Only on a change, not on load, and only under Full motion (the sweep is movement); the timer clears it, and a change of preference ends it at once. */
   const [seen, setSeen] = useState(value);
@@ -129,6 +131,7 @@ export function ModelPicker({
     id: "manage",
     label: "Manage models",
     icon: <Settings2 />,
+    onSelect: () => openAxyaSettings("models"),
   };
   const sections: MenuSection[] = empty
     ? [
@@ -140,6 +143,9 @@ export function ModelPicker({
               label: "No models available. Enable models in Settings.",
               disabled: true,
             },
+            ...(settings
+              ? [{ ...manage, id: "settings", label: "Open Settings" }]
+              : []),
           ],
         },
       ]
@@ -167,6 +173,7 @@ export function ModelPicker({
               icon: <LayoutGrid />,
               onSelect: () => setPanel(true),
             },
+            ...(settings ? [manage] : []),
           ],
         },
       ].filter((section) => section.items.length > 0);
@@ -240,6 +247,7 @@ export function ModelsDialog({
   const [filter, setFilter] = useState<ModelStrength | null>(null);
   const enabled = useEnabledModels();
   const offered = models ?? enabled;
+  const settings = useAxyaSettingsAvailable();
   const term = query.trim().toLowerCase();
   const visible = useMemo(
     () =>
@@ -330,6 +338,18 @@ export function ModelsDialog({
           {offered.length === 0 ? "No model" : `Current: ${modelById(value).name}`}
         </span>
         <span className="flex items-center gap-2">
+          {settings && (
+            <Button
+              variant="quiet"
+              onClick={() => {
+                close();
+                openAxyaSettings("models");
+              }}
+            >
+              <Settings2 />
+              Manage models
+            </Button>
+          )}
           <Button variant="quiet" onClick={close}>
             Done
           </Button>
@@ -423,7 +443,8 @@ export function AxyaModelControl({ className }: { className?: string }) {
   const models = useChatModels();
   /* Fusion sits beside the single models: several models at once, then one fused answer (fusion/FusionPicker.tsx). */
   const fusion = useFusionMenu();
-  const manage = { id: "manage", label: "Manage models", icon: <Settings2 /> };
+  const settings = useAxyaSettingsAvailable();
+  const manage = { id: "manage", label: "Manage models", icon: <Settings2 />, onSelect: () => openAxyaSettings("models") };
   const empty = models.status === "ready" && models.options.length === 0;
   const sections: MenuSection[] =
     models.status === "error"
@@ -431,7 +452,7 @@ export function AxyaModelControl({ className }: { className?: string }) {
       : models.status === "loading"
         ? [{ id: "loading", items: [{ id: "loading", label: "Reading your models", disabled: true }] }]
         : empty
-          ? [{ id: "none", items: [{ id: "none", label: "Add an API key in Settings to start chatting.", disabled: true }] }]
+          ? [{ id: "none", items: [{ id: "none", label: "Add an API key in Settings to start chatting.", disabled: true }, ...(settings ? [{ ...manage, id: "settings", label: "Open Settings" }] : [])] }]
           : [
               ...models.groups.map((group) => ({
                 id: group.provider,
@@ -453,6 +474,7 @@ export function AxyaModelControl({ className }: { className?: string }) {
               })),
               /* Fusion after the single models: a choice for this chat, never the default (lib/axya/fusion/FusionChoice.ts). */
               ...(fusion.section ? [fusion.section] : []),
+              ...(settings ? [{ id: "manage", items: [manage] }] : []),
             ];
   const current = models.current;
   return (

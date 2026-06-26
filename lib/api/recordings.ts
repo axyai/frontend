@@ -1,4 +1,5 @@
 import { apiFetch as request } from "@/lib/api/http";
+import type { MovedRow } from "@/lib/api/trash";
 
 /* The backend's recordings (backend/src/modules/recordings): a lecture, a seminar, or a talk recorded in the browser or uploaded as an audio or video file, transcribed on the server in pieces, and read back as timed paragraphs. Bringing one in is two requests around the upload: `startRecording` checks the file against the plan (402 `plan_limit` when it is too large or the month's recordings or video time are used) and answers with the address to PUT the file at, then `finishRecordingUpload` queues it. Every route answers 404 for a recording in a chat the person cannot see. */
 
@@ -64,4 +65,4 @@ export const finishRecordingUpload = (id: string) => request<RecordingRow>(`${pa
 export const renameRecordingRow = (id: string, title: string) => request<RecordingRow>(path(id), { method: "PATCH", body: { title } });
 export const retryRecordingRow = (id: string) => request<RecordingRow>(`${path(id)}/retry`, { method: "POST" });
 /* Moves it to the trash; an upload stopped before it finished is removed outright (`cancelled`). */
-export const trashRecordingRow = (id: string) => request<any | { id: string; cancelled: true }>(path(id), { method: "DELETE" });
+export const trashRecordingRow = (id: string) => request<MovedRow | { id: string; cancelled: true }>(path(id), { method: "DELETE" });
