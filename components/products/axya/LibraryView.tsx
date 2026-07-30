@@ -27,6 +27,7 @@ import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
 import { Tooltip } from "@thry/ui/overlays/Tooltip";
 import { PaperAddToChat } from "@/components/products/axya/PaperAddToChat";
 import { LibraryDetail } from "@/components/products/axya/LibraryDetail";
+import { readerHref } from "@/components/products/axya/PdfDocuments";
 import { LibraryRow, LibraryRowsSkeleton } from "@/components/products/axya/LibraryRow";
 import { LibrarySidebar, placeOf } from "@/components/products/axya/LibrarySidebar";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
@@ -226,7 +227,7 @@ export function LibraryView({ page, onAddToChat, onRemove, mode, onMode, findNew
       id: "open",
       items: [
         { id: "open", label: "Open", icon: <BookOpen />, onSelect: () => setItem(item.id) },
-        item.pdf ? { id: "reader", label: "Open in the reader", icon: <BookOpen /> } : { id: "chat", label: "Add to chat", icon: <MessageSquarePlus />, onSelect: () => onAddToChat(item) },
+        item.pdf ? { id: "reader", label: "Open in the reader", icon: <BookOpen />, onSelect: () => router.push(readerHref(item.pdf!)) } : { id: "chat", label: "Add to chat", icon: <MessageSquarePlus />, onSelect: () => onAddToChat(item) },
       ],
     },
     ...(canEdit

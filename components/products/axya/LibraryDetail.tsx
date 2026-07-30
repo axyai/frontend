@@ -26,6 +26,7 @@ import { exportLibrary, type LibraryItem, type LibraryOverview, type ReadStatus 
 import { folderPath, plainReference, READ_STATES } from "@/lib/axya/Library";
 import type { LibraryState } from "@/lib/axya/LibraryState";
 import { failureSentence } from "@thry/ui/lib/failure";
+import { readerHref } from "@/components/products/axya/PdfDocuments";
 import { cn } from "@thry/ui/lib/utils";
 
 /* A saved paper, in the pane beside the list (a sheet on a phone): what it is (title and abstract with their mathematics typeset, every author, where it appeared, its DOI and arXiv id with the category), what to do with it (open the PDF in the reader when it is in a chat, else add it to a chat; open it at the publisher), what the person keeps about it (reading state, star, tags, folders, and a note written in Markdown with TeX, typeset as it is written and saved a moment after the last key), and how to cite it (the library's citation key, the BibTeX entry exactly as an export writes it, and a plain reference in the style of the AMS journals). */
@@ -126,7 +127,7 @@ function Detail({ item, overview, library, onAddToChat, onRemove }: { item: Libr
 
       <div className="flex flex-wrap items-center gap-2">
         {item.pdf ? (
-          <a className={cn(linkButton)} data-control="button" data-variant="primary">
+          <a href={readerHref(item.pdf)} className={cn(linkButton)} data-control="button" data-variant="primary">
             <BookOpen aria-hidden="true" />
             Open in the reader
           </a>

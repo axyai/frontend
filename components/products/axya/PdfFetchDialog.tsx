@@ -6,6 +6,7 @@ import { Field } from "@thry/ui/inputs/Field";
 import { Input } from "@thry/ui/inputs/Input";
 import { Dialog } from "@thry/ui/overlays/Modal";
 import { paperAddress } from "@/components/products/axya/PdfAddress";
+import { fetchChatPaper } from "@/components/products/axya/PdfDocuments";
 
 /* The reader's second way to add a paper, beside Upload: paste an arXiv id, a DOI, or a link to either, and the server fetches the PDF (from arXiv, or the free copy a DOI has). The dialog is one field under its title: the label says what it takes, the line under it gives two examples and then what it understood as it is typed, each short enough for one line. It closes on Add; the reader then shows the paper being fetched, and the server's sentence when it refuses (no such paper, no free copy). */
 export function PdfFetchDialog({ open, chatId, initialText = "", onClose, onAdded }: { open: boolean; chatId: string; initialText?: string; onClose: () => void; onAdded?: (label: string) => void }) {
@@ -23,6 +24,7 @@ export function PdfFetchDialog({ open, chatId, initialText = "", onClose, onAdde
   const add = () => {
     setTried(true);
     if (!address) return;
+    fetchChatPaper(chatId, address);
     onAdded?.(address.kind === "arxiv" ? `arXiv ${address.id}` : `DOI ${address.doi}`);
     close();
   };

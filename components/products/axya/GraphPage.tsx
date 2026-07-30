@@ -8,12 +8,16 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { Network } from "@thry/ui/icons";
+import { Maximize, Minus, Network, Plus } from "@thry/ui/icons";
 import { Button } from "@thry/ui/buttons/Button";
 import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText } from "@thry/ui/content/Math";
+import { MathText, plainMath } from "@thry/ui/content/Math";
+import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
+import { Loader } from "@thry/ui/feedback/Loader";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { useShellControls, type ShellPane } from "@thry/ui/workspace/Shell";
+import { UNREACHABLE } from "@thry/ui/lib/failure";
 import {
   buildAxyaGraph,
   type GraphNode,
@@ -21,6 +25,7 @@ import {
 } from "@/lib/axya/GraphData";
 import {
   navigateAxya,
+  retryAxyaSidebar,
   selectAxyaChat,
   selectAxyaProject,
   useAxyaSidebarState,
@@ -266,6 +271,233 @@ export function AxyaGraphPage({
       </div>
     ),
   };
+
+  return (
+    <AxyaShell active="graph" variant={variant} signedIn={signedIn} right={pane} defaultRightWidth={340}>
+      <div
+        ref={stage}
+        className={cn(
+          /* Clipped rather than hidden: focusing a node outside the stage must never scroll the stage itself, which would shift the whole map with no way back. */
+          "graph-stage relative h-full min-h-0 w-full select-none overflow-clip group/graph-stage [background:radial-gradient(_color-mix(in_oklch,var(--line)_80%,transparent)_1px,transparent_1px_)_0_0_/_24px_24px,var(--background)] cursor-grab",
+          dragging && "graph-stage-dragging cursor-grabbing",
+        )}
+        data-focus={focus ? "" : undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        <figure
+          className="graph-world absolute inset-0 origin-top-left transition-[transform] duration-(--motion-control-duration) ease-(--motion-ease) [.graph-stage-dragging_&]:[transition:none] [:root[data-motion=reduced]_&]:transition-[box-shadow,opacity,color]"
+          aria-label="Relationship map"
+          style={{
+            transform: `translate(${centre.x + view.x}px, ${centre.y + view.y}px) scale(${zoom}) translate(${-world.width / 2}px, ${-world.height / 2}px)`,
+          }}
+        >
+          <svg
+            className="absolute inset-0 overflow-visible"
+            width={world.width}
+            height={world.height}
+            aria-hidden="true"
+          >
+            {edges.map((edge) => {
+              const from = byId.get(edge.from);
+              const to = byId.get(edge.to);
+              if (!from || !to) return null;
+              const lit = linked?.has(edge.from) && linked?.has(edge.to);
+              return (
+                <line
+                  key={edge.id}
+                  className="graph-edge stroke-[color-mix(in_oklch,var(--muted-foreground)_45%,var(--line))] [stroke-width:1.25px] [stroke-linecap:round] transition-[stroke,opacity] duration-(--motion-control-duration) ease-[ease] data-[kind=cites]:[stroke-dasharray:3_5] group-data-focus/graph-stage:opacity-18 group-data-focus/graph-stage:data-lit:opacity-100 group-data-focus/graph-stage:data-lit:stroke-foreground group-data-focus/graph-stage:data-lit:[stroke-width:1.5px]"
+                  data-kind={edge.kind}
+                  data-lit={lit || undefined}
+                  x1={from.x}
+                  y1={from.y}
+                  x2={to.x}
+                  y2={to.y}
+                />
+              );
+            })}
+            {/* The dots, as circles in the same SVG as the edges: every ring is a circle on the node's own centre, so they stay concentric at any zoom (box-shadow rings on a scaled element land between device pixels and look lopsided). A project is a filled dot inside a faint ring, a chat a hollow ring, a paper a filled dot; the chosen node gets a ring of its color 3px out. */}
+            {visible.map((node) => {
+              const lit = hovered === node.id;
+              const chosen = selected === node.id;
+              return (
+                <g
+                  key={node.id}
+                  className="graph-dot [--node:var(--muted-foreground)] data-[kind=project]:[--node:var(--hue-blue)] data-[kind=chat]:[--node:var(--foreground)] data-[kind=paper]:[--node:var(--hue-green)] transition-[opacity] duration-(--motion-control-duration) ease-(--motion-ease) data-dimmed:opacity-22"
+                  data-kind={node.kind}
+                  data-dimmed={(linked ? !linked.has(node.id) : false) || undefined}
+                >
+                  {chosen && <circle cx={node.x} cy={node.y} r={node.r + 4} fill="none" stroke="var(--node)" strokeWidth={2} />}
+                  <g
+                    className="[transform-box:fill-box] [transform-origin:center] transition-[transform] duration-(--motion-control-duration) ease-(--motion-ease) motion-reduced:transition-none motion-off:transition-none"
+                    style={{ transform: lit ? "scale(1.12)" : undefined }}
+                  >
+                    {node.kind === "project" && !chosen && <circle cx={node.x} cy={node.y} r={node.r + 3.5} fill="none" stroke="color-mix(in oklch, var(--node) 40%, transparent)" strokeWidth={1} />}
+                    {node.kind === "chat" ? (
+                      <circle cx={node.x} cy={node.y} r={node.r - 1} fill="var(--panel)" stroke="var(--node)" strokeWidth={2} />
+                    ) : (
+                      <circle cx={node.x} cy={node.y} r={node.r} fill="color-mix(in oklch, var(--node) 85%, var(--background))" />
+                    )}
+                  </g>
+                </g>
+              );
+            })}
+          </svg>
+          <ul className="contents" aria-label="Nodes">
+            {visible.map((node) => {
+              const { r } = node;
+              const dimmed = linked ? !linked.has(node.id) : false;
+              return (
+                <li
+                  key={node.id}
+                  className="absolute"
+                  style={{ left: node.x, top: node.y }}
+                >
+                  <button
+                    type="button"
+                    className={cn(
+                      "graph-node absolute flex -translate-y-1/2 items-center gap-2.5 group/graph-node [--node:var(--muted-foreground)] border-0 p-0 text-foreground cursor-pointer transition-[opacity] duration-(--motion-control-duration) ease-[ease] data-[kind=project]:[--node:var(--hue-blue)] data-[kind=chat]:[--node:var(--foreground)] data-[kind=paper]:[--node:var(--hue-green)] data-dimmed:opacity-22 focus-visible:outline-none",
+                      node.side === "left" && "flex-row-reverse",
+                    )}
+                    data-kind={node.kind}
+                    data-dimmed={dimmed || undefined}
+                    aria-pressed={selected === node.id}
+                    aria-label={`${plainMath(node.label)}, ${node.kind}`}
+                    style={
+                      node.side === "left"
+                        ? { right: -r, height: r * 2 }
+                        : { left: -r, height: r * 2 }
+                    }
+                    onClick={() =>
+                      setSelected((current) =>
+                        current === node.id ? null : node.id,
+                      )
+                    }
+                    onDoubleClick={() => open(node)}
+                    onMouseEnter={() => setHovered(node.id)}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => {
+                      setHovered(node.id);
+                      reveal(node);
+                    }}
+                    onBlur={() => setHovered(null)}
+                  >
+                    {/* The dot is drawn in the SVG under the labels; this is its hit area. */}
+                    <span className="shrink-0 rounded-full" style={{ width: r * 2, height: r * 2 }} aria-hidden="true" />
+                    <Clamp
+                      className={cn(
+                        "max-w-52 type-tiny group-focus-visible/graph-node:text-foreground text-muted-foreground [text-shadow:0_0_6px_var(--background),0_0_2px_var(--background)] transition-[color] duration-(--motion-control-duration) ease-[ease] group-data-[kind=project]/graph-node:text-foreground group-hover/graph-node:text-foreground group-aria-pressed/graph-node:text-foreground",
+                        node.kind === "project" && "type-small font-semibold",
+                      )}
+                    >
+                      <MathText text={node.label} />
+                    </Clamp>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </figure>
+
+        {/* Title, legend, and filters float over the map. */}
+        <header className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-4 p-6">
+          <div className="pointer-events-auto">
+            <h1 className="page-title">Graph</h1>
+            {!live && <p className="muted mt-1 type-small">Which project each chat belongs to and which papers it cited.</p>}
+            {/* The map draws the chats loaded so far; when that is not all of them, it says how many it shows. */}
+            {nextOffset !== null && loadedChats < activeTotal && (
+              <p className="muted mt-0.5 type-tiny tabular-nums">
+                Showing {loadedChats} of {activeTotal} chats
+              </p>
+            )}
+          </div>
+          <div
+            className="pointer-events-auto flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Show"
+          >
+            {kinds.filter(({ kind }) => !live || kind !== "paper").map(({ kind, label }) => (
+              <button
+                key={kind}
+                type="button"
+                className="chip inline-flex h-8 items-center gap-1.5 px-3 type-small group/graph-chip not-[:hover]:not-[[aria-pressed=true]]:bg-[color-mix(in_srgb,var(--panel)_85%,transparent)]! [-webkit-backdrop-filter:blur(8px)] [backdrop-filter:blur(8px)]"
+                data-kind={kind}
+                aria-pressed={!hidden.has(kind)}
+                onClick={() =>
+                  setHidden((current) => {
+                    const next = new Set(current);
+                    if (next.has(kind)) next.delete(kind);
+                    else next.add(kind);
+                    return next;
+                  })
+                }
+              >
+                <span
+                  className="size-2 rounded-full bg-muted-foreground data-[kind=project]:bg-hue-blue data-[kind=chat]:bg-transparent data-[kind=chat]:shadow-[inset_0_0_0_1.5px_currentColor] data-[kind=paper]:bg-hue-green group-aria-[pressed=false]/graph-chip:opacity-35"
+                  data-kind={kind}
+                  aria-hidden="true"
+                />
+                {label}
+                <span className="tabular-nums text-muted-foreground [.chip[aria-pressed=true]_&]:text-inherit">
+                  {graph.nodes.filter((node) => node.kind === kind).length}
+                </span>
+              </button>
+            ))}
+          </div>
+        </header>
+
+        {live && status === "loading" ? (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center" role="status" aria-label="Loading the graph">
+            <Loader size="lg" />
+          </div>
+        ) : live && status === "error" ? (
+          <div className="absolute inset-0 flex items-center justify-center px-6">
+            <AxyaReadFailure fill title="Could not load your chats and projects" message={error ?? UNREACHABLE} onRetry={() => void retryAxyaSidebar()} />
+          </div>
+        ) : (
+          visible.length === 0 && (
+            <p className="muted pointer-events-none absolute inset-0 flex items-center justify-center px-6 align-center type-small">
+              {graph.nodes.length === 0
+                ? "No chats or projects yet."
+                : "Nothing to show. Turn a kind back on above."}
+            </p>
+          )
+        )}
+
+        {/* Zoom sits bottom-left like a map. */}
+        <div
+          className="absolute bottom-6 left-6 flex items-center gap-0.5 p-1 border border-line bg-[color-mix(in_srgb,var(--panel)_88%,transparent)] glass shadow-(--popover-shadow) rounded-(--radius-popover)"
+          role="toolbar"
+          aria-label="Zoom"
+        >
+          <TooltipGroup>
+            <Tooltip content="Zoom out" labels>
+              <Button icon variant="quiet" className="size-8 min-h-8" onClick={() => zoomTo(zoom / 1.25)}>
+                <Minus />
+              </Button>
+            </Tooltip>
+            <span className="muted w-11 shrink-0 tabular-nums align-center type-tiny">
+              {Math.round(zoom * 100)}%
+            </span>
+            <Tooltip content="Zoom in" labels>
+              <Button icon variant="quiet" className="size-8 min-h-8" onClick={() => zoomTo(zoom * 1.25)}>
+                <Plus />
+              </Button>
+            </Tooltip>
+            <Tooltip content="Fit" labels>
+              <Button icon variant="quiet" className="size-8 min-h-8" onClick={() => setView({ x: 0, y: 0, zoom: null })}>
+                <Maximize />
+              </Button>
+            </Tooltip>
+          </TooltipGroup>
+        </div>
+
+        <GraphPaneSync id={selected} />
+      </div>
+    </AxyaShell>
+  );
 }
 
 /* Opens the right pane when a node is chosen, once per choice; on a phone the shell knows it is one only after its first measure, so it is asked again then. */

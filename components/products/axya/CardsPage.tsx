@@ -3,17 +3,25 @@
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { type ShellVariant } from "@thry/ui/lib/workspace";
 import { useCallback, useEffect, useState } from "react";
+import { Flashcards } from "@/components/AxyaIcons";
+import { Trash2 } from "@thry/ui/icons";
 import { Button } from "@thry/ui/buttons/Button";
 import { Markdown } from "@thry/ui/content/Markdown";
+import { MathText } from "@thry/ui/content/Math";
 import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
 import { SegmentedProgress } from "@thry/ui/feedback/Progress";
 import { toast } from "@thry/ui/feedback/Toast";
+import { Clamp } from "@thry/ui/foundations/Clamp";
 import { Kbd } from "@thry/ui/foundations/Kbd";
 import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
+import { Tooltip } from "@thry/ui/overlays/Tooltip";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
+import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
 import { deleteCardRow, listCardRows, rateCardRow, reviewRound, type CardRating, type CardRow, type ReviewCardRow } from "@/lib/api/cards";
 import { errorMessage } from "@/lib/api/http";
 import { failureSentence } from "@thry/ui/lib/failure";
+import { navigateAxya } from "@/lib/axya/SidebarState";
 import { refreshCardsDue } from "@/lib/axya/CardsDue";
 import { cn } from "@thry/ui/lib/utils";
 
@@ -35,6 +43,11 @@ function Prose({ text, className }: { text: string; className?: string }) {
 type Loaded = { state: "loading" } | { state: "error"; message: string } | { state: "ready"; cards: CardRow[]; round: ReviewCardRow[]; due: number; at: number };
 
 export function AxyaCardsPage({ variant = DEFAULT_SHELL_VARIANT }: { variant?: ShellVariant }) {
+  return (
+    <AxyaShell active="cards" variant={variant}>
+      <CardsContent />
+    </AxyaShell>
+  );
 }
 
 function CardsContent() {
@@ -74,6 +87,64 @@ function CardsContent() {
     <div className="@container/content h-full min-h-0 overflow-y-auto">
       <div className={cn(listPageFrame, "flex flex-col gap-6")}>
         <ListPageHeader title="Cards" description="Flashcards you keep from chats, brought back just before you would forget them." count={count} />
+        {loaded.state === "loading" ? (
+          <div className="flex flex-col gap-6" role="status" aria-label="Loading your cards" aria-busy="true">
+            <div className={cn(panel, "items-center gap-4 p-8")}>
+              <Skeleton className="h-3 w-40" />
+              <Skeleton className="h-6 w-2/3" />
+              <Skeleton className="h-9 w-36" />
+            </div>
+            {[0, 1, 2].map((row) => (
+              <Skeleton key={row} className="h-14 w-full" />
+            ))}
+          </div>
+        ) : loaded.state === "error" ? (
+          <AxyaReadFailure title="Your cards could not be read" message={loaded.message} onRetry={() => load()} />
+        ) : loaded.cards.length === 0 ? (
+          <EmptyState size="page"
+            icon={<Flashcards />}
+            title="No cards yet"
+            description="Ask for flashcards in any chat, such as “make flashcards from this”, then press Save to my cards."
+            action={<Button onClick={() => navigateAxya("new")}>Start a chat</Button>}
+          />
+        ) : (
+          <>
+            <Review
+              round={loaded.round}
+              cards={loaded.cards}
+              at={loaded.at}
+              onRated={(card) => setLoaded((current) => (current.state === "ready" ? { ...current, cards: current.cards.map((entry) => (entry.id === card.id ? card : entry)), due: Math.max(0, current.due - 1) } : current))}
+              onAgain={() => load()}
+            />
+            <section aria-labelledby="all-cards" className="flex flex-col gap-2">
+              <h2 id="all-cards" className="m-0 type-large font-semibold">
+                All cards
+              </h2>
+              <ul className="m-0 flex list-none flex-col p-0">
+                {loaded.cards.map((card) => (
+                  <li key={card.id} className="flex min-h-14 items-center gap-3 border-b border-b-line py-2 last:border-b-0">
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <Clamp className="block font-medium">
+                        <MathText text={card.front} />
+                      </Clamp>
+                      <Clamp className="muted block type-small">
+                        <MathText text={card.back} />
+                      </Clamp>
+                    </div>
+                    <span className="muted hidden shrink-0 type-small @min-[560px]/content:inline">
+                      {new Date(card.due).getTime() <= loaded.at ? "Due now" : <>Due <RelativeTime value={card.due} /></>}
+                    </span>
+                    <Tooltip content="Delete card" labels>
+                      <Button icon variant="quiet" aria-label={`Delete the card ${card.front.slice(0, 60)}`} onClick={() => setRemoving(card)}>
+                        <Trash2 />
+                      </Button>
+                    </Tooltip>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
       </div>
       <ConfirmDialog
         open={removing !== null}

@@ -6,6 +6,7 @@ import { ApiError } from "@/lib/api/http";
 import { finishRecordingUpload, getRecording, getTranscript, listChatRecordings, renameRecordingRow, retryRecordingRow, startRecording, trashRecordingRow, type RecordingKind, type RecordingRow, type RecordingStatus, type TranscriptRow } from "@/lib/api/recordings";
 import { putToBucket } from "@/lib/api/storage";
 import { planLimitOf, type PlanLimitRefusal } from "@/lib/api/usage";
+import { refreshPlanUsage } from "@/lib/axya/PlanUsage";
 import { movedToTrashToast } from "@/lib/axya/Trash";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { followRecording } from "@/lib/axya/media/MediaOpen";
@@ -182,6 +183,7 @@ export function useChatRecordings(chatId: string): ChatMedia & { retry: () => vo
         patch(chatId, id, { status, error: typeof event.error === "string" ? event.error : null, ...(total > 0 ? { progress: done / total } : {}), ...(typeof event.duration_ms === "number" ? { durationMs: event.duration_ms } : {}) });
         if (status !== "transcribing" && status !== "queued") {
           watching.delete(id);
+          void refreshPlanUsage();
           /* The finished row says the rest: who transcribed it, and its length as the file has it. */
           void getRecording(id).then(
             (row) => applyRow(chatId, row),
@@ -366,18 +368,21 @@ export function addRecording(chatId: string, input: { blob: Blob; name: string; 
       followRecording(chatId, id, row.id);
       onRecorded?.(id, row.id);
       watch(chatId, row.id);
+      void refreshPlanUsage();
     } catch (error) {
       aborts.delete(id);
       /* A recording the server started and never got the file for is given up, so its count goes back at once. */
       if (started) void trashRecordingRow(started.recording.id).catch(() => undefined);
       if (error instanceof DOMException && error.name === "AbortError") {
         dismissUpload(chatId, id);
+        void refreshPlanUsage();
         return;
       }
       const refusal = planLimitOf(error);
       const message = refusal ? refusal.message : failureSentence(error, "The upload failed.");
       /* The recording's own place in the pane says why (the plan's notice, or the sentence with Retry), so nothing else does. */
       patch(chatId, id, { status: "upload-failed", error: message, refusal });
+      void refreshPlanUsage();
     }
   })();
   return id;

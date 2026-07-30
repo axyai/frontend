@@ -13,6 +13,7 @@ import { LoadFailure } from "@/components/feedback/LoadFailure";
 import { toast } from "@thry/ui/feedback/Toast";
 import { SettingGroup, SettingRow, settingRow } from "@thry/ui/account/Settings";
 import { cn } from "@thry/ui/lib/utils";
+import { SectionSkeleton } from "@/components/products/ProductSettings";
 import { errorMessage } from "@/lib/api/http";
 import { changeNotificationSettings, readNotificationSettings, setMute, type Channel, type Digest, type NotificationSettings, type SettingsChange } from "@/lib/api/notifications";
 import { syncMutes } from "@/lib/axya/Notifications";
@@ -147,6 +148,8 @@ export function NotificationSettingsSection() {
   if (!settings)
     return (
       <div className="flex flex-col gap-8" aria-busy="true">
+        <SectionSkeleton rows={6} label="Loading where each kind goes" />
+        <SectionSkeleton rows={2} label="Loading email and quiet hours" />
       </div>
     );
 

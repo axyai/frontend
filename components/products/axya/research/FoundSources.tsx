@@ -4,6 +4,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { FilePlus } from "@thry/ui/icons";
 import { Button } from "@thry/ui/buttons/Button";
 import type { ReferenceSource } from "@thry/ui/content/References";
+import { fetchChatPaper } from "@/components/products/axya/PdfDocuments";
 import type { PaperAddress } from "@/components/products/axya/PdfAddress";
 import { readGrounding, readResearch, type FoundPaper, type ResearchSource, type StoredFound } from "@/lib/axya/research/StoredBlocks";
 import { recordingPlace } from "@/lib/axya/media/Transcript";
@@ -35,6 +36,7 @@ function AddFoundPaper({ paper, place }: { paper: FoundPaper; place: "card" | "l
   const address = addressOfPaper(paper);
   if (!reader || !address || !reader.canAdd) return null;
   const add = () => {
+    fetchChatPaper(reader.chatId, address);
     setAdded(true);
     reader.openReader();
   };

@@ -14,9 +14,10 @@ import { Skeleton } from "@/components/feedback/EmptyState";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
 import { AudioPlayer, type AudioPlayerHandle } from "@thry/ui/media/AudioPlayer";
 import { VideoPlayer, type VideoChapter } from "@thry/ui/media/VideoPlayer";
+import { PlanLimitNotice } from "@/components/products/axya/PlanNotices";
 import { RenameField } from "@/components/products/axya/RenameField";
 import { MediaTranscript, type TranscriptQuote } from "@/components/products/axya/media/MediaTranscript";
-import { dismissUpload, refreshRecordingUrl, renameRecording, retryRecording, trashRecording, useTranscript, type MediaItem } from "@/lib/axya/media/Recordings";
+import { canRetryUpload, dismissUpload, refreshRecordingUrl, renameRecording, retryRecording, retryUpload, trashRecording, useTranscript, type MediaItem } from "@/lib/axya/media/Recordings";
 import type { MediaGoTo } from "@/lib/axya/media/MediaOpen";
 import { clock, marked, passageAt, searchTranscript, sentenceAt, stillAt } from "@/lib/axya/media/Transcript";
 
@@ -320,6 +321,31 @@ export function MediaPlayer({ chatId, item, canEdit, goTo, onBack, onReplaced, o
       )}
       {item.status === "upload-failed" && (
         <div className="shrink-0 p-3">
+          {item.refusal ? (
+            <PlanLimitNotice refusal={item.refusal} onDismiss={() => dismissUpload(chatId, item.id)} />
+          ) : (
+            <Alert
+              tone="failure"
+              title={item.error ?? "The upload failed"}
+              actions={
+                <>
+                  {canRetryUpload(item.id) && (
+                    <Button
+                      onClick={() => {
+                        const next = retryUpload(chatId, item.id);
+                        if (next) onReplaced(next);
+                      }}
+                    >
+                      Retry
+                    </Button>
+                  )}
+                  <Button variant="quiet" onClick={() => dismissUpload(chatId, item.id)}>
+                    Remove
+                  </Button>
+                </>
+              }
+            />
+          )}
         </div>
       )}
       {working && (

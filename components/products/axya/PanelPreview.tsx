@@ -7,7 +7,16 @@ import { Clamp } from "@thry/ui/foundations/Clamp";
 import { Select } from "@thry/ui/pickers/Select";
 import { toast } from "@thry/ui/feedback/Toast";
 import { useA4Frame } from "@thry/ui/workspace/useA4Frame";
-import { type AxyaPanelSaving } from "@/components/products/axya/AxyaGraphPanel";
+import { AxyaCodePanel } from "@/components/products/axya/AxyaCodePanel";
+import { AxyaGraphPanel, type AxyaPanelSaving } from "@/components/products/axya/AxyaGraphPanel";
+import {
+  AxyaPdfPanel,
+  type AxyaPdfState,
+  type PdfAddToChat,
+  type PdfGoTo,
+} from "@/components/products/axya/PdfPanel";
+import { AxyaNotePanel } from "@/components/products/axya/NotePanel";
+import { AxyaVersionHistoryPanel } from "@/components/products/axya/VersionHistoryPanel";
 import { Board, type BoardCollaborator, type BoardPageDefinition } from "@/components/products/eigennote/Board";
 import { axyaPanelPeople } from "@/lib/axya/ChatPeople";
 import type { AxyaVersionedPanel } from "@/lib/axya/PanelVersions";
@@ -53,8 +62,8 @@ export function AxyaPanelPreview({
 }: {
   panel: AxyaPanel;
   onPreferredWidth: (width: number) => void;
-  onAddToChat?: any;
-  pdfGoTo?: any | null;
+  onAddToChat?: PdfAddToChat;
+  pdfGoTo?: PdfGoTo | null;
   /* Draw the chat's collaborators (lib/axya/ChatPeople.ts) on the panels that show them: Emmy Noether on the PDF, Henri Poincaré on the Graph, Srinivasa Ramanujan on the Whiteboard, and whoever the Code panel names. Off by default. */
   presence?: boolean;
   /* The chat the panels belong to, for its people; "c1" by default. */
@@ -64,7 +73,7 @@ export function AxyaPanelPreview({
   /* Lets a panel switch tabs (Version history opens History); without it that button is left out. */
   onPanelChange?: (panel: AxyaPanel) => void;
   /* Forces the PDF panel's look, for the library. */
-  pdfState?: any;
+  pdfState?: AxyaPdfState;
   /* How the Graph and Code panels' saves behave, for the library: instant, slow, or fails. */
   saving?: AxyaPanelSaving;
 }) {
@@ -91,6 +100,53 @@ export function AxyaPanelPreview({
       className="flex h-full min-h-0 flex-col"
       data-axya-panel-preview={panel}
     >
+      {panel === "PDF" ? (
+        <AxyaPdfPanel
+          frameRef={frame}
+          viewportRef={viewport}
+          pageWidth={page.width}
+          onAddToChat={onAddToChat}
+          goTo={pdfGoTo}
+          state={pdfState}
+          presence={presence}
+          chatId={chatId}
+          viewOnly={viewOnly}
+        />
+      ) : panel === "History" ? (
+        <AxyaVersionHistoryPanel key={historyFor.at} frameRef={frame} viewportRef={viewport} initialPanel={historyFor.panel} />
+      ) : panel === "Graph" ? (
+        <AxyaGraphPanel
+          frameRef={frame}
+          viewportRef={viewport}
+          readOnly={viewOnly}
+          presence={presence}
+          chatId={chatId}
+          saving={saving}
+          onOpenHistory={openHistory?.("Graph")}
+        />
+      ) : panel === "Code" ? (
+        <AxyaCodePanel
+          frameRef={frame}
+          viewportRef={viewport}
+          readOnly={viewOnly}
+          collaborators={presence}
+          chatId={chatId}
+          failSaves={saving === "fails"}
+          slowSaves={saving === "slow"}
+          onOpenHistory={openHistory?.("Code")}
+        />
+      ) : panel === "Whiteboard" ? (
+        <WhiteboardPanel
+          frameRef={frame}
+          viewportRef={viewport}
+          pageWidth={page.width}
+          viewOnly={viewOnly}
+          presence={presence}
+          chatId={chatId}
+        />
+      ) : (
+        <AxyaNotePanel frameRef={frame} viewportRef={viewport} chatId={chatId} readOnly={viewOnly} />
+      )}
     </div>
   );
 }

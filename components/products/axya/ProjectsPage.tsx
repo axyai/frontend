@@ -6,7 +6,8 @@ import { BusyButton } from "@thry/ui/buttons/BusyButton";
 import { Alert } from "@thry/ui/feedback/Alert";
 import { toast } from "@thry/ui/feedback/Toast";
 import { failureSentence } from "@thry/ui/lib/failure";
-import { Star } from "@thry/ui/icons";
+import { UNREACHABLE } from "@thry/ui/lib/failure";
+import { Plus, Star } from "@thry/ui/icons";
 import { LoadingBar } from "@thry/ui/feedback/LoadingBar";
 import { ArtifactGlyphs, sumArtifacts } from "@/components/products/axya/ArtifactGlyphs";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
@@ -25,9 +26,16 @@ import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
 import { Textarea } from "@thry/ui/inputs/Textarea";
 import { ProjectIcon } from "@/components/products/axya/ProjectGlyph";
 import {
+  AxyaShell,
+  useAxyaReadState,
+  type AxyaReadState,
+  type AxyaShellSession,
+} from "@/components/products/axya/Shell";
+import {
   canDeleteAxyaProject,
   createAxyaProject,
   navigateAxya,
+  retryAxyaSidebar,
   selectAxyaProject,
   setAxyaProjectStarred,
   trashAxyaProject,
@@ -42,7 +50,7 @@ import type { ShellVariant } from "@thry/ui/lib/workspace";
 export type AxyaProjectsPageProps = {
   variant?: ShellVariant;
   signedIn?: boolean;
-  state?: any;
+  state?: AxyaReadState;
 };
 
 const noun = { one: "project", other: "projects" };
@@ -78,6 +86,21 @@ export function AxyaProjectsPage({
   /* New project lives in the shell's top bar; the dialog it opens lives with the list. */
   const [createOpen, setCreateOpen] = useState(false);
   const requestCreate = () => setCreateOpen(true);
+  return (
+    <AxyaShell
+      active="projects"
+      variant={variant}
+      signedIn={signedIn}
+      actions={(session) => (
+        <Button variant="primary" onClick={() => session.requireSignIn("to create a project") && requestCreate()}>
+          <Plus />
+          New project
+        </Button>
+      )}
+    >
+      {(session) => <ProjectsContent session={session} forced={state} createOpen={createOpen} setCreateOpen={setCreateOpen} />}
+    </AxyaShell>
+  );
 }
 
 function ProjectsContent({
@@ -86,14 +109,15 @@ function ProjectsContent({
   createOpen,
   setCreateOpen,
 }: {
-  session: any;
-  forced?: any;
+  session: AxyaShellSession;
+  forced?: AxyaReadState;
   createOpen: boolean;
   setCreateOpen: (open: boolean) => void;
 }) {
   const { projects, chats, status, error, refreshing, live } = useAxyaSidebarState();
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<string | null>(null);
+  const read = useAxyaReadState(forced, status, retryAxyaSidebar);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [filters, setFilters] = useState<ResourceFilters>({ query: "", show: "all", sort: "activity", label: null });
@@ -133,6 +157,9 @@ function ProjectsContent({
             items={projects}
             label="Projects"
             noun={noun}
+            state={read.state}
+            onRetry={read.retry}
+            errorDescription={read.forced ? UNREACHABLE : (error ?? UNREACHABLE)}
             sorts={sorts}
             shows={live ? shows : undefined}
             filters={filters}

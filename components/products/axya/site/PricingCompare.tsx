@@ -3,7 +3,8 @@
 import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
 import { useState, type ReactNode } from "react";
 import { Check, Minus } from "@thry/ui/icons";
-import { type BillingPeriod, type PricingFeatureGroup, type PricingFeatureValue, type PricingPlan } from "@thry/ui/account/PricingPlans";
+import { formatMoney, type BillingPeriod, type PricingFeatureGroup, type PricingFeatureValue, type PricingPlan } from "@thry/ui/account/PricingPlans";
+import { axyaPlanPrice } from "@/lib/axya/Plans";
 import { cn } from "@thry/ui/lib/utils";
 
 /* Every row of every plan in one table. The plan names and their prices stay pinned at the top of the page's scroller while the rows pass under them, the groups (usage, files, tools, models, working together) each open with their own heading, the recommended plan's column is tinted from top to bottom, and a row lights under the pointer. The header's first cell holds the host's control (the billing switch) so it stays at hand while the rows pass; in a narrow container it holds the plan picker instead, and the table shows that one plan beside the labels. */
@@ -51,13 +52,14 @@ export function PricingCompare({ plans, groups, period, action, control }: { pla
               </span>
             </th>
             {plans.map((plan) => {
+              const price = axyaPlanPrice(plan, period);
               const featured = plan.id === featuredId;
               return (
                 <th key={plan.id} scope="col" className={cn("sticky top-0 z-10 border-b border-line bg-background px-3 pt-5 pb-4 text-center align-bottom font-normal", plan.id !== picked && "@max-[640px]/compare:hidden")}>
                   <span className={cn("pointer-events-none absolute inset-0 -z-10", featured && "rounded-t-(--radius-card) bg-[color-mix(in_oklch,var(--foreground)_3.5%,transparent)]")} aria-hidden="true" />
                   <span className="flex flex-col items-center gap-1">
                     <span className="text-[15px] font-semibold leading-tight tracking-[-0.01em] text-foreground">{plan.name}</span>
-                    <span className="type-tiny text-muted-foreground tabular-nums"></span>
+                    <span className="type-tiny text-muted-foreground tabular-nums">{price > 0 ? `${formatMoney(price)} a month` : formatMoney(0)}</span>
                     {action && <span className="mt-2 flex w-full justify-center">{action(plan)}</span>}
                   </span>
                 </th>

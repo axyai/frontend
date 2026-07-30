@@ -8,6 +8,7 @@ import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
 import { ArtifactView } from "@/components/products/axya/Artifacts";
+import { ArtifactPanelAction, CodeFenceWithPanel } from "@/components/products/axya/panels/PanelOpen";
 import { PendingArtifact } from "@/components/products/axya/artifacts/Frame";
 import type { ArtifactData } from "@/lib/axya/Artifacts";
 import { artifactOfFence, fenceLabel, fenceNames } from "@/lib/axya/artifacts/Fence";
@@ -170,10 +171,13 @@ export function ReplyArtifact({ artifact }: { artifact: ArtifactData }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [opened, setOpened] = useState(false);
+  /* Inside a chat, a plot can open as a graph beside it and LaTeX or TikZ as code (panels/PanelOpen.tsx); elsewhere this draws nothing. */
+  const toPanel = "content" in artifact ? <ArtifactPanelAction type={artifact.type} content={artifact.content} /> : null;
   if (!artifactIsLarge(artifact))
     return (
       <div className="my-3 flex min-w-0 flex-col items-start gap-1 [&>:first-child]:w-full">
         <ArtifactView artifact={artifact} />
+        {toPanel}
       </div>
     );
   const title = artifactTitle(artifact);
@@ -200,6 +204,7 @@ export function ReplyArtifact({ artifact }: { artifact: ArtifactData }) {
         {opened && (
           <div className="flex flex-col items-start gap-1 px-3 pb-3 [&>:first-child]:w-full">
             <ArtifactView artifact={artifact} />
+            {toPanel}
           </div>
         )}
       </DisclosureBody>
@@ -215,7 +220,10 @@ const drawFence: MarkdownFenceRenderer = (fence) => {
   return <ReplyArtifact key={`fence-${fence.index}`} artifact={artifact} />;
 };
 
-export const replyFences: Record<string, MarkdownFenceRenderer> = { ...Object.fromEntries(fenceNames.map((name) => [name, drawFence])), ...fusionFences };
+/* Any other fenced code is Markdown's own code block, with Open in a code panel under it inside a chat; flow and sequence fences stay Markdown's diagrams. */
+const drawCode: MarkdownFenceRenderer = (fence) => (fence.language === "flow" || fence.language === "sequence" ? undefined : <CodeFenceWithPanel key={`fence-${fence.index}`} fence={fence} />);
+
+export const replyFences: Record<string, MarkdownFenceRenderer> = { ...Object.fromEntries(fenceNames.map((name) => [name, drawFence])), ...fusionFences, "*": drawCode };
 
 /* A reply's inline marks beside its citation chips: a fused answer's support marks (fusion/FusionMarks.tsx). */
 export const replyMarks = fusionMarks;

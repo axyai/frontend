@@ -2,18 +2,24 @@
 
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useMemo, useState } from "react";
-import { CheckSquare, } from "@thry/ui/icons";
+import { CheckSquare, Search, Trash2, TriangleAlert } from "@thry/ui/icons";
 import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { TrashButton } from "@thry/ui/buttons/ActionButtons";
+import { SelectButton, TrashButton } from "@thry/ui/buttons/ActionButtons";
 import { Button } from "@thry/ui/buttons/Button";
+import { Alert } from "@thry/ui/feedback/Alert";
+import { BusyOverlay } from "@thry/ui/feedback/BusyOverlay";
+import { EmptyState } from "@/components/feedback/EmptyState";
 import { toast } from "@thry/ui/feedback/Toast";
 import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
 import { Clamp } from "@thry/ui/foundations/Clamp";
 import { MathText, plainMath } from "@thry/ui/content/Math";
 import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
+import { FilterBar } from "@/components/navigation/FilterBar";
 import {
   SelectMark,
+  SelectionBar,
+  SelectionSwap,
   useSelection,
 } from "@thry/ui/lists/Selection";
 import {
@@ -24,6 +30,11 @@ import { DeleteForeverDialog } from "@thry/ui/overlays/Confirm";
 import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
 import type { MenuSection } from "@thry/ui/overlays/Menu";
 import { Avatar } from "@thry/ui/people/Avatar";
+import {
+  AxyaReadFailure,
+  AxyaRowsSkeleton,
+  AxyaShell,
+} from "@/components/products/axya/Shell";
 import { KindGlyph as PanelKindGlyph } from "@/components/products/axya/panels/PanelParts";
 import { lengthLabel } from "@/lib/axya/media/Transcript";
 import type { PanelKind } from "@/lib/api/panels";
@@ -35,6 +46,7 @@ import {
   deleteTrashItems,
   emptyTrash,
   restoreTrashItems,
+  retryTrash,
   useTrash,
 } from "@/lib/axya/Trash";
 import { openEntry } from "@/lib/navigation";
@@ -69,6 +81,11 @@ const plural = (count: number, kind: TrashKind) =>
 const items = (count: number) => `${count} ${count === 1 ? "item" : "items"}`;
 
 export function AxyaTrashPage({ variant = DEFAULT_SHELL_VARIANT }: AxyaTrashPageProps) {
+  return (
+    <AxyaShell active="trash" variant={variant}>
+      <TrashContent />
+    </AxyaShell>
+  );
 }
 
 /* What goes with an item when it is deleted for good, for the dialog. */
@@ -401,10 +418,169 @@ function TrashContent() {
       : 0;
   const manyKept = asking?.mode === "many" ? asking.keys.length - manyCount : 0;
 
+  const body =
+    trash.status === "loading" ? (
+      <AxyaRowsSkeleton className="mt-8" rows={5} label="Loading the trash" />
+    ) : trash.status === "error" ? (
+      <AxyaReadFailure
+        fill
+        className="mt-8"
+        title="Could not read the trash"
+        message={trash.error ?? ""}
+        onRetry={() => void retryTrash()}
+      />
+    ) : all.length === 0 ? (
+      <EmptyState size="page"
+        className="mt-8"
+        icon={<AnimatedIcon name="trash" size={22} />}
+        title="The trash is empty"
+        description="Deleted things wait here for 30 days."
+      />
+    ) : (
+      <>
+        {leaving.length > 0 && !selection.selecting && (
+          <Alert
+            tone="warning"
+            icon={<TriangleAlert />}
+            className="mt-6 @min-[620px]/trash:[&_.alert]:items-center"
+            title={`${items(leaving.length)} ${leaving.length === 1 ? "is" : "are"} deleted for good within 3 days`}
+            actions={
+              sort !== "leaving" ? (
+                <Button variant="quiet" onClick={() => setSort("leaving")}>
+                  Show those first
+                </Button>
+              ) : undefined
+            }
+          />
+        )}
+        <div className="mt-6 flex flex-col gap-3">
+          <SelectionSwap
+            selecting={selection.selecting}
+            bar={
+              <SelectionBar
+                count={selection.ids.length}
+                noun="items"
+                onDone={selection.done}
+              >
+                <Button
+                  variant="quiet"
+                  onClick={() =>
+                    selection.setIds(allPicked ? [] : visible.map(keyOf))
+                  }
+                >
+                  {allPicked ? "Deselect all" : "Select all"}
+                </Button>
+                <Button
+                  variant="quiet"
+                  tone="success"
+                  disabled={chosen.length === 0}
+                  onClick={() => restore(selection.ids)}
+                >
+                  Restore
+                </Button>
+                <TrashButton
+                  label="Delete forever"
+                  disabled={chosenDeletable.length === 0}
+                  onClick={() => setAsking({ keys: selection.ids, mode: "many" })}
+                >
+                  Delete forever
+                </TrashButton>
+              </SelectionBar>
+            }
+          >
+            {/* The kit's one filter bar, as on Chats, Projects, and Papers: the search, then Show (one kind; each kind's heading below says how many) and Sort as their own controls on a wide page, one Filters button on a narrow one; Empty trash and Select right after them. */}
+            <FilterBar
+              label="Search and filter the trash"
+              search={{ value: query, onChange: setQuery, label: "Search the trash", placeholder: "Search the trash" }}
+              filters={
+                ORDER.filter((entry) => counts[entry] > 0).length > 1
+                  ? [{ id: "show", label: "Show", any: "all", value: kind, options: [{ value: "all", label: "Everything" }, ...ORDER.filter((entry) => counts[entry] > 0).map((entry) => ({ value: entry, label: HEADINGS[entry] }))], onChange: (value: string) => setKind(value as KindFilter) }]
+                  : []
+              }
+              sort={{ label: "Sort", value: sort, options: [{ value: "recent", label: "Deleted most recently" }, { value: "leaving", label: "Fewest days left" }], onChange: (value) => setSort(value as Sort) }}
+              results={visible.length}
+              onClear={() => {
+                setQuery("");
+                setKind("all");
+              }}
+              actions={
+                <>
+                  <Button variant="quiet" tone="failure" disabled={deletable.length === 0} onClick={() => setAsking({ keys: deletable.map(keyOf), mode: "empty" })}>
+                    <Trash2 aria-hidden="true" />
+                    Empty trash
+                  </Button>
+                  <SelectButton onClick={() => selection.start()}>
+                    <span className="hidden @min-[560px]/trash:inline">Select</span>
+                  </SelectButton>
+                </>
+              }
+            />
+          </SelectionSwap>
+          <p className="muted min-h-[1lh] type-tiny tabular-nums" aria-live="polite">
+            {kind === "all" && !term ? items(all.length) : `${visible.length} of ${items(all.length)}`}
+          </p>
+        </div>
+        <BusyOverlay
+          busy={trash.refreshing}
+          label="Refreshing"
+          placement="top"
+          className="mt-6"
+        >
+          {visible.length === 0 ? (
+            <EmptyState size="page"
+              icon={<Search />}
+              title={
+                term
+                  ? `Nothing in the trash matches “${query.trim()}”`
+                  : "Nothing of this kind"
+              }
+              action={
+                <Button
+                  variant="quiet"
+                  onClick={() => {
+                    setQuery("");
+                    setKind("all");
+                  }}
+                >
+                  Show everything
+                </Button>
+              }
+            />
+          ) : (
+            <div className="flex flex-col gap-8">
+              {groups.map((group) => (
+                <section
+                  key={group.kind}
+                  aria-labelledby={`trash-${group.kind}`}
+                >
+                  <h2
+                    id={`trash-${group.kind}`}
+                    className="flex items-baseline gap-2 type-small font-semibold"
+                  >
+                    {HEADINGS[group.kind]}
+                    <span className="muted font-normal tabular-nums">
+                      {group.rows.length}
+                    </span>
+                  </h2>
+                  <ul
+                    className="mt-3 flex flex-col gap-1"
+                    aria-label={HEADINGS[group.kind]}
+                  >
+                    {group.rows.map(row)}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
+        </BusyOverlay>
+      </>
+    );
+
   return (
     <ScrollFade className="h-full" surface="background">
       <div className={cn(listPageFrame, "@container/trash")} aria-busy={trash.refreshing || undefined}>
         <ListPageHeader title="Trash" description={`Kept for ${trash.retention} days, then deleted for good.`} />
+        {body}
         {trash.status === "ready" && all.length > 0 && <p className="muted mt-10 type-tiny">Restoring does not give plan counts back.</p>}
       </div>
       <DeleteForeverDialog

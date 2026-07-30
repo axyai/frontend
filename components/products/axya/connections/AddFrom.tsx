@@ -13,6 +13,7 @@ import type { LinkedSource, Owner, ProviderId, ProviderView } from "@/lib/api/co
 import { connectProvider, useConnections } from "@/lib/axya/connections/Connections";
 import { noteSource } from "@/lib/axya/connections/LinkedSources";
 import { planLimitOf } from "@/lib/api/usage";
+import { openPlans } from "@/lib/axya/PlanUsage";
 import { failureSentence } from "@thry/ui/lib/failure";
 
 /* Add from GitHub, Google Drive, Dropbox, or OneDrive: a menu of the providers this server offers that link files (Zotero is synced into the papers library instead, from Settings), in the composer of a chat (beside the paperclip) and of a project. Choosing one that is not connected connects it first, in a small window; then its picker opens here, or for Google Drive its own picker opens in that window and the picked files arrive already linked. A plan without connections is led to the plans. A provider the server is not set up for is not listed, and with none set up the control is not drawn. A chat hands it the composer's files (`attachments`): it then draws the paperclip too, and where the composer is narrow the two fold into one Add menu (Attach files, then the providers), so the toolbar stays one row. */
@@ -40,7 +41,7 @@ export function AddFrom({ owner, onAdded, attachments }: { owner: Owner; onAdded
     onAdded?.(source);
   };
   const choose = async (provider: ProviderView) => {
-    if (!overview?.entitled) {}
+    if (!overview?.entitled) return openPlans();
     const usable = provider.connected?.status === "active";
     if (usable && !provider.picks_at_provider) {
       setPicking(provider);
@@ -56,7 +57,7 @@ export function AddFrom({ owner, onAdded, attachments }: { owner: Owner; onAdded
         setOpen(true);
       }
     } catch (reason) {
-      if (planLimitOf(reason)) {}
+      if (planLimitOf(reason)) openPlans();
       else toast({ title: `Nothing was added from ${provider.name}`, description: failureSentence(reason), tone: "failure" });
     }
   };

@@ -3,14 +3,21 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, FilePlus, StickyNote, ZoomIn, ZoomOut } from "@thry/ui/icons";
 import { Button } from "@thry/ui/buttons/Button";
+import { Message, MessageMarkdown, MessageText, Reasoning } from "@thry/ui/chat/Conversation";
 import { Clamp } from "@thry/ui/foundations/Clamp";
+import { EditableTitle } from "@thry/ui/inputs/EditableTitle";
 import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { DiagramArtifact } from "@/components/products/axya/Artifacts";
 import { CommentCard } from "@/components/products/axya/CommentCard";
+import { ReplyArtifact } from "@/components/products/axya/ReplyArtifacts";
+import { AxyaShell } from "@/components/products/axya/Shell";
+import { deskCard } from "@/components/products/axya/panels/PanelDesk";
 import { KindGlyph } from "@/components/products/axya/panels/PanelParts";
+import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { useAppearance } from "@thry/ui/theme/ThemeProvider";
 import { cn } from "@thry/ui/lib/utils";
-import { demoCitedPage, demoConversation, demoFollowUp, demoLeanFollowUp, demoPlanFollowUp, demoReader, demoReaderPage } from "@/data/axya-demo";
+import { demoChatTitle, demoCitedPage, demoConversation, demoFollowUp, demoLeanFollowUp, demoPlanFollowUp, demoReader, demoReaderPage } from "@/data/axya-demo";
 
 /* Axya's chat page as the hero's window shows it: the app's own shell (components/products/axya/Shell.tsx) in the floating style everyone starts with, on the sample session, so its sidebar, search, header, and desk are the app's; the chat's title (the star, the bell, and the chat's menu do nothing in a picture, so they are left out); and the desk open on the PDF reader in the desk's card, playing a short research scene on a loop, in three versions taken in turn: the reader types a follow-up (in TeX, why the smallest gap is of order n^(-4/3); a Lean proof that the first n odd numbers sum to n squared; the plan of Bourgade's proof), sends it, Axya thinks, and the answer streams back with its mathematics typeset and what it needs beside the words (a graph and a citation; Lean 4 with its goals; the proof's plan as a diagram and its citations); then, where the answer cites, the pointer presses the citation and the reader opens the paper on the passage it rests on, marked. Every part is the product's own (the shell, the thread's messages, reasoning, Markdown with KaTeX and citation chips, the reply's artifacts, the paper, the comment) or drawn with its classes (the composer, without the research modes the app does not have), fed by the fixtures in data/axya-demo.ts; nothing calls an API. The paper tabs switch when pressed (the host passes presses through, see useWheelThrough.ts), and the thread and the reader scroll under the wheel; a paper the visitor chose stays in front. It runs only while it is on screen, and under Reduced and Off it is the scene's last frame, still. */
 
@@ -54,7 +61,7 @@ function Reader({ paper, pulse, pulsed, scrollRef }: { paper: Paper; pulse: numb
   const cited = paper === "ben-arous";
   const page = cited ? demoCitedPage : demoReaderPage;
   return (
-    <section aria-label="PDF reader">
+    <section aria-label="PDF reader" className={deskCard}>
       <div className="flex h-(--control-height) shrink-0 items-center gap-1 px-3">
         <div className="min-w-0 flex-1">
           <TabStrip label="Open papers" size="sm" controls={heroPaperControls} items={papers} value={paper} onChange={ignore} />
@@ -221,6 +228,57 @@ export function HeroChat({ paper: chosenPaper, onLoop }: { pane?: HeroPane; pape
   return (
     <div ref={root} className="relative h-full min-h-0 w-full bg-background text-foreground">
       {/* The real shell, in the style everyone starts with (floating), on the sample session (lib/axya/SidebarState.ts): its sidebar, search, header, and desk are the app's own; only the thread and the reader are the scene's. */}
+      <AxyaShell
+        active="chat"
+        selectedChatId="c1"
+        toasts={false}
+        navigationFit="inline"
+        /* The header carries the chat's title only: the star, the bell, and the chat's menu do nothing in a still picture, so they are left out. */
+        bell={false}
+        navigation={<EditableTitle label="Chat title" renameLabel="Rename chat" value={demoChatTitle} onChange={ignore} />}
+        defaultRightOpen
+        defaultRightWidth={492}
+        right={{ title: "Panels", header: <DeskSwitcher />, body: <Reader paper={paper} pulse={still ? 0 : shown.pulse} pulsed={script.chip ? script.opens : "none"} scrollRef={reader} /> }}
+      >
+        <div className="flex h-full min-h-0 flex-col">
+        <div ref={thread} className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin]">
+          <div className="mx-auto flex w-full max-w-[680px] flex-col gap-6 px-6 pt-6 pb-10">
+            <Message from="user">
+              <MessageText text={firstQuestion.text} />
+            </Message>
+            <Message from="assistant">
+              <Reasoning duration={firstReply.reasoningSeconds}>{firstReply.reasoning}</Reasoning>
+              <MessageMarkdown text={firstReply.text} sources={firstReply.sources} idPrefix="axya-hero-first" />
+            </Message>
+            {sent && (
+              <div ref={followUp} className="flex min-h-[520px] flex-col gap-6">
+                <Message from="user">
+                  <MessageText text={script.typed} />
+                </Message>
+                <Message from="assistant">
+                  <Reasoning duration={reply.reasoningSeconds} streaming={!answering}>
+                    {reply.reasoning}
+                  </Reasoning>
+                  {answering && (
+                    <div data-hero-reply="">
+                      <MessageMarkdown text={reply.text.slice(0, shown.streamed)} streaming={shown.step === "streaming"} sources={reply.sources} idPrefix="axya-hero-reply" />
+                    </div>
+                  )}
+                  {index >= order.indexOf("drawn") && reply.artifacts?.[0] && (
+                    <div className="motion-full:[animation:popover-enter_var(--motion-fade-duration)_var(--motion-ease)]">
+                      {reply.artifacts[0].type === "diagram" ? <DiagramArtifact content={reply.artifacts[0].content} /> : <ReplyArtifact artifact={reply.artifacts[0]} />}
+                    </div>
+                  )}
+                </Message>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="mx-auto flex w-full max-w-[680px] shrink-0 flex-col gap-2 px-6 pb-5">
+          <SiteComposer text={typeof typing === "string" ? typing : undefined} />
+        </div>
+        </div>
+      </AxyaShell>
       {cursor && (
         <span
           aria-hidden="true"

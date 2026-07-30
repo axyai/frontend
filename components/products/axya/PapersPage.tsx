@@ -8,13 +8,16 @@ import { BusyButton, type BusyState } from "@thry/ui/buttons/BusyButton";
 import { Button } from "@thry/ui/buttons/Button";
 import { Countdown } from "@thry/ui/data-display/Countdown";
 import { BusyOverlay } from "@thry/ui/feedback/BusyOverlay";
-import { EmptyState } from "@/components/feedback/EmptyState";
+import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
 import { toast } from "@thry/ui/feedback/Toast";
 import { FilterBar, type FilterBarProps, type FilterField } from "@/components/navigation/FilterBar";
-import { useLibraryPage, useLibraryPane, type LibraryPage, type PapersMode } from "@/components/products/axya/LibraryView";
+import { LibraryAddToChat, LibraryView, RemoveDialog, useLibraryPage, useLibraryPane, type LibraryPage, type PapersMode } from "@/components/products/axya/LibraryView";
 import { PaperAddToChat } from "@/components/products/axya/PaperAddToChat";
 import { PaperResult, PaperResultsSkeleton, PaperSourceDot } from "@/components/products/axya/PaperResult";
+import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
+import { LibraryRowsSkeleton } from "@/components/products/axya/LibraryRow";
+import { AxyaShell } from "@/components/products/axya/Shell";
 import { ApiError, errorMessage } from "@/lib/api/http";
 import {
   PAPER_SOURCE_NAMES,
@@ -33,6 +36,7 @@ import {
 import type { LibraryItem } from "@/lib/api/library";
 import { useSavedCheck } from "@/lib/axya/LibrarySaved";
 import { entryHref } from "@/lib/navigation";
+import { cn } from "@thry/ui/lib/utils";
 
 /* Papers: the person's library and one search across the open scholarly indexes, on one page in one column (LibraryView.tsx). The toolbar's first control says which is searched: Your library (search, Show, Reading state, Tags, Sort, Select) or Find new papers (the field and Search, then Years, Access, Indexes, and Sort, then the results). Each scope's filters are its own, so nothing overlaps. Find new papers merges the indexes' results (backend/src/modules/papers); the address holds the words and the filters, so a search can be reloaded or sent to someone. A DOI, an arXiv id, a PubMed id, or one of their addresses goes straight to that paper instead. Every state is drawn: searching (skeleton rows), refreshing after a filter (the results held and dimmed), nothing found, some indexes silent (one quiet line naming them), none answering, and too many searches in a minute (the wait). Import, Tags, and Export are in the shell's top bar. */
 
@@ -89,6 +93,24 @@ let lastSearch = "";
 
 /* While the page arrives: the page itself, unfilled, everything where it will be (the header, the scope switch, the toolbar, the count line, the rows), so nothing moves when it fills in. */
 export function AxyaPapersLoading() {
+  return (
+    <AxyaShell active="papers">
+      <div className={cn(listPageFrame, "flex flex-col pb-16")} role="status" aria-label="Loading your papers" aria-busy="true">
+        <ListPageHeader title="Papers" description="Your library, and every paper the open indexes know" />
+        <Skeleton className="mt-6 h-(--control-height) w-64" />
+        <span className="mt-3 flex items-center gap-2">
+          <Skeleton className="h-(--control-height) w-56" />
+          <Skeleton className="h-(--control-height) w-28" />
+          <Skeleton className="h-(--control-height) w-32" />
+          <Skeleton className="h-(--control-height) w-20" />
+        </span>
+        <span className="muted mt-3 min-h-[1lh] type-tiny" />
+        <div className="mt-3">
+          <LibraryRowsSkeleton />
+        </div>
+      </div>
+    </AxyaShell>
+  );
 }
 
 /* Papers: one column (LibraryView), its toolbar's first control choosing Your library or Find new papers. Find new papers is shown while the address holds words for the indexes (q) or asks for it (view=find). */
@@ -110,6 +132,21 @@ export function AxyaPapersPage() {
     const rest = next === "find" ? lastSearch || "view=find" : lastLibrary || "view=library";
     router.push(`${entryHref("axya-papers")}?${rest}`, { scroll: false });
   };
+  return (
+    <AxyaShell active="papers" right={pane} defaultRightWidth={420} actions={<LibraryActions page={page} />}>
+      <LibraryView page={page} onAddToChat={setAdding} onRemove={setRemoving} mode={mode} onMode={switchTo} findNew={() => <PaperSearch />} />
+      <LibraryAddToChat item={adding} library={page.library} onClose={() => setAdding(null)} />
+      <RemoveDialog
+        items={removing}
+        onClose={() => setRemoving(null)}
+        onConfirm={(items) => {
+          setRemoving(null);
+          if (page.item && items.some((item) => item.id === page.item)) page.setItem(null);
+          void page.library.removeItems(items.map((item) => item.id));
+        }}
+      />
+    </AxyaShell>
+  );
 }
 
 

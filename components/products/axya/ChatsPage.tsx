@@ -4,7 +4,7 @@ import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useEffect, useRef, useState } from "react";
 import { Archive, ArchiveRestore, FolderPlus, MessageSquare, Plus, Settings, Smile, Star, Trash2 } from "@thry/ui/icons";
 import { TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { type BusyState } from "@thry/ui/buttons/BusyButton";
+import { BusyButton, type BusyState } from "@thry/ui/buttons/BusyButton";
 import { Button } from "@thry/ui/buttons/Button";
 import { plainMath } from "@thry/ui/content/Math";
 import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
@@ -19,10 +19,12 @@ import { EmojiPickerDialog, ItemIcon } from "@thry/ui/pickers/EmojiPicker";
 import { ChatSettingsDialog } from "@/components/products/axya/ChatSettings";
 import { ArtifactGlyphs } from "@/components/products/axya/ArtifactGlyphs";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
+import { AxyaShell, useAxyaReadState, type AxyaReadState, type AxyaShellSession } from "@/components/products/axya/Shell";
 import {
   canDeleteAxyaChat,
   loadMoreAxyaChats,
   navigateAxya,
+  retryAxyaSidebar,
   selectAxyaChat,
   setAxyaChatStarred,
   trashAxyaChat,
@@ -31,6 +33,7 @@ import {
   useAxyaSidebarState,
   type AxyaChat,
 } from "@/lib/axya/SidebarState";
+import { UNREACHABLE } from "@thry/ui/lib/failure";
 import type { ShellVariant } from "@thry/ui/lib/workspace";
 
 /* Chats: every conversation of the reader's, as the shared ResourceList in its list layout, built like the other list pages (ListPage.tsx). The header has the title, one line about stars, and the count ("37 of 48 · 11 archived"); New chat sits in the shell's top bar and goes to Home, which starts a chat with its first message. The toolbar has the search (over titles, as they are typed), Filter (Show all or starred chats, Sort by starred first, most recent, or title), the Archived switch (which lists the archived chats instead), and Select. A row is the title, the project it belongs to on the line under it, the reader's own star, when it was last active, and the row's menu (also on a right-click): Open chat, Star, Select, Rename, Archive or Unarchive, and Move to trash for the chats the reader owns, which goes at once with Undo in the toast. Selecting offers Select all, Archive or Unarchive, Add to project, and Move to trash (only the chats the reader owns). The chats are the database's, through the sidebar store: the list takes the store's read state and Retry, a re-read shows the loading bar, and every write shows at once and is put back with the server's sentence when refused. `state` forces the loading or error look. */
@@ -38,7 +41,7 @@ import type { ShellVariant } from "@thry/ui/lib/workspace";
 export type AxyaChatsPageProps = {
   variant?: ShellVariant;
   signedIn?: boolean;
-  state?: any;
+  state?: AxyaReadState;
 };
 
 /* The signed-in sample account; its labels are private to it and never stored on the chats. */
@@ -60,10 +63,26 @@ const sorts: ResourceSort<ChatItem>[] = [
 ];
 
 export function AxyaChatsPage({ variant = DEFAULT_SHELL_VARIANT, signedIn = true, state }: AxyaChatsPageProps) {
+  return (
+    <AxyaShell
+      active="chats"
+      variant={variant}
+      signedIn={signedIn}
+      actions={(session) => (
+        <Button variant="primary" onClick={() => session.requireSignIn("to start a chat") && navigateAxya("new")}>
+          <Plus />
+          New chat
+        </Button>
+      )}
+    >
+      {(session) => <ChatsContent session={session} forced={state} />}
+    </AxyaShell>
+  );
 }
 
-function ChatsContent({ session, forced }: { session: any; forced?: any }) {
+function ChatsContent({ session, forced }: { session: AxyaShellSession; forced?: AxyaReadState }) {
   const { chats, projects, status, error, refreshing, nextOffset, live } = useAxyaSidebarState();
+  const read = useAxyaReadState(forced, status, retryAxyaSidebar);
   const owner = session.signedIn ? axyaAccountOwner : null;
   const labels = useLabels("axya", owner);
   const itemLabels = useItemLabels("axya", owner);
@@ -183,6 +202,9 @@ function ChatsContent({ session, forced }: { session: any; forced?: any }) {
             items={items}
             label="Chats"
             noun={{ one: "chat", other: "chats" }}
+            state={read.state}
+            onRetry={read.retry}
+            errorDescription={read.forced ? UNREACHABLE : (error ?? UNREACHABLE)}
             defaultView="list"
             viewToggle={false}
             filters={filters}
@@ -271,6 +293,13 @@ function ChatsContent({ session, forced }: { session: any; forced?: any }) {
                   }
             }
           />
+          {read.state === "ready" && !term && nextOffset !== null && (
+            <div className="mt-6 flex justify-center">
+              <BusyButton state={more} busyLabel="Loading" errorLabel="Not loaded" onClick={loadMore}>
+                Load more
+              </BusyButton>
+            </div>
+          )}
           <p className="sr-only" aria-live="polite">
             {announcement}
           </p>

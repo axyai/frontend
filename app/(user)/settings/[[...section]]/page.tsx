@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { AxyaSettingsPage } from "@/components/products/axya/AxyaSettings";
 import { isAxyaSettingsSection as isSection } from "@/lib/axya/AccountSettings";
 
 type Params = Promise<{ section?: string[] }>;
@@ -16,6 +17,8 @@ export default async function SettingsPage({ params, searchParams }: { params: P
       const tail = rest.toString();
       redirect(`/settings/${legacy}${tail ? `?${tail}` : ""}`);
     }
+    return <AxyaSettingsPage section="profile" />;
   }
   if (path.length > 1 || !isSection(path[0])) redirect("/settings");
+  return <AxyaSettingsPage section={path[0]} />;
 }

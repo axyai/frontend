@@ -13,14 +13,17 @@ import { StarButton } from "@thry/ui/buttons/ActionButtons";
 import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
 import { InviteDialog, type Collaborator, type InviteRole } from "@thry/ui/collaboration/InviteDialog";
 import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { Dialog } from "@thry/ui/overlays/Modal";
+import { Dialog, Modal } from "@thry/ui/overlays/Modal";
 import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
 import { Textarea } from "@thry/ui/inputs/Textarea";
 import { RenameField } from "@/components/products/axya/RenameField";
+import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
 import { ChatPanel } from "@/components/products/axya/ChatPanel";
 import { AxyaModelControl } from "@/components/products/axya/ModelPicker";
 import { ListPageHeader } from "@/components/products/axya/ListPage";
+import { LoadingBar } from "@thry/ui/feedback/LoadingBar";
 import { Skeleton, emptyState } from "@/components/feedback/EmptyState";
+import { ErrorPage } from "@thry/ui/special/ErrorPage";
 import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
 import { promptCommands, slashCommands } from "@/components/products/axya/SlashCommands";
 import { useShellControls } from "@thry/ui/workspace/Shell";
@@ -40,6 +43,7 @@ import {
   formatBytes,
   inviteToProject,
   removeProjectMemberOf,
+  retryProject,
   setProjectInstructions,
   setProjectMemberRoleOf,
   useProjectRecord,
@@ -49,10 +53,12 @@ import {
   type ProjectRecord,
 } from "@/lib/axya/ProjectData";
 import { cn } from "@thry/ui/lib/utils";
+import { UNREACHABLE } from "@thry/ui/lib/failure";
 import type { ShellVariant } from "@thry/ui/lib/workspace";
 import { projectRow } from "@/components/lists/ResourceList";
 import { AddFrom } from "@/components/products/axya/connections/AddFrom";
-import { type FilePlace } from "@/components/products/axya/connections/FileViewer";
+import { FileViewer, type FilePlace } from "@/components/products/axya/connections/FileViewer";
+import { SourcesList } from "@/components/products/axya/connections/SourcesList";
 import { useLinkedSources } from "@/lib/axya/connections/LinkedSources";
 
 /* Axya's project/[id], on the backend, built as the list pages and the document pages are. The shell's top bar carries what acts on the project: its members as an avatar group, Invite (for those who manage it), and its menu. The page is one column over a composer that starts a new chat inside the project: the header (the name with the reader's own star, the description under it, and at the end how many chats it holds and its storage against the quota), then its instructions, which every chat here reads first, then its chats as rows that open them. The right pane lists what the project is linked to at GitHub, Google Drive, or Dropbox, once something is. The project, its members and their roles, its chats, and its storage quota are the backend's; renaming, describing, the instructions, role changes, removals, the star, and Move to trash (the owner only: a soft confirmation, then Undo in the toast) write to its rows, a refusal put back with a toast carrying the server's sentence. A project the reader cannot see is the general 404 inside the shell. Inviting sends mail in production. */
@@ -100,6 +106,37 @@ export function AxyaProjectPage({ projectId, variant = DEFAULT_SHELL_VARIANT }: 
   const own = chats.filter((chat) => chat.projectId === projectId && !chat.archived);
   const ownIds = new Set(own.map((chat) => chat.id));
   const projectChats = [...own, ...record.chats.filter((chat) => !ownIds.has(chat.id))].sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
+
+  return (
+    <AxyaShell
+      active="project"
+      variant={variant}
+      selectedProjectId={projectId}
+      defaultRightOpen
+      defaultRightWidth={320}
+      actions={shown && project ? <ProjectActions project={project} members={members} onDialog={setDialog} onRename={() => setRenaming(true)} onDescribe={() => setDescribing(true)} /> : undefined}
+      right={shown && linked.sources.length > 0 ? { title: "Sources", body: <SourcesList className="px-1 py-2" owner={{ projectId }} onOpenFile={(entry, source) => setFile({ place: { fileId: entry.id }, name: `${source.title} / ${entry.path}` })} /> } : undefined}
+    >
+      {missing ? (
+        <ErrorPage status={404} onBack={() => navigateAxya("projects")} onNavigate={() => navigateAxya("projects")} />
+      ) : record.status === "error" && !shown ? (
+        <div className="mx-auto w-full max-w-280 px-4 @min-[720px]/content:px-8 py-8">
+          <AxyaReadFailure fill title="Could not load the project" message={record.error ?? UNREACHABLE} onRetry={() => void retryProject(projectId)} />
+        </div>
+      ) : !shown || !project ? (
+        <ProjectSkeleton />
+      ) : (
+        <div className="relative flex h-full min-h-0 flex-col" aria-busy={record.refreshing || undefined}>
+          {/* A re-read after a refused write keeps the page as it is, under the list pages' loading bar. */}
+          <LoadingBar active={record.refreshing} label="Refreshing the project" />
+          <ProjectContent key={project.id} project={project} knowledge={knowledge} members={members} quota={record.quota} projectChats={projectChats} ownIds={ownIds} path={record.path} chatMessages={record.chatMessages} renaming={renaming} onRenamed={() => setRenaming(false)} onRename={() => setRenaming(true)} describing={describing} onDescribed={() => setDescribing(false)} onDescribe={() => setDescribing(true)} dialog={dialog} setDialog={setDialog} />
+        </div>
+      )}
+      <Modal open={file !== null} onClose={() => setFile(null)} title={file?.name ?? ""} size="lg">
+        {file && <FileViewer named className="h-160 min-h-0" place={file.place} onOpenFile={(fileId) => setFile({ ...file, place: { fileId } })} />}
+      </Modal>
+    </AxyaShell>
+  );
 }
 
 /* The end of the top bar, as a document page has it: who is in the project, Invite for those who manage it (its word shows once the column has room), and the project's menu as a quiet button. */

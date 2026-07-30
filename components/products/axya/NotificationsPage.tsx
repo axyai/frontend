@@ -7,6 +7,7 @@ import { Button } from "@thry/ui/buttons/Button";
 import { NotificationList, type NotificationItem } from "@/components/feedback/Notifications";
 import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
 import { ListPageHeader } from "@/components/products/axya/ListPage";
+import { AxyaShell } from "@/components/products/axya/Shell";
 import type { NotificationCategory } from "@/lib/api/notifications";
 import { CATEGORY_LABELS, itemOf } from "@/lib/notifications";
 import { pageFeed } from "@/lib/axya/Notifications";
@@ -109,4 +110,9 @@ function NotificationsActions() {
 }
 
 export function AxyaNotificationsPage() {
+  return (
+    <AxyaShell active="notifications" actions={<NotificationsActions />}>
+      <NotificationsView />
+    </AxyaShell>
+  );
 }
