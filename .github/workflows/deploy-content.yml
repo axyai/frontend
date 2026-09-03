@@ -1,0 +1,41 @@
+# Rebuilds and redeploys the site when the docs change. The docs repository (axyai/docs) sends the `content-updated` event after a push to its main branch (its .github/workflows/publish.yml); this deploys the frontend to Railway, and the build there clones the docs and bakes them into the site (scripts/sync-content.mjs). It can also be started by hand from the Actions tab.
+#
+# A push to this repository needs none of this: Railway deploys the frontend from this repository's main branch by itself.
+#
+# Needs one repository secret: RAILWAY_TOKEN, a project token for the production environment (Railway, the project, Settings, Tokens).
+# Needs one repository variable: RAILWAY_SERVICE, the frontend service's name in that project.
+name: Deploy content
+
+on:
+  repository_dispatch:
+    types: [content-updated]
+  workflow_dispatch:
+
+# A second change while a deploy is running replaces it: only the newest docs need to go out.
+concurrency:
+  group: deploy-content
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy to Railway
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE }}
+        # --ci follows the build and fails this job when the build fails, so a docs page that breaks the site shows up here, and the site that is live stays as it was.
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ] || [ -z "$RAILWAY_SERVICE" ]; then
+            echo "Set the secret RAILWAY_TOKEN and the variable RAILWAY_SERVICE in this repository's settings (Secrets and variables, Actions)." >&2
+            exit 1
+          fi
+          npx -y @railway/cli@latest up --ci --service "$RAILWAY_SERVICE"
