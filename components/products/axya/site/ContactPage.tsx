@@ -14,10 +14,12 @@ import { LinkRow, LinkRows } from "@/components/products/axya/site/LinkCard";
 import { PageHeader } from "@/components/products/axya/site/PageHeader";
 import { SiteAction } from "@/components/site/Site";
 import { siteConfig } from "@/config/site";
+import { sendContactMessage, type ContactTopic } from "@/lib/api/contact";
+import { ApiError, errorMessage } from "@/lib/api/http";
 
 /* Axya's /contact: a form beside the addresses from config/site.ts, each a plain row; the form asks for a topic, a name, an email, and a message. Each field says what is wrong with it in words once it is left or the form is sent. A checked message goes to the server (POST /contact), which delivers it to Axya's inbox with the writer as the reply address; the form then says it was sent and where the reply will arrive. When the server cannot take it (unreachable, mail down, too many messages), the form says why in the server's own words and offers the other way: the address to write to (support for a support question, the general address otherwise) with Copy, the message itself with Copy, and an ordinary link that opens the person's mail app only if they press it. Nothing opens a mail app on its own. */
 
-const topics: { value: any; label: string }[] = [
+const topics: { value: ContactTopic; label: string }[] = [
   { value: "question", label: "A question" },
   { value: "support", label: "Help with my account" },
   { value: "plans", label: "Plans and billing" },
@@ -73,6 +75,15 @@ export function AxyaContactPage() {
     }
     setSending(true);
     setFailure(null);
+    sendContactMessage({ topic: (topic as ContactTopic | null) ?? "question", name: draft.name.trim(), email: draft.email.trim(), message: draft.message.trim(), website: website || undefined })
+      .then(() => {
+        setSentTo(draft.email.trim());
+        requestAnimationFrame(() => done.current?.focus());
+      })
+      .catch((reason: unknown) => {
+        setFailure(reason instanceof ApiError && reason.status === 429 ? "You have sent several messages in a row. Wait a minute, then send this one again." : errorMessage(reason, "Your message could not be sent. Try again."));
+      })
+      .finally(() => setSending(false));
   };
 
   /* The other way to send the same message: from the person's own email. */
