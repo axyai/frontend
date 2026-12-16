@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Bookmark, ExternalLink, FileText, LockOpen, MessageSquarePlus, Search } from "@thry/ui/icons";
+import { Bookmark, ExternalLink, FileText, LockOpen, MessageSquarePlus, Search } from "@razzui/ui/icons";
 import { BookmarkCheck } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { MathText } from "@thry/ui/content/Math";
+import { Button } from "@razzui/ui/buttons/Button";
+import { MathText } from "@razzui/ui/content/Math";
 import { PaperCite } from "@/components/products/axya/PaperCite";
 import { PaperSourceDot, PaperSourceMark } from "@/components/products/axya/PaperResult";
 import { homeStage } from "@/components/products/axya/site/HomeParts";
-import { Input } from "@thry/ui/inputs/Input";
+import { Input } from "@razzui/ui/inputs/Input";
 import { PAPER_SOURCE_NAMES, type PaperRow, type PaperSourceId } from "@/lib/api/papers";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { demoFoundPapers, demoPaperQuery } from "@/data/axya-demo";
 
 /* Papers, as a visitor can try it without an account: the search the app's own page suggests, the five indexes it asks named with the marks each result wears, and what the merged list returns for it (real papers, data/axya-demo.ts), each with its people, year, and venue, its abstract with the mathematics typeset, which indexes found it, that it is free to read, and its actions: the PDF and the publisher's page (both real links, in a new tab), Save (which here only marks the result Saved, as the app's button turns when the paper is in the library), Cite (the app's own popover: BibTeX and a plain reference, written from the paper's fields), and Add to chat, which here puts the paper on the next message as the app's chip, and takes it off again. Nothing is searched or sent. */

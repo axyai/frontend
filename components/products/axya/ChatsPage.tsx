@@ -2,20 +2,20 @@
 
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useEffect, useRef, useState } from "react";
-import { Archive, ArchiveRestore, FolderPlus, MessageSquare, Plus, Settings, Smile, Star, Trash2 } from "@thry/ui/icons";
-import { TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { BusyButton, type BusyState } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { plainMath } from "@thry/ui/content/Math";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { LoadingBar } from "@thry/ui/feedback/LoadingBar";
-import { toast } from "@thry/ui/feedback/Toast";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { ManageLabelsDialog, labelSection, useItemLabels, useLabels } from "@thry/ui/lists/Labels";
+import { Archive, ArchiveRestore, FolderPlus, MessageSquare, Plus, Settings, Smile, Star, Trash2 } from "@razzui/ui/icons";
+import { TrashButton } from "@razzui/ui/buttons/ActionButtons";
+import { BusyButton, type BusyState } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { plainMath } from "@razzui/ui/content/Math";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { LoadingBar } from "@razzui/ui/feedback/LoadingBar";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { ManageLabelsDialog, labelSection, useItemLabels, useLabels } from "@razzui/ui/lists/Labels";
 import { ResourceList, type ResourceFilters, type ResourceShow, type ResourceSort } from "@/components/lists/ResourceList";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { EmojiPickerDialog, ItemIcon } from "@thry/ui/pickers/EmojiPicker";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { EmojiPickerDialog, ItemIcon } from "@razzui/ui/pickers/EmojiPicker";
 import { ChatSettingsDialog } from "@/components/products/axya/ChatSettings";
 import { ArtifactGlyphs } from "@/components/products/axya/ArtifactGlyphs";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
@@ -33,8 +33,8 @@ import {
   useAxyaSidebarState,
   type AxyaChat,
 } from "@/lib/axya/SidebarState";
-import { UNREACHABLE } from "@thry/ui/lib/failure";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
+import { UNREACHABLE } from "@razzui/ui/lib/failure";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
 
 /* Chats: every conversation of the reader's, as the shared ResourceList in its list layout, built like the other list pages (ListPage.tsx). The header has the title, one line about stars, and the count ("37 of 48 · 11 archived"); New chat sits in the shell's top bar and goes to Home, which starts a chat with its first message. The toolbar has the search (over titles, as they are typed), Filter (Show all or starred chats, Sort by starred first, most recent, or title), the Archived switch (which lists the archived chats instead), and Select. A row is the title, the project it belongs to on the line under it, the reader's own star, when it was last active, and the row's menu (also on a right-click): Open chat, Star, Select, Rename, Archive or Unarchive, and Move to trash for the chats the reader owns, which goes at once with Undo in the toast. Selecting offers Select all, Archive or Unarchive, Add to project, and Move to trash (only the chats the reader owns). The chats are the database's, through the sidebar store: the list takes the store's read state and Retry, a re-read shows the loading bar, and every write shows at once and is put back with the server's sentence when refused. `state` forces the loading or error look. */
 

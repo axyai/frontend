@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type Ref, type RefObject } from "react";
 import type { Editor, JSONContent } from "@tiptap/react";
-import { BlockEditor, BlockEditorToolbar } from "@thry/ui/content/BlockEditor";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { SaveStatus, type SaveState } from "@thry/ui/feedback/SaveStatus";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { BlockEditor, BlockEditorToolbar } from "@razzui/ui/content/BlockEditor";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { SaveStatus, type SaveState } from "@razzui/ui/feedback/SaveStatus";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { chatNote, saveChatNote } from "@/lib/axya/ChatNotes";
 
 /* The Panels pane's Note tab: the kit's BlockEditor in the same two-row header as every panel (the document line with its save state, then the editor's fixed toolbar), above the A4 frame region, where the note scrolls on the panel. A proposal rather than a port: the product's Note tab is a "Coming soon" placeholder. The note is kept per chat for the session (lib/axya/ChatNotes.ts), saved a second after the last change, which SaveStatus reports; nothing reaches the database. A viewer's note reads and does not change. */

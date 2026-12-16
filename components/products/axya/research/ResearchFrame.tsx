@@ -1,33 +1,33 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CornerDownRight, TriangleAlert, X } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
+import { CornerDownRight, TriangleAlert, X } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
 import { clock } from "@/lib/axya/media/Transcript";
-import { BusyButton, type BusyState } from "@thry/ui/buttons/BusyButton";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Badge, type BadgeTone } from "@thry/ui/feedback/Badge";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { SegmentedProgress } from "@thry/ui/feedback/Progress";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { TextShimmer } from "@thry/ui/motion/TextShimmer";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { MessageMarkdown, StatusMark, useChanged, type ProcessMark } from "@thry/ui/chat/Conversation";
-import { MathText } from "@thry/ui/content/Math";
-import { ResearchReport, type ReportSection } from "@thry/ui/chat/ResearchReport";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import { BusyButton, type BusyState } from "@razzui/ui/buttons/BusyButton";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Badge, type BadgeTone } from "@razzui/ui/feedback/Badge";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { SegmentedProgress } from "@razzui/ui/feedback/Progress";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { TextShimmer } from "@razzui/ui/motion/TextShimmer";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { MessageMarkdown, StatusMark, useChanged, type ProcessMark } from "@razzui/ui/chat/Conversation";
+import { MathText } from "@razzui/ui/content/Math";
+import { ResearchReport, type ReportSection } from "@razzui/ui/chat/ResearchReport";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import type { ChatMessage } from "@/components/products/axya/ChatPanel";
 import { replyFences, replyMarks } from "@/components/products/axya/ReplyArtifacts";
 import { foundReference, dayWords } from "@/components/products/axya/research/FoundSources";
 import { useAxyaMe } from "@/lib/axya/Me";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { approveResearch, cancelResearch, readResearchRun, stopResearch, useSearchState } from "@/lib/axya/research/ResearchApi";
 import { seedResearchText, useResearchText } from "@/lib/axya/research/ResearchText";
 import { ENDED, WHERE, readGrounding, readResearch, reportSections, withoutStoredBlocks, type ResearchRecord, type ResearchSource, type ResearchStep, type StepState, type Where } from "@/lib/axya/research/StoredBlocks";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A reply that searched or researched, in the thread. A grounded answer shows its search while it runs (what was searched, then what went wrong, if anything) over the ordinary answer, whose chips and "Used n sources" row carry the web pages and papers. A research run is drawn whole from the block stored with it (lib/axya/research/StoredBlocks.ts), so a reload, a second person, and a restarted server all see the same run: the plan waiting for approval (editable by the person who asked), the run in progress (each step's state, the sources as they are read, a way to stop), the finished report (the kit's ResearchReport, with what remains uncertain and what was read and skipped), or how it ended early. Anything else passes through untouched. */
 

@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
   // `next dev` and `next build` otherwise write AGENTS.md and CLAUDE.md into the project.
   agentRules: false,
   experimental: { agentUpgrade: false },
-  // @thry/ui ships its components as TypeScript and Tailwind source, so Next compiles it with the app.
-  transpilePackages: ["@thry/ui"],
+  // @razzui/ui ships its components as TypeScript and Tailwind source, so Next compiles it with the app.
+  transpilePackages: ["@razzui/ui"],
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useReveal } from "@/components/site/Site";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* One idea of a page, shown with a working piece of the product: a title, a few sentences, and the piece on its stage. `layout` sets the rhythm a page varies: "start" puts the words beside the stage on its left, "end" on its right, and "wide" sets the words over a stage the width of the column. Beside a stage, the words hold still near the top while a tall stage scrolls past them. On a narrow page the words always come first. `heading` is the title's level, h2 for a page section and h3 inside one. */
 export type PageFeatureLayout = "start" | "end" | "wide";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 
 /* Home's greeting: a few lines that take turns at the Full motion level only. A line holds while the pointer rests on it or the composer is in use, so it can be read to the end; there is no control for it, and the motion level in Settings stops it for good. */
 export function AcademicGreeting({ name }: { name?: string }) {

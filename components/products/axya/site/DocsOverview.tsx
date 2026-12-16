@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen } from "@thry/ui/icons";
+import { ArrowRight, BookOpen } from "@razzui/ui/icons";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { DocsPager } from "@/components/products/axya/site/DocsArticle";
 import { docsProse } from "@/components/products/axya/site/DocsMdx";
@@ -7,7 +7,7 @@ import { SiteAction } from "@/components/site/Site";
 import { siteConfig } from "@/config/site";
 import { axyaPages } from "@/lib/axya/Site";
 import { docGroups, docHref } from "@/lib/docs/content";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* /docs: what Axya is in two sentences, then every group of the sidebar as a column of its pages' cards (title and description, the whole card the link), in the sidebar's order. With no pages (the docs repository could not be reached when the site was built) it says so plainly and offers a way to ask instead. */
 

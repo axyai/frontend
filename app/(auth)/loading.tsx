@@ -1,4 +1,4 @@
-import { Loader } from "@thry/ui/feedback/Loader";
+import { Loader } from "@razzui/ui/feedback/Loader";
 
 export default function Loading() {
   return (

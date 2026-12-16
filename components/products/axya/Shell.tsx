@@ -1,46 +1,46 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { Archive, Bell, Ellipsis, FileText, Home, MessageSquare, Network, Pencil, RotateCw, Search, Settings, SlashSquare, Smile, Star, Trash2 } from "@thry/ui/icons";
+import { Archive, Bell, Ellipsis, FileText, Home, MessageSquare, Network, Pencil, RotateCw, Search, Settings, SlashSquare, Smile, Star, Trash2 } from "@razzui/ui/icons";
 import { BellOff, BookOpenText, Flashcards } from "@/components/AxyaIcons";
 import { SignInDialog } from "@/components/auth/SignInDialog";
-import { Alert } from "@thry/ui/feedback/Alert";
+import { Alert } from "@razzui/ui/feedback/Alert";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { StarButton } from "@thry/ui/buttons/ActionButtons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
-import { EmojiPickerDialog, ItemIcon } from "@thry/ui/pickers/EmojiPicker";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { StarButton } from "@razzui/ui/buttons/ActionButtons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
+import { EmojiPickerDialog, ItemIcon } from "@razzui/ui/pickers/EmojiPicker";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { Menu, type MenuItem, type MenuSection } from "@thry/ui/overlays/Menu";
+import { Menu, type MenuItem, type MenuSection } from "@razzui/ui/overlays/Menu";
 import {
   CommandPalette,
   type CommandItem,
   type CommandKind,
-} from "@thry/ui/navigation/CommandPalette";
-import { Dialog } from "@thry/ui/overlays/Modal";
+} from "@razzui/ui/navigation/CommandPalette";
+import { Dialog } from "@razzui/ui/overlays/Modal";
 import { NotificationBell } from "@/components/feedback/Notifications";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Toaster } from "@thry/ui/feedback/Toast";
-import { RailNav, SidebarNav, sidebarNavSectionTitle, sidebarNavList } from "@thry/ui/navigation/SidebarNav";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Toaster } from "@razzui/ui/feedback/Toast";
+import { RailNav, SidebarNav, sidebarNavSectionTitle, sidebarNavList } from "@razzui/ui/navigation/SidebarNav";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { useCardsDue } from "@/lib/axya/CardsDue";
-import { Kbd } from "@thry/ui/foundations/Kbd";
-import { ProductLogo, ProductMark } from "@thry/ui/brand/ProductLogo";
-import { useLanguageMenuItem } from "@thry/ui/theme/Language";
+import { Kbd } from "@razzui/ui/foundations/Kbd";
+import { Logo, LogoMark } from "@razzui/ui/brand/Logo";
+import { useLanguageMenuItem } from "@razzui/ui/theme/Language";
 import { useThemeMenuItem } from "@/components/theme/ThemeModeSwitch";
-import { HeaderNavList } from "@thry/ui/navigation/HeaderNav";
+import { HeaderNavList } from "@razzui/ui/navigation/HeaderNav";
 import {
   PageShell,
   type PageShellProps,
-} from "@thry/ui/workspace/PageShell";
-import { SidebarDock } from "@thry/ui/workspace/Pane";
-import { useShellActions } from "@thry/ui/workspace/Shell";
+} from "@razzui/ui/workspace/PageShell";
+import { SidebarDock } from "@razzui/ui/workspace/Pane";
+import { useShellActions } from "@razzui/ui/workspace/Shell";
 import {
   AxyaUsageCard,
   useAxyaMonthUsage,
@@ -51,7 +51,7 @@ import { BillingDialog } from "@/components/products/BillingDialog";
 import { ProductSettingsDialog } from "@/components/products/ProductSettings";
 import { axyaSettingsSections, axyaTrailingSections } from "@/components/products/axya/AxyaSettings";
 import { useAxyaSettingsRequests } from "@/lib/axya/SettingsRequest";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { ChatSettingsDialog } from "@/components/products/axya/ChatSettings";
 import { ProjectIcon } from "@/components/products/axya/ProjectGlyph";
 import { RenameField } from "@/components/products/axya/RenameField";
@@ -347,10 +347,10 @@ export function AxyaShell({
               navigate("new");
             }}
           >
-            <ProductLogo product="axya" />
+            <Logo />
           </a>
         }
-        logoMark={<ProductMark product="axya" />}
+        logoMark={<LogoMark />}
         headerLayout="leading"
         leftToggle="pane"
         defaultLayout={{
@@ -471,7 +471,6 @@ export function AxyaShell({
           <SignInDialog
             open={signInReason !== null}
             onClose={() => setSignInReason(null)}
-            product="axya"
             reason={signInReason ?? undefined}
             onSignedIn={() => setAxyaSignedIn(signedIn, true)}
           />

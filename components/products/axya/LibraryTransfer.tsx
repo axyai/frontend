@@ -1,26 +1,26 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useEffect, useMemo, useState } from "react";
-import { CircleAlert, CircleCheck, CircleDashed, CopyPlus, Download } from "@thry/ui/icons";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { CodeSnippet } from "@thry/ui/content/CodeSnippet";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { MathText } from "@thry/ui/content/Math";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Checkbox } from "@thry/ui/inputs/Checkbox";
-import { Field } from "@thry/ui/inputs/Field";
-import { FileDropzone } from "@thry/ui/inputs/FileDropzone";
-import { Segmented } from "@thry/ui/inputs/Segmented";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { Select } from "@thry/ui/pickers/Select";
+import { CircleAlert, CircleCheck, CircleDashed, CopyPlus, Download } from "@razzui/ui/icons";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { CodeSnippet } from "@razzui/ui/content/CodeSnippet";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { MathText } from "@razzui/ui/content/Math";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Checkbox } from "@razzui/ui/inputs/Checkbox";
+import { Field } from "@razzui/ui/inputs/Field";
+import { FileDropzone } from "@razzui/ui/inputs/FileDropzone";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { Select } from "@razzui/ui/pickers/Select";
 import { exportLibrary, importLibrary, type ExportFormat, type ImportEntry, type ImportReport, type LibraryOverview } from "@/lib/api/library";
 import { folderPath, slugName } from "@/lib/axya/Library";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { cn } from "@thry/ui/lib/utils";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Import and export. An import reads a .bib, .ris, or CSL JSON file (dropped, chosen, or pasted) on the server, which answers for every entry: saved, already in the library, or not read and why, with the line it starts on. Entries that name a DOI or an arXiv id are matched with the paper indexes in the background, which the report and the list say. An export writes the whole library, a folder, or a selection as BibTeX, RIS, or CSL JSON under the library's citation keys, previewed before it is copied or downloaded. */
 

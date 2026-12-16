@@ -2,28 +2,28 @@
 
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useState } from "react";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { toast } from "@thry/ui/feedback/Toast";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { UNREACHABLE } from "@thry/ui/lib/failure";
-import { Plus, Star } from "@thry/ui/icons";
-import { LoadingBar } from "@thry/ui/feedback/LoadingBar";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { UNREACHABLE } from "@razzui/ui/lib/failure";
+import { Plus, Star } from "@razzui/ui/icons";
+import { LoadingBar } from "@razzui/ui/feedback/LoadingBar";
 import { ArtifactGlyphs, sumArtifacts } from "@/components/products/axya/ArtifactGlyphs";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
-import { Button } from "@thry/ui/buttons/Button";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { Dialog } from "@thry/ui/overlays/Modal";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Dialog } from "@razzui/ui/overlays/Modal";
 import {
   ResourceList,
   type ResourceFilters,
   type ResourceGuardAction,
   type ResourceSort,
 } from "@/components/lists/ResourceList";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Textarea } from "@thry/ui/inputs/Textarea";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
 import { ProjectIcon } from "@/components/products/axya/ProjectGlyph";
 import {
   AxyaShell,
@@ -43,7 +43,7 @@ import {
   useAxyaSidebarState,
   type AxyaProject,
 } from "@/lib/axya/SidebarState";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
 
 /* Projects: built like the other list pages (ListPage.tsx). The header has the title and one line about what a project holds; the count ("18 of 18") sits under the toolbar; New project sits in the shell's top bar and opens the dialog with its title and description fields. The listing is the shared ResourceList (lists/ResourceList.tsx), in its list layout by default with the grid one a press away: its toolbar carries the search, Show (all or starred) and Sort by (Activity, Name, Created date, Updated date) inside the Filter menu, the grid or list toggle, and Select; starred projects always sort first. A row is the title, the description on the line under it, the reader's own star (ResourceList's animated StarButton, kept on the server), when it was last updated, and its menu (Star, Select, Rename, Move to trash, with Undo in the toast); a card says "Updated ago" under its description. Every edit asks a signed-out reader to sign in through the list's guard, and only a project's owner may move it to the trash. Opening a project goes to the Project page. The projects are the database's, through the sidebar store: ResourceList takes the store's read state and Retry, a re-read shows the loading bar, and a refused write puts the row back and says why. `state` forces the loading or error look. */
 

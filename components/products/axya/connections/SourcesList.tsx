@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronRight, MoreHorizontal, RefreshCw, Trash2 } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { FileGlyph } from "@thry/ui/content/CodeSnippet";
+import { ChevronRight, MoreHorizontal, RefreshCw, Trash2 } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { FileGlyph } from "@razzui/ui/content/CodeSnippet";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { Menu } from "@thry/ui/overlays/Menu";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { Menu } from "@razzui/ui/overlays/Menu";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { ProviderMark } from "@/components/products/axya/connections/ProviderMark";
 import { listSourceFiles, type LinkedSource, type Owner, type SourceFile } from "@/lib/api/connections";
 import { readSources, refreshLinkedSource, removeLinkedSource, sourceSummary, useLinkedSources } from "@/lib/axya/connections/LinkedSources";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* What a chat or a project is linked to: one row a source, with its provider's mark, what it is, and how much it holds (or how far its read has got, or why it failed). A row opens to its files, each of which opens in the viewer, and to what was not read with why. Whoever may write here refreshes or removes a source from its menu; a source whose account was disconnected is a copy and says so. */
 

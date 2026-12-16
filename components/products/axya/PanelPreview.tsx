@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState, type RefCallback, type RefObject } from "react";
-import { Calculator } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Select } from "@thry/ui/pickers/Select";
-import { toast } from "@thry/ui/feedback/Toast";
-import { useA4Frame } from "@thry/ui/workspace/useA4Frame";
+import { Calculator } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Select } from "@razzui/ui/pickers/Select";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { useA4Frame } from "@razzui/ui/workspace/useA4Frame";
 import { AxyaCodePanel } from "@/components/products/axya/AxyaCodePanel";
 import { AxyaGraphPanel, type AxyaPanelSaving } from "@/components/products/axya/AxyaGraphPanel";
 import {

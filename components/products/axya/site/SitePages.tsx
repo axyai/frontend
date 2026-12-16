@@ -1,10 +1,11 @@
 "use client";
 
-import { Button } from "@thry/ui/buttons/Button";
+import { Button } from "@razzui/ui/buttons/Button";
+import { AxyaGlyph } from "@/components/brand/AxyaLoader";
 import { SiteAction } from "@/components/site/Site";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { ErrorPage } from "@thry/ui/special/ErrorPage";
-import { LoadingPage } from "@thry/ui/special/SpecialPage";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { ErrorPage } from "@razzui/ui/special/ErrorPage";
+import { LoadingPage } from "@razzui/ui/special/SpecialPage";
 import { useEffect, useState } from "react";
 import { entryHref } from "@/lib/navigation";
 
@@ -15,7 +16,6 @@ export function AxyaNotFound() {
   return (
     <ErrorPage
       status={404}
-      product="axya"
       title="This page does not exist"
       description="The address may be mistyped, or the page has moved."
       className="h-dvh overflow-y-auto"
@@ -36,7 +36,6 @@ export function AxyaPageError({ digest, onRetry }: { digest?: string; onRetry: (
   return (
     <ErrorPage
       status={500}
-      product="axya"
       title="This page did not load"
       description="Something went wrong on our side."
       detail={digest ? `Reference: ${digest}` : undefined}
@@ -60,7 +59,6 @@ export function AxyaRootError({ digest }: { digest?: string }) {
   return (
     <ErrorPage
       status={500}
-      product="axya"
       title="Axya did not load"
       description="Something went wrong on our side."
       detail={digest ? `Reference: ${digest}` : undefined}
@@ -81,7 +79,7 @@ export function AxyaRootError({ digest }: { digest?: string }) {
 
 /* The full-screen load, for a route outside the site frame. */
 export function AxyaLoading() {
-  return <LoadingPage product="axya" delay={400} className="h-dvh overflow-y-auto" />;
+  return <LoadingPage delay={400} className="h-dvh overflow-y-auto" />;
 }
 
 /* A load inside the site frame: the header and footer stay, and the brand loader holds the page's place, after a pause so a fast load never shows it. */
@@ -93,7 +91,7 @@ export function AxyaSiteLoading() {
   }, []);
   return (
     <div role="status" aria-live="polite" aria-busy="true" className="flex min-h-[70dvh] items-center justify-center opacity-0 transition-opacity duration-(--motion-fade-duration) ease-(--motion-ease) data-shown:opacity-100" data-shown={shown ? "" : undefined}>
-      <Loader kind="axya" size={40} decorative />
+      <Loader glyph={<AxyaGlyph />} size={40} decorative />
       <span className="sr-only">Loading</span>
     </div>
   );

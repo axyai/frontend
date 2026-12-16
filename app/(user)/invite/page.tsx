@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, LogIn, Mail, RotateCw, TriangleAlert, UserPlus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { SpecialPage } from "@thry/ui/special/SpecialPage";
+import { Check, LogIn, Mail, RotateCw, TriangleAlert, UserPlus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { AxyaGlyph } from "@/components/brand/AxyaLoader";
+import { SpecialPage } from "@razzui/ui/special/SpecialPage";
 import { emptyStateTile } from "@/components/feedback/EmptyState";
 import { useAccount } from "@/lib/account/useAccount";
 import { signInHref } from "@/lib/account/redirect";
 import { acceptInvitation, type AcceptedInvitation } from "@/lib/api/invitations";
 import { errorMessage } from "@/lib/api/http";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The page an invitation email links to (/invite?token=...). Signed in, it accepts the invitation (a chat's, else a project's) and opens what it was for. Signed out, it asks to sign in or create an account, and either brings the visitor back here to finish. A link without a token, or one the server refuses (used, expired, or for another address), says so with the server's own sentence. */
 
@@ -65,10 +66,10 @@ function Invite() {
   };
 
   return (
-    <SpecialPage product="axya" homeHref={entryHref("axya-home")} labelledBy="invite-title" className="h-svh overflow-y-auto">
+    <SpecialPage homeHref={entryHref("axya-home")} labelledBy="invite-title" className="h-svh overflow-y-auto">
       {shown.kind === "accepting" && (
         <div className="flex flex-col items-center gap-4 text-center" role="status">
-          <Loader kind="axya" size="lg" label="Accepting the invitation" />
+          <Loader glyph={<AxyaGlyph />} size="lg" label="Accepting the invitation" />
           <h1 id="invite-title" className="text-[22px] font-semibold tracking-[-0.02em]">
             Accepting the invitation
           </h1>

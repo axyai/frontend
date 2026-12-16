@@ -1,9 +1,9 @@
 "use client";
 
 /* /review (components/products/axya/SlashCommands.tsx): practice on what the person's own answers showed they are shaky on or missing, from their knowledge graph (lib/api/learn.ts). The newest such claims, at most eight, become the learner's message, in practice; with nothing shaky or missing, a toast says so and nothing is sent. Words typed beside the command narrow it to claims that mention them. */
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { getKnowledge, type Knowledge } from "@/lib/api/learn";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 const MOST = 8;
 

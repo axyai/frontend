@@ -1,14 +1,14 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useState } from "react";
-import { BarChart } from "@thry/ui/charts/BarChart";
-import { BarList } from "@thry/ui/charts/BarList";
-import { CategoryBar } from "@thry/ui/charts/CategoryBar";
+import { BarChart } from "@razzui/ui/charts/BarChart";
+import { BarList } from "@razzui/ui/charts/BarList";
+import { CategoryBar } from "@razzui/ui/charts/CategoryBar";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminApi, type AdminOverview as Overview } from "@/lib/api/admin";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { ServiceHealth } from "@/components/products/axya/admin/AdminHealth";
 import { AdminLink, AdminPage, AdminSection, FigureGrid, formatBytes, formatCompact, formatCount, planHue, planName, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 

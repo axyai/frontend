@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { transcribeSpeech } from "@/lib/api/dictation";
 import { DictationController, DictationRefusal, type DictationPorts, type DictationSnapshot } from "@/lib/axya/dictation/controller";
 import { insertDictated } from "@/lib/axya/dictation/insert";

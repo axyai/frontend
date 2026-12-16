@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Play } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { Play } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { ArtifactCode, ArtifactError, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { compileLatex, latexDocument } from "@/lib/api/compile";
 import { ApiError, errorMessage } from "@/lib/api/http";
 import { parseTikz, type TikzShape } from "@/lib/axya/artifacts/Tikz";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* TikZ and LaTeX blocks. Both show their highlighted source and offer Compile, which sends the block, made into a whole document, to the backend's compiler and shows the first page of the PDF it returns, drawn by pdf.js, or the compiler's error lines. Nothing compiles by itself, and never while the reply is still being written. When the server answers that compilation is not set up, the frame says so in one sentence and keeps the source. A TikZ block also has a Preview: our reader for the core of TikZ (lines, rectangles, circles, nodes) drawn as SVG, which says how many statements it skipped; the compiled PDF is the authority. */
 

@@ -1,4 +1,4 @@
-import type { PresenceStatus } from "@thry/ui/people/Presence";
+import type { PresenceStatus } from "@razzui/ui/people/Presence";
 
 /* Who is in a chat and where they are: the one list the chat header's PresenceStack and TypingIndicator and the Panels pane's collaborators all read, so the chat and its panels agree. Sample state for c1 only (Emmy Noether reading the first sample PDF with a passage selected, Henri Poincaré on the Graph panel, Srinivasa Ramanujan idle with the Whiteboard open); every other chat has nobody. Pointer positions are not here: hosts simulate them through lib/presence/useSimulatedPresence.ts and place them on their own surface. Nothing talks to a network. */
 

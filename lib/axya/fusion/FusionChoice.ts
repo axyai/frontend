@@ -5,7 +5,7 @@ import { readFusionOptions, type FusionLineup, type FusionOptions } from "@/lib/
 import { lineupIn } from "@/lib/axya/fusion/FusionLineup";
 
 export { candidateOf, lineupIn } from "@/lib/axya/fusion/FusionLineup";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* Whether the composer asks with Fusion, and with which models: the server's options (GET /ai/fusion, read once a session), the person's own lineup when they changed it, and the switch. Fusion is never the default: the switch starts off on every visit and is never saved, so the next session (and a reload) asks the person's own default model until they choose Fusion again; only the lineup is kept in this browser. */
 

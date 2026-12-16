@@ -1,7 +1,7 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { Eraser, Hand, Highlighter, Image as ImageIcon, MessageSquarePlus, MousePointer2, PenTool, Pentagon, Ruler, Sigma, Table, Type, Zap } from "@thry/ui/icons";
+import { Eraser, Hand, Highlighter, Image as ImageIcon, MessageSquarePlus, MousePointer2, PenTool, Pentagon, Ruler, Sigma, Table, Type, Zap } from "@razzui/ui/icons";
 import type { ToolIcon } from "@/components/products/eigennote/toolbar/SettingControls";
 import { CommentQuickSettings, CommentSettings } from "@/components/products/eigennote/toolbar/tools/CommentSettings";
 import { EraserQuickSettings, EraserSettings } from "@/components/products/eigennote/toolbar/tools/EraserSettings";

@@ -2,14 +2,14 @@
 
 import { useRef, useState, type ComponentProps, type ReactNode } from "react";
 import * as HoverCard from "@radix-ui/react-hover-card";
-import { GraduationCap, MapPin } from "@thry/ui/icons";
-import { Avatar, type AvatarAnimate, type AvatarSize, type AvatarVariant } from "@thry/ui/people/Avatar";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { HOVER_CARD_CLOSE_DELAY, HOVER_CARD_OPEN_DELAY, hoverCardSurface } from "@thry/ui/overlays/HoverCard";
-import { portalTargetFor } from "@thry/ui/overlays/Popover";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { GraduationCap, MapPin } from "@razzui/ui/icons";
+import { Avatar, type AvatarAnimate, type AvatarSize, type AvatarVariant } from "@razzui/ui/people/Avatar";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { HOVER_CARD_CLOSE_DELAY, HOVER_CARD_OPEN_DELAY, hoverCardSurface } from "@razzui/ui/overlays/HoverCard";
+import { portalTargetFor } from "@razzui/ui/overlays/Popover";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { faceProps, useAccountFace } from "@/lib/account/AccountFaces";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A link to a person, which the research pages use too. */
 export const personLink = "person-link text-foreground no-underline hover:text-accent hover:no-underline";

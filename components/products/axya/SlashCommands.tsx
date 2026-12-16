@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import { AlertCircle, BookOpen, Slash, ChartLine, CheckCircle, CircleHelp, FileText, FunctionSquare, GitCompare, GraduationCap, Library, Lightbulb, ListChecks, ListTree, Microscope, PenLine, PencilRuler, Quote, RotateCcw, Route, ScrollText, Search, Shapes, Sigma, Telescope, X } from "@thry/ui/icons";
+import { AlertCircle, BookOpen, Slash, ChartLine, CheckCircle, CircleHelp, FileText, FunctionSquare, GitCompare, GraduationCap, Library, Lightbulb, ListChecks, ListTree, Microscope, PenLine, PencilRuler, Quote, RotateCcw, Route, ScrollText, Search, Shapes, Sigma, Telescope, X } from "@razzui/ui/icons";
 import { Flashcards } from "@/components/AxyaIcons";
 import { entryHref } from "@/lib/navigation";
 import { BrandMark } from "@/components/products/Shared";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { Shortcut } from "@thry/ui/foundations/Shortcut";
-import { cn } from "@thry/ui/lib/utils";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { Shortcut } from "@razzui/ui/foundations/Shortcut";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Ported from Axya's hooks/useSlashCommands.ts, chat/CommandPalette.tsx, and chat/CommandChip.tsx. Typing "/" at the start of a word opens a grouped menu above the composer; picking a command removes the typed text and adds a chip whose parameters are filled inline. Chips validate as you type and block sending while invalid. */
 /* Menu above the composer, parameter badges, chips tinted by validation state. The menu is the kit's popover surface (the same translucent, blurred panel, border, and lifted shadow as menu-content) at the popover tier, because its list is p-1 around item-radius rows; the footer fills it edge to edge and takes its corners through the clip. */

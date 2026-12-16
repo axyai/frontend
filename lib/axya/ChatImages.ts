@@ -1,7 +1,7 @@
 "use client";
 
 /* Images sent with a question (the backend's ai/chat-images.ts): each as base64 in the request, at most four. A PNG, JPEG, WebP, or GIF that is already small is sent as it is; anything larger, or of another type, is drawn again at most 1,600 pixels on its long side as a JPEG, so a phone photo of handwritten work arrives in well under the server's limit and the model reads it as well as it would the original. */
-import type { ChatAttachment } from "@thry/ui/chat/Attachments";
+import type { ChatAttachment } from "@razzui/ui/chat/Attachments";
 
 const SENT_AS_IS = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
 const SMALL = 1_400_000;

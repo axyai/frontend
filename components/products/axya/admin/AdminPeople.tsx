@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Users } from "@thry/ui/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { SearchField } from "@thry/ui/navigation/SearchResults";
-import { Pagination } from "@thry/ui/navigation/Pagination";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { Select } from "@thry/ui/pickers/Select";
+import { Users } from "@razzui/ui/icons";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { SearchField } from "@razzui/ui/navigation/SearchResults";
+import { Pagination } from "@razzui/ui/navigation/Pagination";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { Select } from "@razzui/ui/pickers/Select";
 import { adminApi, type AdminPersonRow, type PersonSort } from "@/lib/api/admin";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 import { AdminPage, formatCount, planHue, planName, useAdminRead } from "@/components/products/axya/admin/AdminParts";

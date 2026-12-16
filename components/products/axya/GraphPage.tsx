@@ -8,16 +8,16 @@ import {
   useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { Maximize, Minus, Network, Plus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { Maximize, Minus, Network, Plus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
-import { Loader } from "@thry/ui/feedback/Loader";
+import { Loader } from "@razzui/ui/feedback/Loader";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { useShellControls, type ShellPane } from "@thry/ui/workspace/Shell";
-import { UNREACHABLE } from "@thry/ui/lib/failure";
+import { useShellControls, type ShellPane } from "@razzui/ui/workspace/Shell";
+import { UNREACHABLE } from "@razzui/ui/lib/failure";
 import {
   buildAxyaGraph,
   type GraphNode,
@@ -30,9 +30,9 @@ import {
   selectAxyaProject,
   useAxyaSidebarState,
 } from "@/lib/axya/SidebarState";
-import { cn } from "@thry/ui/lib/utils";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
-import { sidebarNavSectionTitle } from "@thry/ui/navigation/SidebarNav";
+import { cn } from "@razzui/ui/lib/utils";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
+import { sidebarNavSectionTitle } from "@razzui/ui/navigation/SidebarNav";
 
 /* Proposed for Axya, not a port: the Axya frontend lists Graph in its rail but has no page behind it. The map fills the content area. Nodes are dots sized by how connected they are, labelled beside them, over an SVG of edges; the layout is the one in lib/axya/GraphData.ts (each project with its chats fanned beside it, chats in no project in short columns), where no label meets another label, a dot, or another project's line, and the same chats and projects always land in the same place. Drag to pan, wheel or the buttons to zoom, Fit to come back; a node reached with Tab is panned into view. Hovering or focusing lights a neighbourhood, selecting pins it and opens the details card; double-click opens the chat or project. No physics at runtime. The projects and chats are the database's, through the sidebar store: every project and the chats loaded so far (the first page unless the Chats page loaded more), with a muted line saying how many of the total that is. */
 

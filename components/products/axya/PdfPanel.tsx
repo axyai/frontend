@@ -16,33 +16,33 @@ import {
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { ArrowUp, ChevronLeft, ChevronRight, Contrast, Copy, Expand, FilePlus, FileText, Link, ListFilter, MessageCircle, MessageSquarePlus, Minus, MoreVertical, Pencil, Plus, Scan, Search, StickyNote, Trash2, Upload, X } from "@thry/ui/icons";
+import { ArrowUp, ChevronLeft, ChevronRight, Contrast, Copy, Expand, FilePlus, FileText, Link, ListFilter, MessageCircle, MessageSquarePlus, Minus, MoreVertical, Pencil, Plus, Scan, Search, StickyNote, Trash2, Upload, X } from "@razzui/ui/icons";
 import { Flashcards } from "@/components/AxyaIcons";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { saveCardRows } from "@/lib/api/cards";
 import { errorMessage } from "@/lib/api/http";
 import { refreshCardsDue } from "@/lib/axya/CardsDue";
 import { ColorSearchModal } from "@/components/products/axya/ColorSearch";
 import { CommentCard } from "@/components/products/axya/CommentCard";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { Button } from "@thry/ui/buttons/Button";
-import { Input } from "@thry/ui/inputs/Input";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { OPEN_DIALOGS } from "@thry/ui/overlays/Dialog";
-import { DropOverlay } from "@thry/ui/inputs/DropOverlay";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { OPEN_DIALOGS } from "@razzui/ui/overlays/Dialog";
+import { DropOverlay } from "@razzui/ui/inputs/DropOverlay";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { Progress } from "@thry/ui/feedback/Progress";
-import { useDropTarget } from "@thry/ui/lib/useDropTarget";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { ColorDot, ColorSelect, swatchProps } from "@thry/ui/pickers/ColorSelect";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { Progress } from "@razzui/ui/feedback/Progress";
+import { useDropTarget } from "@razzui/ui/lib/useDropTarget";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { ColorDot, ColorSelect, swatchProps } from "@razzui/ui/pickers/ColorSelect";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { AxyaReadFailure } from "@/components/products/axya/Shell";
 import { SheetPlaceholder } from "@/components/products/axya/PdfSheet";
-import { useShellControls } from "@thry/ui/workspace/Shell";
+import { useShellControls } from "@razzui/ui/workspace/Shell";
 import { findPassage, percentRects } from "@/components/products/axya/PdfLocate";
 import { canRetryUpload, dismissUpload, readChatPdfs, readerHref, retryReading, retryUpload, uploadChatPdfs, useChatPdfs, type ReaderDoc } from "@/components/products/axya/PdfDocuments";
 import { scanPage } from "@/components/products/axya/PdfScan";
@@ -65,9 +65,9 @@ import { ApiError } from "@/lib/api/http";
 import { MAX_UPLOAD_LABEL } from "@/lib/api/storage";
 import { openPlans, sizeLabel, uploadAllowance, usePlanUsage } from "@/lib/axya/PlanUsage";
 import { useAxyaMe } from "@/lib/axya/Me";
-import { regionBounds } from "@thry/ui/lib/region";
-import { cn } from "@thry/ui/lib/utils";
-import { failureSentence, UNREACHABLE } from "@thry/ui/lib/failure";
+import { regionBounds } from "@razzui/ui/lib/region";
+import { cn } from "@razzui/ui/lib/utils";
+import { failureSentence, UNREACHABLE } from "@razzui/ui/lib/failure";
 import { PdfLibraryButton } from "@/components/products/axya/PdfLibraryButton";
 import { PdfTrashButton } from "@/components/products/axya/PdfTrashButton";
 import { PdfFetchDialog } from "@/components/products/axya/PdfFetchDialog";
@@ -1565,7 +1565,7 @@ function ExistingPopover({
   );
 }
 
-/* Ported from the popups' viewport adjustment: centre on the anchor, then keep the whole surface inside the page (@thry/ui/lib/region: the page shell, not the window, so a narrowed preview clamps as a phone would), flipping above the anchor when there is no room below. Re-measured when the content switches to the comment input. */
+/* Ported from the popups' viewport adjustment: centre on the anchor, then keep the whole surface inside the page (@razzui/ui/lib/region: the page shell, not the window, so a narrowed preview clamps as a phone would), flipping above the anchor when there is no room below. Re-measured when the content switches to the comment input. */
 function useClamped(anchor: Point, variant: boolean) {
   const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {

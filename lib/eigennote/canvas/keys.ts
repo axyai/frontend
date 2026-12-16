@@ -1,4 +1,4 @@
-import type { Platform } from "@thry/ui/lib/keys";
+import type { Platform } from "@razzui/ui/lib/keys";
 import {
   bringToFront,
   clearSelection,
@@ -17,7 +17,7 @@ import {
   ungroupSelection,
 } from "@/lib/eigennote/canvas/board";
 
-/* The board's keys, written once in the neutral notation of @thry/ui/lib/keys and matched against events here, following the frontend's useKeyboardShortcuts. Tool keys and zoom stay with their hosts. */
+/* The board's keys, written once in the neutral notation of @razzui/ui/lib/keys and matched against events here, following the frontend's useKeyboardShortcuts. Tool keys and zoom stay with their hosts. */
 
 type BoardCommand = (document: string, page: string) => boolean;
 

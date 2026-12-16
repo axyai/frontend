@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/http";
 import type { MessageRow } from "@/lib/api/messages";
 import type { FusionLineup } from "@/lib/api/fusion";
 import type { FusionStreamEvent } from "@/lib/axya/fusion/FusionRuns";
-import { answeredWithError, unreachable } from "@thry/ui/lib/failure";
+import { answeredWithError, unreachable } from "@razzui/ui/lib/failure";
 import { API_URL } from "@/lib/site-urls";
 
 /* The streamed chat, POST /chats/:id/messages/stream (backend/src/ai/ai-chat.controller.ts). The server stores the person's message and the reply itself; the browser sends one message and reads server-sent events back: a `: open` comment, `: keep-alive` comments, and `event: <type>\ndata: <json>\n\n` frames whose JSON carries `type` (meta, sources, notice, text, usage, then done, or error instead of usage and done). A refusal before the stream starts is plain JSON with nothing stored, rejected here as an ApiError (402 no_key, 400 no_model, 409 duplicate, 429 rate_limited, 403, 404, 400 validation). Aborting the signal closes the connection, which stops the model at the provider; the server keeps what arrived marked stopped. */

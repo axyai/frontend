@@ -1,5 +1,5 @@
 import type { ChatMessage } from "@/components/products/axya/ChatPanel";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import { addSibling, append, appendUnder, mergeRows, removeLeaf, removeNode, select, updateMessage, type MessageTree } from "../MessageTree";
 
 /* What happens to a chat's thread from elsewhere (another person in a shared chat, a reconnect's catch-up), as changes ChatPanel applies to its tree. A change for a row the thread already has updates it in place, so nothing shows twice; a reply someone else asked for appears as an "Axya is answering" row and fills in as it is written; text that arrives out of order waits for the finished reply. Pure functions over the immutable tree. */

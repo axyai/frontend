@@ -1,31 +1,31 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { CreditCard, Palette, Save, ShieldCheck, User } from "@thry/ui/icons";
+import { CreditCard, Palette, Save, ShieldCheck, User } from "@razzui/ui/icons";
 import { DeleteAccountCard, FormError } from "@/components/account/AccountForm";
-import { Field } from "@thry/ui/inputs/Field";
+import { Field } from "@razzui/ui/inputs/Field";
 import { siteConfig } from "@/config/site";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { AvatarPickerDialog, avatarFromChoice } from "@thry/ui/people/AvatarPicker";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Input } from "@thry/ui/inputs/Input";
-import { InputGroup } from "@thry/ui/inputs/InputGroup";
-import { Textarea } from "@thry/ui/inputs/Textarea";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { AvatarPickerDialog, avatarFromChoice } from "@razzui/ui/people/AvatarPicker";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Input } from "@razzui/ui/inputs/Input";
+import { InputGroup } from "@razzui/ui/inputs/InputGroup";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { SelectSetting, SettingGroup, SettingRow, SliderSetting, settingGroup, settingRow, type SettingsSection } from "@thry/ui/account/Settings";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { SelectSetting, SettingGroup, SettingRow, SliderSetting, settingGroup, settingRow, type SettingsSection } from "@razzui/ui/account/Settings";
 import { SecuritySection, SettingsDialog, SoundsSetting, type SessionInfo } from "@/components/account/SettingsDialog";
 import { ThemeModeSwitch } from "@/components/theme/ThemeModeSwitch";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { MAX_PADDING, MAX_RADIUS } from "@thry/ui/lib/themes";
-import { normalizeMotion } from "@thry/ui/lib/motion";
-import { normalizeShellVariant, shellVariants } from "@thry/ui/lib/workspace";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { MAX_PADDING, MAX_RADIUS } from "@razzui/ui/lib/themes";
+import { normalizeMotion } from "@razzui/ui/lib/motion";
+import { normalizeShellVariant, shellVariants } from "@razzui/ui/lib/workspace";
 import { setShellStyle, useShellStyle } from "@/lib/axya/ShellStyle";
 import type { TwoFactorServer } from "@/components/account/TwoFactorDialog";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { AxyaBillingSection } from "@/components/products/BillingDialog";
 import { faceOf, saveAccountFace, useAccountFace } from "@/lib/account/AccountFaces";
 import { checkUsername } from "@/lib/api/auth";
@@ -47,7 +47,7 @@ import {
 } from "@/lib/api/account";
 import { ApiError, errorMessage } from "@/lib/api/http";
 import { clearTokens } from "@/lib/auth";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Axya's account settings on the backend, shared by the settings page and the profile menu's dialog: Profile (name, username, bio, and the face, PATCH /users/me), Appearance (this device's theme, motion, and radius), Billing (BillingDialog's section), and Security (two-factor through /users/me/2fa/*, the sessions through /users/me/sessions, and deleting the account). Each section reads what it shows when it opens; writes are shown at once and put back, with the server's own sentence in a toast, when refused. */
 

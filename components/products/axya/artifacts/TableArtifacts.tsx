@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp } from "@thry/ui/icons";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { ArrowDown, ArrowUp } from "@razzui/ui/icons";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { matrixTex, parseMatrices, parseTable, type TableCell, type TableColumn } from "@/lib/axya/artifacts/DataTable";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A data table from structured rows: units in the headings, numbers right-aligned on their decimal point, and a column sorted by pressing its heading; and matrices typeset through KaTeX, with what can be computed from a numeric square one (determinant, trace, rank, and a 2 by 2's eigenvalues) under it. */
 

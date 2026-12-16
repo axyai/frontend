@@ -5,7 +5,7 @@ import { connectorEnds } from "@/lib/eigennote/canvas/connectors";
 import { objectTransform } from "@/lib/eigennote/canvas/objects";
 import { backDash, CAPTION_PAD, captionBox, captionSizeOf, partPath, shapeParts, type ShapeObject } from "@/lib/eigennote/canvas/shapes";
 import { TRANSPARENT_FILL } from "@/lib/eigennote/ToolSettings";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { boardText } from "@/components/products/eigennote/BoardText";
 
 /* A connector's handle, which the canvas draws too. */

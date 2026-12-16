@@ -1,21 +1,21 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { Modal } from "@thry/ui/overlays/Modal";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { Modal } from "@razzui/ui/overlays/Modal";
 import { TwoFactorCodeDialog, TwoFactorDialog, type TwoFactorServer, type TwoFactorSetup } from "@/components/account/TwoFactorDialog";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { SelectSetting, SettingGroup, SettingRow, SettingsLayout, SliderSetting, SwitchSetting, settingRow, type SettingsSection } from "@thry/ui/account/Settings";
-import { cn } from "@thry/ui/lib/utils";
-import { Switch } from "@thry/ui/inputs/Switch";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { ThemePicker } from "@thry/ui/theme/ThemePicker";
-import { ThemeToggle } from "@thry/ui/theme/ThemeToggle";
-import { MAX_PADDING, MAX_RADIUS } from "@thry/ui/lib/themes";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { normalizeMotion } from "@thry/ui/lib/motion";
-import { useSoundsSetting } from "@thry/ui/lib/sound/useSound";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { SelectSetting, SettingGroup, SettingRow, SettingsLayout, SliderSetting, SwitchSetting, settingRow, type SettingsSection } from "@razzui/ui/account/Settings";
+import { cn } from "@razzui/ui/lib/utils";
+import { Switch } from "@razzui/ui/inputs/Switch";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { ThemePicker } from "@razzui/ui/theme/ThemePicker";
+import { ThemeToggle } from "@razzui/ui/theme/ThemeToggle";
+import { MAX_PADDING, MAX_RADIUS } from "@razzui/ui/lib/themes";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { normalizeMotion } from "@razzui/ui/lib/motion";
+import { useSoundsSetting } from "@razzui/ui/lib/sound/useSound";
 
 /* The settings dialog every product opens from its profile menu: Modal around SettingsLayout, so a product supplies only its sections. The sections below are shared because every product has them and they mean the same thing everywhere: Appearance writes the shared appearance store, Notifications chooses where each kind of event reaches you, Privacy is a group of switches, Security lists two-factor and the places the account is signed in, Connections lists linked accounts. Account details, email changes, and deletion are AccountForm, placed in a section by the host. Anything a product owns (Eigennote's canvas, Thry's reading appearance) stays in that product. */
 
@@ -40,7 +40,7 @@ export function SettingsDialog({
   );
 }
 
-/* The theme is chosen by sight from the six palettes (ThemePicker), switching through the circular reveal from the chosen tile. Sounds is the one switch for the app's sound cues (@thry/ui/lib/sound), off by default and disabled where the browser has no WebAudio. `full` adds the light-or-dark toggle (the animated sun and moon, which moves to the palette last used in the other mode) and the corner radius, for a product's settings page. Everything here is kept on this device. */
+/* The theme is chosen by sight from the six palettes (ThemePicker), switching through the circular reveal from the chosen tile. Sounds is the one switch for the app's sound cues (@razzui/ui/lib/sound), off by default and disabled where the browser has no WebAudio. `full` adds the light-or-dark toggle (the animated sun and moon, which moves to the palette last used in the other mode) and the corner radius, for a product's settings page. Everything here is kept on this device. */
 export function AppearanceSection({ full = false }: { full?: boolean }) {
   const { motionPreference, setMotionPreference, radius, setRadius, padding, setPadding, glass, setGlass, mode } = useAppearance();
   return (
@@ -72,7 +72,7 @@ export function AppearanceSection({ full = false }: { full?: boolean }) {
   );
 }
 
-/* The Sounds row: the one switch for the app's sound cues, bound to @thry/ui/lib/sound's preference, so every place that offers it (Appearance, the Sound cues entry) is the same row. */
+/* The Sounds row: the one switch for the app's sound cues, bound to @razzui/ui/lib/sound's preference, so every place that offers it (Appearance, the Sound cues entry) is the same row. */
 export function SoundsSetting() {
   const sounds = useSoundsSetting();
   const id = useId();

@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from "react";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { paperMock } from "@thry/ui/chat/RetrievalChunks";
-import { cn } from "@thry/ui/lib/utils";
+import { paperMock } from "@razzui/ui/chat/RetrievalChunks";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The reader's paper while nothing is drawn on it, kept apart from PdfViewer.tsx so the panel can show it without loading pdf.js on the server. */
 

@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref } from "react";
-import { ArrowDown, ArrowUp, ClipboardPaste, CopyPlus, CornerDownRight, FlipHorizontal, FlipVertical, Group, Lock, LockOpen, MoveUpRight, Pencil, Scissors, Ungroup } from "@thry/ui/icons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Button } from "@thry/ui/buttons/Button";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { ArrowDown, ArrowUp, ClipboardPaste, CopyPlus, CornerDownRight, FlipHorizontal, FlipVertical, Group, Lock, LockOpen, MoveUpRight, Pencil, Scissors, Ungroup } from "@razzui/ui/icons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { createLiveSource, LiveLayer, ObjectView } from "@/components/products/eigennote/BoardInk";
 import { createLaserSource, LaserLayer } from "@/components/products/eigennote/BoardLaser";
 import { BoardGuides, createGuideSource } from "@/components/products/eigennote/BoardGuides";
@@ -20,7 +20,7 @@ import type { TableObject } from "@/lib/eigennote/canvas/table";
 import { LatexDialog, type LatexRequest } from "@/components/products/eigennote/BoardLatex";
 import { TextEditor } from "@/components/products/eigennote/BoardText";
 import { DRAWING_TOOLS, useBoardGestures } from "@/components/products/eigennote/useBoardGestures";
-import { usePlatform } from "@thry/ui/lib/keys";
+import { usePlatform } from "@razzui/ui/lib/keys";
 import {
   addObject,
   beginEdit,
@@ -76,7 +76,7 @@ import { addBoardImage, createImage } from "@/lib/eigennote/canvas/image";
 import { createLatex, latexStyleOf } from "@/lib/eigennote/canvas/latex";
 import { isBlankText, type TextObject } from "@/lib/eigennote/canvas/text";
 import { getToolSettings, useToolSettings, type ToolType } from "@/lib/eigennote/ToolSettings";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Eigennote's board surface on its own: one sheet that draws, with the SelectionToolbar over its selection; the tool palette is toolbar/BoardToolbar.tsx. Every tool works on the sheet's objects (lib/eigennote/canvas) or, for the Laser, the Ruler, and the Hand, on the view, with undo and redo per page and the SelectionToolbar over the real selection. A connector (a line or an arrow, BoardConnector.tsx) selected alone shows its two end handles in place of the frame, its caption is written in place by the text boxes' editor, and while its target is dragged it is drawn where it will land. The Board (Board.tsx) lays its sheets on a desk; Axya's Whiteboard panel embeds the same sheet inside a chat, which is the point of sharing it. */
 

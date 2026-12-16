@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, type ComponentProps, type MouseEventHandler, type ReactNode } from "react";
-import { Accordion } from "@thry/ui/layout/Accordion";
-import { Button } from "@thry/ui/buttons/Button";
-import { ArrowUpRight } from "@thry/ui/icons";
+import { Accordion } from "@razzui/ui/layout/Accordion";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ArrowUpRight } from "@razzui/ui/icons";
 import { ScrollRevealText } from "@/components/motion/ScrollRevealText";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { cn } from "@thry/ui/lib/utils";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The site kit: the sections every product's website is built from, one design for all four (overdrive/site-system.md), each built on the library's own parts: SiteShowcase puts one of the product's real components on a stage, ScrollRevealText sets a statement, Accordion holds the questions. `Site` is the root: it carries the type scale and rhythm as tokens and the site's one heading face (`heading="serif"` sets Latin Modern for Thry, TeXeR, and Eigennote; the default is the UI sans, Axya's). Every section is a `SiteSection` with a title and a lede and never anything above the title. Each part's styles are its own Tailwind classes here; app/globals.css holds only what every part shares: the `.site` root's tokens and container, the type scale (`.site-display` to `.site-small`), the column (`.site-container`), and the reveal motion. */
 

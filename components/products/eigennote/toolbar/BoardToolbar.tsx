@@ -1,25 +1,25 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeftRight, Atom, ChevronDown, Ellipsis, Redo2, Undo2 } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Shortcut } from "@thry/ui/foundations/Shortcut";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+import { ArrowLeftRight, Atom, ChevronDown, Ellipsis, Redo2, Undo2 } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Shortcut } from "@razzui/ui/foundations/Shortcut";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
 import { normalizeBoardTool, type BoardTool } from "@/components/products/eigennote/BoardCanvas";
 import { ConstantsPanel } from "@/components/products/eigennote/ConstantsPanel";
 import { UnitConverter } from "@/components/products/eigennote/UnitConverter";
 import { ToolbarDivider } from "@/components/products/eigennote/toolbar/SettingControls";
 import { CommentToolStatusContext, type CommentToolStatus } from "@/components/products/eigennote/toolbar/tools/CommentSettings";
 import { toolDefinitions, type ToolDefinition } from "@/components/products/eigennote/toolbar/toolDefinitions";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import { DEFAULT_BOARD, DEFAULT_PAGE, redo, undo, useBoardPage } from "@/lib/eigennote/canvas/board";
 import { setActiveTool, toolLabel, useToolSettings, type ToolType } from "@/lib/eigennote/ToolSettings";
-import { regionBounds } from "@thry/ui/lib/region";
-import { cn } from "@thry/ui/lib/utils";
+import { regionBounds } from "@razzui/ui/lib/region";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Port of Eigennote's CanvasToolbar: undo and redo, the twelve tools in Eigennote's order (Calculate is not a drawing tool, so it is not here) and, where the host offers comments, the kit's Comment tool last, and the chevron that opens the quick-settings row for the active tool; a second click on the active tool opens its settings popover. The kit adds placements (any edge of the desk), three modes (floating: a card over the desk, as in Eigennote; docked: a bar along the desk edge that takes its own space, so nothing is covered; inline: the bare tools inside a host's own bar), quick-access buttons for the Unit Converter and Scientific Constants (the sidebar that carries them is gone on tablets and phones), and a compact form under 640px that keeps the active tool and moves the rest behind More. A floating card is exactly as wide as its row of tools: the quick-settings row opens inside that width and scrolls, so choosing a tool never resizes the card. */
 
@@ -75,6 +75,9 @@ export type BoardToolbarProps = {
   /* Offer the Comment tool, last; true is a signed-in reader with the comments loaded. Without it the tool is not shown, and an active Comment tool from another host reads as Select. */
   commenting?: boolean | BoardToolbarCommenting;
 };
+
+/* The quick settings beside a vertical toolbar: a small panel of its own, over the board, that opens sideways. */
+const quickSide = "[contain:none]! absolute top-0 max-h-full grid-rows-[minmax(0,1fr)] grid-cols-[0fr] border border-line rounded-(--radius-tray) bg-[color-mix(in_srgb,var(--panel)_max(10%,calc(100%_-_10%_*_var(--glass-scale))),transparent)] [-webkit-backdrop-filter:var(--glass-filter)] [backdrop-filter:var(--glass-filter)] [border-color:var(--glass-edge)] [border-top-color:var(--glass-edge-top)] shadow-(--popover-shadow) [transition:grid-template-columns_var(--pane-motion-duration)_var(--motion-ease),opacity_var(--pane-motion-duration)_var(--motion-ease),visibility_0s_linear_var(--pane-motion-duration)] data-[open=true]:grid-rows-[minmax(0,1fr)] data-[open=true]:grid-cols-[1fr] data-[open=true]:delay-[0s]!";
 
 /* A tool's settings are padded 16px (SettingsPanel), so the surface tier; the More list is a p-1 menu, so the popover tier. Its body scrolls in a ScrollFade and the card clips it to its corners. */
 export function BoardToolbar({
@@ -220,7 +223,7 @@ export function BoardToolbar({
     const place = () => {
       const anchor = frame.querySelector<HTMLElement>(`[data-anchor="${shown}"]`);
       if (!anchor) return;
-      /* An inline toolbar has no desk; its popovers stay inside the page it sits in (@thry/ui/lib/region), not the window. */
+      /* An inline toolbar has no desk; its popovers stay inside the page it sits in (@razzui/ui/lib/region), not the window. */
       const desk = (mode !== "inline" ? frame.offsetParent : null)?.getBoundingClientRect() ?? regionBounds(frame);
       element.style.maxHeight = `${Math.max(160, desk.height - DESK_MARGIN * 2)}px`;
       /* On a desk narrower than the card, the card narrows with it rather than running off its far side. */
@@ -451,7 +454,7 @@ export function BoardToolbar({
           </div>
         </ScrollFade>
         {quickSettings && !compact && (
-          <DisclosureBody open={expanded} id={quickId} className={cn("[contain:inline-size] [&_[role=radiogroup]]:flex-nowrap", vertical && "tool-palette-quick-side [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col")}>
+          <DisclosureBody open={expanded} id={quickId} className={cn("[contain:inline-size] [&_[role=radiogroup]]:flex-nowrap", vertical && quickSide, vertical && "tool-palette-quick-side [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col")}>
             <ScrollFade axis={vertical ? "vertical" : "horizontal"} className="min-h-0 flex-1 group-data-[placement=top]/tool-palette:border-t group-data-[placement=top]/tool-palette:border-t-line group-data-[placement=bottom]/tool-palette:border-b group-data-[placement=bottom]/tool-palette:border-b-line" innerClassName={cn("flex", !vertical && "items-center")}>
               {Quick && (
                 <div role="group" aria-label="Quick settings" className={cn("flex gap-3 px-3 py-2", vertical ? "tool-quick-column flex-col items-start w-61" : "w-max items-center")}>

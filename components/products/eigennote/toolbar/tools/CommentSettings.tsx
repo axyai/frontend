@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { RotateCcw } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
+import { RotateCcw } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
 import { QuickHint, QuickSwitch, SettingsPanel, SwitchSetting } from "@/components/products/eigennote/toolbar/SettingControls";
 import { setToolField, useToolSettings } from "@/lib/eigennote/ToolSettings";
 

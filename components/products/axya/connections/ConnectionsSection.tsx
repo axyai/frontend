@@ -1,22 +1,22 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { SettingGroup, SettingRow, settingRow, settingRowLabel } from "@thry/ui/account/Settings";
+import { SettingGroup, SettingRow, settingRow, settingRowLabel } from "@razzui/ui/account/Settings";
 import { SectionSkeleton } from "@/components/products/ProductSettings";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { ProviderTile } from "@/components/products/axya/connections/ProviderMark";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { disconnectProvider, syncZotero, type ProviderView, type ZoteroSync } from "@/lib/api/connections";
 import { connectProvider, refreshConnections, useConnections } from "@/lib/axya/connections/Connections";
 import { planLimitOf } from "@/lib/api/usage";
 import { openPlans } from "@/lib/axya/PlanUsage";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { cn } from "@thry/ui/lib/utils";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Settings, Connections: one row for each place files can be linked from, with its mark, the account connected to it, what Axya can see there, and Connect or Disconnect. Zotero, which is synced into the papers library rather than linked, says how its last sync went instead and offers Sync now; while a sync runs the page reads the connections again every few seconds. A plan without connections sees the same rows under one line that leads to the plans; a provider this server is not set up for says so and offers nothing. Disconnecting ends Axya's access at the provider; what it already read stays as copies, and papers Zotero brought in stay in the library. */
 

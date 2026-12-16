@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type RefCallback, type RefObject } from "react";
-import { GitCompare, RotateCcw } from "@thry/ui/icons";
-import { CodeDiff } from "@thry/ui/content/CodeDiff";
-import { Button } from "@thry/ui/buttons/Button";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { Clamp } from "@thry/ui/foundations/Clamp";
+import { GitCompare, RotateCcw } from "@razzui/ui/icons";
+import { CodeDiff } from "@razzui/ui/content/CodeDiff";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
 import { PersonAvatar, PersonLink, type Profile } from "@/components/people/ProfileHoverCard";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Select } from "@thry/ui/pickers/Select";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Select } from "@razzui/ui/pickers/Select";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { HashChip, shortHash, timelineItem, timelineRail, timelineDot, timelineDotCurrent, timelineDotFirst, hashChipCommit } from "@/components/products/thry/shared/History";
 import {
   axyaVersionedPanels,
@@ -19,8 +19,8 @@ import {
   type AxyaPanelVersion,
   type AxyaVersionedPanel,
 } from "@/lib/axya/PanelVersions";
-import { cn } from "@thry/ui/lib/utils";
-import { codeBlock, codeBlockBar, codeBlockPre } from "@thry/ui/special/ErrorPage";
+import { cn } from "@razzui/ui/lib/utils";
+import { codeBlock, codeBlockBar, codeBlockPre } from "@razzui/ui/special/ErrorPage";
 
 /* Port of Axya's panels/PanelVersionHistory.tsx and PanelDiffViewer.tsx. In the product they are a dialog opened from a Version History button above the Graph, Whiteboard, and Code panels; here they are the History panel of the chat's Panels pane, with a Select for which panel's history, over lib/axya/PanelVersions.ts. The product's three views stay: Timeline (each version with its number, Current and Snapshot tags, author and time, Diff, and Restore, which is off while someone else is editing, as the product's Currently editing banner says), Content (every version's full text), and Diff (content/CodeDiff against the version's parent, its additions and deletions counted in its bar). The timeline and hash chips are Thry's HistoryDialog pieces. Changes from the product: Diff is offered on every version that has a parent (the product offers it by list position, so its oldest version asks the backend for a parent it does not have), the Diff view opens on the current version rather than empty, and restore adds its new version without a toast. No backend, no presence feed: the editors are sample state. */
 

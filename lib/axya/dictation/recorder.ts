@@ -1,4 +1,4 @@
-import { streamLevelSource, type LevelSource } from "@thry/ui/lib/voice";
+import { streamLevelSource, type LevelSource } from "@razzui/ui/lib/voice";
 
 /* The microphone for one dictation: opened by a press and never before, recorded by the browser's MediaRecorder into memory, and read for its loudness by an analyser, so the waveform shows what is heard. It records its own stream, so it is opened here rather than through a level-only source. `stop()` hands back the clip and `cancel()` throws it away; either one, or a failure while opening, stops every track and closes the audio context, so the browser's recording mark goes away. */
 
@@ -68,7 +68,7 @@ export async function openRecording(onLost: () => void): Promise<Recording> {
     recorder.start(1000);
     const startedAt = performance.now();
 
-    /* The kit's level source over this stream (@thry/ui/lib/voice), silent once the recording ends. */
+    /* The kit's level source over this stream (@razzui/ui/lib/voice), silent once the recording ends. */
     const source: LevelSource = streamLevelSource(context, stream, () => live);
 
     const end = () => {

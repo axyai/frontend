@@ -4,7 +4,7 @@
 import {
   PrerequisiteTrail,
   type PrerequisiteNode,
-} from "@thry/ui/content/PrerequisiteTrail";
+} from "@razzui/ui/content/PrerequisiteTrail";
 import type { LearningPath, LearningPathStep } from "@/lib/api/projects";
 import { navigateAxya } from "@/lib/axya/SidebarState";
 import { openChatWithMessage } from "@/lib/axya/ChatHandoff";

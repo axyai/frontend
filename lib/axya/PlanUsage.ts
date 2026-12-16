@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { readUsageMe, type UsageMe } from "@/lib/api/usage";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { openEntry } from "@/lib/navigation";
 
 /* The signed-in person's plan and this month's use of it (GET /usage/me), read once a session and shared by the rail's plan card, the composer's near-limit line, and the Usage settings. A sent message, a refusal, or an upload reads it again, so every place shows the server's count. */

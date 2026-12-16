@@ -1,15 +1,15 @@
 "use client";
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronDown, ChevronUp, RotateCcw } from "@thry/ui/icons";
-import { CommentPins, type CommentPin, type CommentPoint } from "@thry/ui/collaboration/CommentAnchors";
-import { CommentThread, type ThreadComment } from "@thry/ui/collaboration/CommentThread";
-import { Button } from "@thry/ui/buttons/Button";
-import type { Profile } from "@thry/ui/people/ProfileHoverCard";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { ChevronDown, ChevronUp, RotateCcw } from "@razzui/ui/icons";
+import { CommentPins, type CommentPin, type CommentPoint } from "@razzui/ui/collaboration/CommentAnchors";
+import { CommentThread, type ThreadComment } from "@razzui/ui/collaboration/CommentThread";
+import { Button } from "@razzui/ui/buttons/Button";
+import type { Profile } from "@razzui/ui/people/ProfileHoverCard";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { isTypingTarget } from "@/lib/eigennote/canvas/keys";
 import { toolForKey } from "@/lib/eigennote/ToolSettings";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Comments pinned on a board's pages (a proposal: Eigennote has no comments; the kit's seeded note comments are what they show). One sheet's layer is SheetComments, gap-4's CommentPins over the threads on that page, in page fractions as LiveCursorLayer places cursors, so a pin holds its spot at any zoom and scroll; its thread opens in CommentPins' Popover as gap-4's CommentThread under a header ("Comment 2 of 5" with Previous and Next). The layer is an overlay, never ink: it is an HTML child of the sheet outside its svg, marked `data-board-overlay`, so nothing that reads the page's objects (undo, covers, the page overview, export) ever meets it. Board mounts one per page from its `comments` prop and owns the one open thread across pages; any other BoardSheet host can mount it alone, read only when it passes no handlers. */
 

@@ -9,34 +9,34 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { CheckSquare, ExternalLink, LayoutGrid, List, MoreHorizontal, Pencil, RotateCw, Search, Star, Tag, Trash2, WifiOff } from "@thry/ui/icons";
-import { SelectButton, StarButton, TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Button } from "@thry/ui/buttons/Button";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText } from "@thry/ui/content/Math";
-import { ConfirmDialog, DeleteForeverDialog } from "@thry/ui/overlays/Confirm";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
+import { CheckSquare, ExternalLink, LayoutGrid, List, MoreHorizontal, Pencil, RotateCw, Search, Star, Tag, Trash2, WifiOff } from "@razzui/ui/icons";
+import { SelectButton, StarButton, TrashButton } from "@razzui/ui/buttons/ActionButtons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText } from "@razzui/ui/content/Math";
+import { ConfirmDialog, DeleteForeverDialog } from "@razzui/ui/overlays/Confirm";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
 import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
 import {
   LabelBadges,
   LabelChips,
   type Label,
-} from "@thry/ui/lists/Labels";
+} from "@razzui/ui/lists/Labels";
 import {
   Menu,
   type MenuItem,
   type MenuSection,
-} from "@thry/ui/overlays/Menu";
+} from "@razzui/ui/overlays/Menu";
 import {
   SelectMark,
   SelectionBar,
   SelectionSwap,
   useSelection,
-} from "@thry/ui/lists/Selection";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { cn } from "@thry/ui/lib/utils";
+} from "@razzui/ui/lists/Selection";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A resource row's open button and the row (selected), which the products' lists draw with; the view switch and its button, which the data table has too; a row's check, which the selection bar and the data table use; and a file name's field, which Axya's RenameField draws too. */
 export const projectOpen = "[.project-row-archived_&]:text-muted-foreground border-0 bg-transparent text-foreground cursor-pointer hover:underline hover:underline-offset-3";

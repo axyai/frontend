@@ -1,19 +1,19 @@
 "use client";
 
-import { Check } from "@thry/ui/icons";
+import { Check } from "@razzui/ui/icons";
 import { BrandMarks } from "@/components/BrandMarks";
 import { BrandMark } from "@/components/products/Shared";
 import { siteConfig } from "@/config/site";
-import { chatBubble } from "@thry/ui/chat/Conversation";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { BentoGrid, BentoTile } from "@thry/ui/layout/BentoGrid";
-import { AvatarGroup } from "@thry/ui/people/Avatar";
-import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
+import { chatBubble } from "@razzui/ui/chat/Conversation";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { BentoGrid, BentoTile } from "@razzui/ui/layout/BentoGrid";
+import { AvatarGroup } from "@razzui/ui/people/Avatar";
+import { PresenceStack, TypingIndicator } from "@razzui/ui/people/Presence";
 import { CommentCard } from "@/components/products/axya/CommentCard";
 import { LaneStack } from "@/components/products/axya/fusion/FusionParts";
 import { HomeSection } from "@/components/products/axya/site/HomeParts";
 import type { ContextItem } from "@/lib/axya/ContextItems";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { demoPapers, demoPeople, demoProjects, demoReaderPage, demoTyping } from "@/data/axya-demo";
 
 /* The pieces of the home page's feature bento (HomeBento, at the end of this file): each a still picture of a part of the product, built from the product's own components and the site's demo data. */

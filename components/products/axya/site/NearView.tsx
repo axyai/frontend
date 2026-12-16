@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Holds a heavy piece of the product back until it comes within a screen or so of the view, so the first screen never waits on a simulation or a plot. The box keeps the room the piece will take (`minHeight`, a CSS length), so nothing below shifts when it arrives. The site scrolls inside its frame, not the window, so the watch is on the frame's scroller (an observer on the window would only see an element once it is already on screen). Once mounted, the piece stays. */
 export function NearView({ minHeight, margin = 900, className, children }: { minHeight: string; margin?: number; className?: string; children: ReactNode }) {

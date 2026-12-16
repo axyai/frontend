@@ -1,6 +1,6 @@
 "use client";
 
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import { QuickSwitch, SelectSetting, SettingsPanel, SwitchSetting } from "@/components/products/eigennote/toolbar/SettingControls";
 import { setToolField, useToolSettings } from "@/lib/eigennote/ToolSettings";
 

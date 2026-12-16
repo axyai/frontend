@@ -1,4 +1,4 @@
-import type { ReferenceSource } from "@thry/ui/content/References";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import type { RecordingKind, TranscriptPassage, TranscriptSentence } from "@/lib/api/recordings";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 

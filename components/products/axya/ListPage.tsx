@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The frame and header every Axya list page shares (Chats, Projects, Papers, Trash), so they read as one family: one width for the column, the title with one muted line under it that says what the title does not, and a quiet count at the end of the header's row. The page's primary action lives in the shell's top bar, not here. */
 

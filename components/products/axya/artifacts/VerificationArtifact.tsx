@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
-import { CheckCircle2, CircleDashed, XCircle } from "@thry/ui/icons";
+import { CheckCircle2, CircleDashed, XCircle } from "@razzui/ui/icons";
 import { ArtifactCode, ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { parseVerification, type Obligation } from "@/lib/axya/artifacts/Verification";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A Hoare triple or an annotated loop: the program when the block gives one, its precondition, invariants, variant, and postcondition as a verifier reads them, and the proof obligations, each with its statement, what the answer says of it (discharged, open, or failing), and Axya's own test of it on small values. An obligation the answer calls discharged that fails a test is flagged in the failure hue with the counterexample. */
 

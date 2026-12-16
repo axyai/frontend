@@ -2,22 +2,22 @@
 
 /* A question or a problem learning mode's tutor posed (the backend's ai/learn/: the ask and problem tools), drawn inside its tool row in the reply. Before an answer: the question in Markdown with its maths, a field for its kind (one choice as cards, several as chips, an expression in the math field, a number with its unit, or written text, which also takes a proof, code, and a problem's attempt), how sure the learner is, their thinking if they want to give it, "I don't know", and Answer. After: the grade the server gave (or that the tutor judges it in its reply), what they answered, and what the server now shows: a question's explanation and key, a problem's solution once the tutor concludes it. A sketch is drawn on the question's axes (CurveEditor, sent as its points), and a construction on a 600 by 360 sheet from the given points (ConstructionCanvas, sent as its objects), in the forms the harness reads; a drawing on SignaturePad, sent to the tutor as an image with the learner's next message. The key never reaches the browser before the answer (redactAsk on the server). */
 import { useMemo, useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
-import { ConstructionCanvas } from "@thry/ui/inputs/ConstructionCanvas";
-import { CurveEditor } from "@thry/ui/inputs/CurveEditor";
-import { SignaturePad, signatureToSvg, type SignatureStroke } from "@thry/ui/inputs/SignaturePad";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
+import { ConstructionCanvas } from "@razzui/ui/inputs/ConstructionCanvas";
+import { CurveEditor } from "@razzui/ui/inputs/CurveEditor";
+import { SignaturePad, signatureToSvg, type SignatureStroke } from "@razzui/ui/inputs/SignaturePad";
 import { svgToPng } from "@/lib/axya/ChatImages";
-import { MathField } from "@thry/ui/inputs/MathField";
-import { NumberInput } from "@thry/ui/inputs/NumberInput";
-import { RadioGroup } from "@thry/ui/inputs/RadioGroup";
-import { Slider } from "@thry/ui/inputs/Slider";
-import { Textarea } from "@thry/ui/inputs/Textarea";
+import { MathField } from "@razzui/ui/inputs/MathField";
+import { NumberInput } from "@razzui/ui/inputs/NumberInput";
+import { RadioGroup } from "@razzui/ui/inputs/RadioGroup";
+import { Slider } from "@razzui/ui/inputs/Slider";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
 import type { LearnerAnswer, QuestionState } from "@/lib/api/learn";
-import type { ConstructionObject } from "@thry/ui/lib/math/construction";
-import type { CurvePoint } from "@thry/ui/lib/math/spline";
+import type { ConstructionObject } from "@razzui/ui/lib/math/construction";
+import type { CurvePoint } from "@razzui/ui/lib/math/spline";
 
 type Option = { id: string; text: string };
 

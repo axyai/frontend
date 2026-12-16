@@ -1,19 +1,19 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useEffect, useMemo, useState } from "react";
-import { ScrollText } from "@thry/ui/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { JsonViewer } from "@thry/ui/data-display/JsonViewer";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Input } from "@thry/ui/inputs/Input";
-import { Pagination } from "@thry/ui/navigation/Pagination";
-import { DateRangePicker } from "@thry/ui/pickers/DateRangePicker";
-import { Select } from "@thry/ui/pickers/Select";
+import { ScrollText } from "@razzui/ui/icons";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { JsonViewer } from "@razzui/ui/data-display/JsonViewer";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Pagination } from "@razzui/ui/navigation/Pagination";
+import { DateRangePicker } from "@razzui/ui/pickers/DateRangePicker";
+import { Select } from "@razzui/ui/pickers/Select";
 import { adminApi, type AuditEntry, type AuditOutcome } from "@/lib/api/admin";
-import type { DateRange } from "@thry/ui/lib/date";
+import type { DateRange } from "@razzui/ui/lib/date";
 import { AdminPage, formatCount, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 

@@ -28,7 +28,7 @@
     "@radix-ui/react-select": "^2.5.1",
     "@sentry/nextjs": "^11.28.0",
     "@tailwindcss/postcss": "^4.3.5",
-    "@thry/ui": "^1.0.0",
+    "@razzui/ui": "^1.0.0",
     "@tiptap/extension-collaboration": "3.35.2",
     "@tiptap/extension-collaboration-caret": "3.35.2",
     "@tiptap/extension-list": "3.35.2",

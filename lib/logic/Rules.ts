@@ -1,4 +1,4 @@
-import { formulaTex, type Formula } from "@thry/ui/lib/logic/Propositional";
+import { formulaTex, type Formula } from "@razzui/ui/lib/logic/Propositional";
 
 /* The inference rules of propositional natural deduction, shared by the proof tree and the Fitch proof: a rule's name read the many ways it is written (→I, ->I, \to I, impI, MP, ∧E1, EFQ, RAA), and a check that one step is an instance of its rule. A step's parts are the lines it cites and, for rules that discharge, the subproofs it closes, each with the assumptions it discharges. Rules outside this set are reported as not checked rather than wrong. No React. */
 

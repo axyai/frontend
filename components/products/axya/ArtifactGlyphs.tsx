@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ChartSpline, FileCode, FileText, Mic, NotebookPen, PenTool, ScrollText } from "@thry/ui/icons";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { ChartSpline, FileCode, FileText, Mic, NotebookPen, PenTool, ScrollText } from "@razzui/ui/icons";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import type { ChatArtifactKind, ChatArtifacts } from "@/lib/api/chats";
 
 /* What a chat or a project holds, as a row of glyphs in its list row (Chats and Projects): arXiv papers, other PDFs, notes, graphs, boards, code panels, and recordings, each the glyph its panel or tab wears, with how many beside it when more than one, and its name in a Tooltip. Kinds it holds none of are left out; nothing is drawn for an empty chat. */

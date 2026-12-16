@@ -1,11 +1,11 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useState, type ReactNode } from "react";
-import { Check, Minus } from "@thry/ui/icons";
-import { formatMoney, type BillingPeriod, type PricingFeatureGroup, type PricingFeatureValue, type PricingPlan } from "@thry/ui/account/PricingPlans";
+import { Check, Minus } from "@razzui/ui/icons";
+import { formatMoney, type BillingPeriod, type PricingFeatureGroup, type PricingFeatureValue, type PricingPlan } from "@razzui/ui/account/PricingPlans";
 import { axyaPlanPrice } from "@/lib/axya/Plans";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Every row of every plan in one table. The plan names and their prices stay pinned at the top of the page's scroller while the rows pass under them, the groups (usage, files, tools, models, working together) each open with their own heading, the recommended plan's column is tinted from top to bottom, and a row lights under the pointer. The header's first cell holds the host's control (the billing switch) so it stays at hand while the rows pass; in a narrow container it holds the plan picker instead, and the table shows that one plan beside the labels. */
 

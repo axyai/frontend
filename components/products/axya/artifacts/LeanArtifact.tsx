@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2 } from "@thry/ui/icons";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { CheckCircle2 } from "@razzui/ui/icons";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { ArtifactCode, ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { parseLean, type LeanState } from "@/lib/axya/artifacts/Lean";
 

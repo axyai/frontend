@@ -4,8 +4,10 @@ import * as Sentry from "@sentry/nextjs";
 import { Inter } from "next/font/google";
 import { useEffect } from "react";
 import { AxyaRootError } from "@/components/products/axya/site/SitePages";
-import { ThemeProvider } from "@thry/ui/theme/ThemeProvider";
-import { serializeAppearanceScript } from "@thry/ui/lib/themes";
+import { BrandProvider } from "@razzui/ui/brand/Logo";
+import { ThemeProvider } from "@razzui/ui/theme/ThemeProvider";
+import { axya } from "@/config/brands";
+import { serializeAppearanceScript, serializeEarlierSettings } from "@razzui/ui/lib/themes";
 import "@/app/globals.css";
 
 /* The root layout itself failed, so this screen brings its own document: the stylesheet, the interface font, the reader's theme and motion level applied before the first paint, and the theme provider the error screen reads. */
@@ -13,7 +15,7 @@ import "@/app/globals.css";
 /* Inter, TeXeR's interface face (SIL Open Font License), served by Next from Google Fonts at build time, so no font file is kept in the repository. */
 const sans = Inter({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  variable: "--font-interface",
   display: "swap",
 });
 
@@ -26,11 +28,13 @@ export default function GlobalError({ error }: { error: Error & { digest?: strin
     <html lang="en" data-theme="dark" data-mode="dark" className={`${sans.variable} dark`} suppressHydrationWarning>
       <head>
         <title>Axya did not load</title>
-        <script dangerouslySetInnerHTML={{ __html: serializeAppearanceScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: serializeEarlierSettings() + serializeAppearanceScript() }} />
       </head>
       <body>
         <ThemeProvider>
-          <AxyaRootError digest={error.digest} />
+          <BrandProvider brand={axya}>
+            <AxyaRootError digest={error.digest} />
+          </BrandProvider>
         </ThemeProvider>
       </body>
     </html>

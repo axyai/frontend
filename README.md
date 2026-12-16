@@ -64,7 +64,7 @@ Source is pushed to Forgejo (`git.axya.org/axya/frontend`), which copies every p
 ## Where things are
 
 - `app/`: the routes. `(site)` is the public website, `(auth)` sign-in and sign-up, and `(user)` the app; `md/`, `llms.txt/`, and `llms-full.txt/` serve the docs as text; `sitemap.ts` and `robots.ts` are for search engines.
-- `components/`: the interface. The shared parts (buttons, inputs, navigation, overlays, content, chat, and the rest) are Thry's kit, `@thry/ui`, with its stylesheet imported in `app/globals.css`; `components/products/axya/` is Axya's own pages, `components/products/axya/site/` the website's, and the few kit parts Axya draws its own way (the sign-in flow, account settings, lists, empty states, and the site's sections) keep the kit's folder names.
+- `components/`: the interface. The shared parts (buttons, inputs, navigation, overlays, content, chat, and the rest) are the RazzUI kit, `@razzui/ui`, with its stylesheet imported in `app/globals.css`; `components/products/axya/` is Axya's own pages, `components/products/axya/site/` the website's, and the few kit parts Axya draws its own way (the sign-in flow, account settings, lists, empty states, and the site's sections) keep the kit's folder names.
 - `lib/`: everything that is not drawn. `lib/axya/` holds the app's stores and data, `lib/axya/Site.ts` the website's pages and links, `lib/navigation.ts` the address of every page, `lib/api-client.ts` the API client, and `lib/docs/` the docs.
 - `config/site.ts`: the site's name, address, outside links, and contact addresses.
 - `data/`: the fixed content of the website's demonstrations and its changelog.

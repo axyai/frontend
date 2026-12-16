@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Check, ChevronDown, LayoutGrid, Search, Settings2 } from "@thry/ui/icons";
+import { Check, ChevronDown, LayoutGrid, Search, Settings2 } from "@razzui/ui/icons";
 import { GitMerge } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Input } from "@thry/ui/inputs/Input";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { PaneFooter } from "@thry/ui/workspace/Pane";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { PaneFooter } from "@razzui/ui/workspace/Pane";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { BrandMark } from "@/components/products/Shared";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
-import { SectionLabel } from "@thry/ui/foundations/SectionLabel";
+import { LogoMark } from "@razzui/ui/brand/Logo";
+import { SectionLabel } from "@razzui/ui/foundations/SectionLabel";
 import {
   formatContext,
   modelById,
@@ -27,8 +27,8 @@ import {
 } from "@/lib/axya/Models";
 import { openAxyaSettings, useAxyaSettingsAvailable } from "@/lib/axya/SettingsRequest";
 import { chooseChatModel, retryChatModels, useChatModels } from "@/lib/axya/ChatModels";
-import { cn } from "@thry/ui/lib/utils";
-import { glyphTile } from "@thry/ui/pickers/EmojiPicker";
+import { cn } from "@razzui/ui/lib/utils";
+import { glyphTile } from "@razzui/ui/pickers/EmojiPicker";
 import { FusionModelsDialog, useFusionMenu } from "@/components/products/axya/fusion/FusionPicker";
 import { chooseFusion } from "@/lib/axya/fusion/FusionChoice";
 
@@ -48,7 +48,7 @@ export function ProviderMark({
   if (model.provider === "axya")
     return (
       <span aria-hidden="true" className="contents">
-        <ProductMark product="axya" className={cn("size-4", className)} />
+        <LogoMark className={cn("size-4", className)} />
       </span>
     );
   if (provider.brand)
@@ -431,7 +431,7 @@ function LiveProviderMark({ provider }: { provider: string }) {
   if (provider === "platform")
     return (
       <span aria-hidden="true" className="contents">
-        <ProductMark product="axya" className="size-4" />
+        <LogoMark className="size-4" />
       </span>
     );
   const brand = providerBrands[provider];

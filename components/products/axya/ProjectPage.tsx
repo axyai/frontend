@@ -3,30 +3,30 @@
 import { LearnPath } from "@/components/products/axya/learn/LearnPath";
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useState, type ReactNode } from "react";
-import { Bell, Ellipsis, Pencil, Trash2, UserPlus, VolumeX } from "@thry/ui/icons";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { AvatarGroup } from "@thry/ui/people/Avatar";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { StarButton } from "@thry/ui/buttons/ActionButtons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { InviteDialog, type Collaborator, type InviteRole } from "@thry/ui/collaboration/InviteDialog";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { Dialog, Modal } from "@thry/ui/overlays/Modal";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { Textarea } from "@thry/ui/inputs/Textarea";
+import { Bell, Ellipsis, Pencil, Trash2, UserPlus, VolumeX } from "@razzui/ui/icons";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { AvatarGroup } from "@razzui/ui/people/Avatar";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { StarButton } from "@razzui/ui/buttons/ActionButtons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { InviteDialog, type Collaborator, type InviteRole } from "@razzui/ui/collaboration/InviteDialog";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { Dialog, Modal } from "@razzui/ui/overlays/Modal";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
 import { RenameField } from "@/components/products/axya/RenameField";
 import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
 import { ChatPanel } from "@/components/products/axya/ChatPanel";
 import { AxyaModelControl } from "@/components/products/axya/ModelPicker";
 import { ListPageHeader } from "@/components/products/axya/ListPage";
-import { LoadingBar } from "@thry/ui/feedback/LoadingBar";
+import { LoadingBar } from "@razzui/ui/feedback/LoadingBar";
 import { Skeleton, emptyState } from "@/components/feedback/EmptyState";
-import { ErrorPage } from "@thry/ui/special/ErrorPage";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { ErrorPage } from "@razzui/ui/special/ErrorPage";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { promptCommands, slashCommands } from "@/components/products/axya/SlashCommands";
-import { useShellControls } from "@thry/ui/workspace/Shell";
+import { useShellControls } from "@razzui/ui/workspace/Shell";
 import { startChatWithMessage } from "@/lib/axya/ChatHandoff";
 import { useAxyaMe } from "@/lib/axya/Me";
 import { muteRow, useMutes } from "@/lib/axya/Notifications";
@@ -52,9 +52,9 @@ import {
   type ProjectQuota,
   type ProjectRecord,
 } from "@/lib/axya/ProjectData";
-import { cn } from "@thry/ui/lib/utils";
-import { UNREACHABLE } from "@thry/ui/lib/failure";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
+import { cn } from "@razzui/ui/lib/utils";
+import { UNREACHABLE } from "@razzui/ui/lib/failure";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
 import { projectRow } from "@/components/lists/ResourceList";
 import { AddFrom } from "@/components/products/axya/connections/AddFrom";
 import { FileViewer, type FilePlace } from "@/components/products/axya/connections/FileViewer";
@@ -400,7 +400,7 @@ function ProjectContent({
       <InviteDialog
         open={dialog?.kind === "invite"}
         onClose={closeIf("invite")}
-        product="axya"
+        noun="project"
         resource={project.title}
         collaborators={collaborators}
         pending={[]}

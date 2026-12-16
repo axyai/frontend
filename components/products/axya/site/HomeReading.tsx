@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Quote } from "@thry/ui/icons";
+import { Copy, Quote } from "@razzui/ui/icons";
 import { MessageSquareText } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { chatBubble } from "@thry/ui/chat/Conversation";
-import { ColorRow } from "@thry/ui/pickers/ColorSelect";
+import { Button } from "@razzui/ui/buttons/Button";
+import { chatBubble } from "@razzui/ui/chat/Conversation";
+import { ColorRow } from "@razzui/ui/pickers/ColorSelect";
 import { CommentCard } from "@/components/products/axya/CommentCard";
 import { ContextChipList } from "@/components/products/axya/ContextChip";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";

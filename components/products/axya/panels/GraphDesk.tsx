@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { Eye, EyeOff, House, Plus, Sigma, X, ZoomIn, ZoomOut } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { ColorDot, ColorSelect, hues } from "@thry/ui/pickers/ColorSelect";
-import { Menu } from "@thry/ui/overlays/Menu";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Slider } from "@thry/ui/inputs/Slider";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { Eye, EyeOff, House, Plus, Sigma, X, ZoomIn, ZoomOut } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ColorDot, ColorSelect, hues } from "@razzui/ui/pickers/ColorSelect";
+import { Menu } from "@razzui/ui/overlays/Menu";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Slider } from "@razzui/ui/inputs/Slider";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { artifactSeries } from "@/components/products/axya/GraphPlot";
 import { PanelFoot, PanelSave, SaveNotices, ToolGap, ToolRow, ViewOnlyRow } from "@/components/products/axya/panels/PanelParts";
 import { setPanelSelection } from "@/components/products/axya/panels/PanelSelection";
@@ -16,7 +16,7 @@ import { tickStep } from "@/lib/axya/artifacts/Expression";
 import { findExtrema, findIntersections, findRoots, formatNumber, graphLineTex, panView, readGraph, squareView, zoomView, type GraphLine, type GraphPoint } from "@/lib/axya/panels/Graph";
 import { DEFAULT_GRAPH_VIEW, type GraphContent, type GraphItem, type GraphView } from "@/lib/axya/panels/PanelContent";
 import { editPanel, type PanelDocument } from "@/lib/axya/panels/PanelStore";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A graph on the desk, Axya's own plotter: the expressions in a list (beside the plot from 560px of the pane, above it below that), each a line typed the way it is written ("y = sin(a x)", "(cos(t), sin(t))", "(1, 2)", "a = 2") and read by lib/axya/panels/Graph.ts on the answers' own safe evaluator, never eval. A constant gets a slider; a parametric curve its range of t; a line that cannot be drawn says why under it. The plot pans by dragging, zooms with the wheel (or a pinch) about the pointer, and with the keyboard (arrows, plus, minus, 0 for home); pointing near a curve traces it with its coordinates. Roots, extrema, and intersections are found numerically when asked for (Find), drawn as rings that name their point. x and y keep one scale. The expressions and the view are the panel's content, saved as they change. */
 

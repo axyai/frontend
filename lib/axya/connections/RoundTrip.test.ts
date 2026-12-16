@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 /* The finishing page's part of a round trip: what it sends the server for an OAuth 2.0 provider and for Zotero's OAuth 1.0a, and what a cancelled one says. The client is stood in for. */
 const finishConnection = vi.fn((provider: string, body: Record<string, unknown>) => Promise.resolve({ provider, name: provider, account: "euler", return_to: null, source: null, body }));
 vi.mock("@/lib/api/connections", () => ({ finishConnection, readConnections: vi.fn(() => new Promise(() => {})), startConnection: vi.fn() }));
-vi.mock("@thry/ui/lib/failure", () => ({ failureSentence: () => "failed" }));
+vi.mock("@razzui/ui/lib/failure", () => ({ failureSentence: () => "failed" }));
 
 const { finishRoundTrip } = await import("./Connections");
 

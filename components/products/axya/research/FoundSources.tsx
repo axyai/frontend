@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { FilePlus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import { FilePlus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import { fetchChatPaper } from "@/components/products/axya/PdfDocuments";
 import type { PaperAddress } from "@/components/products/axya/PdfAddress";
 import { readGrounding, readResearch, type FoundPaper, type ResearchSource, type StoredFound } from "@/lib/axya/research/StoredBlocks";

@@ -2,10 +2,10 @@
 
 import { useId, type ReactNode } from "react";
 import { BrandMarks } from "@/components/BrandMarks";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { LogoMark } from "@razzui/ui/brand/Logo";
 import { SiteAction } from "@/components/site/Site";
-import { ThemeToggle } from "@thry/ui/theme/ThemeToggle";
+import { ThemeToggle } from "@razzui/ui/theme/ThemeToggle";
 import { siteConfig } from "@/config/site";
 import {
   axyaFooterColumns,
@@ -14,7 +14,7 @@ import {
   type AxyaSiteLink,
 } from "@/lib/axya/Site";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The site's footer, on the site's column so its edges line up with every section above. The start side holds the mark, one line on what Axya is, and the ways to reach it (LinkedIn, X, the address, and the theme beside them); the end side is the site map in four columns (two on a narrow footer). Under a hairline, the copyright line: the year and the name, that the source is open (Forgejo and the GitHub mirror, each with its mark), and the two legal pages, which a reader looks for at the very foot. No newsletter and no wordmark mat. Every address comes from lib/axya/Site.ts, and through it from config/site.ts. */
 
@@ -134,15 +134,9 @@ export function SiteFooter({ className }: { className?: string }) {
             <a
               href={entryHref("axya-home")}
               aria-label="Axya home"
-              className="-ms-1 inline-flex items-center gap-2 rounded-(--radius) px-1 py-0.5 text-foreground no-underline"
+              className="-ms-1 inline-flex items-center rounded-(--radius) px-1 py-0.5 text-foreground no-underline"
             >
-              <ProductMark product="axya" className="size-[22px]" />
-              <span
-                aria-hidden="true"
-                className="text-[19px] font-semibold leading-none tracking-[-0.02em]"
-              >
-                Axya
-              </span>
+              <LogoMark />
             </a>
             <p className="m-0 max-w-[34ch] text-[15px] leading-[1.55] text-muted-foreground text-pretty">
               Research you can check.

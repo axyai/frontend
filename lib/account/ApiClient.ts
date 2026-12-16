@@ -1,6 +1,6 @@
-import { answeredWithError, reach } from "@thry/ui/lib/failure";
+import { answeredWithError, reach } from "@razzui/ui/lib/failure";
 
-/* The browser side every product's database client shares (lib/<product>/<Name>Api.ts): one fetch that rejects with the server's own message, or with @thry/ui/lib/failure's sentence when the request never reached it, which the pages show as their error state, and a query-string builder that skips empty values. Pages that move onto these follow AGENTS.md's shape: optimistic updates that re-read on failure. Response types are imported from the db/queries file that defines them (type-only, so nothing server-side reaches the browser bundle). */
+/* The browser side every product's database client shares (lib/<product>/<Name>Api.ts): one fetch that rejects with the server's own message, or with @razzui/ui/lib/failure's sentence when the request never reached it, which the pages show as their error state, and a query-string builder that skips empty values. Pages that move onto these follow AGENTS.md's shape: optimistic updates that re-read on failure. Response types are imported from the db/queries file that defines them (type-only, so nothing server-side reaches the browser bundle). */
 
 export async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await reach(url, { cache: "no-store", ...init, headers: { "content-type": "application/json", ...init?.headers } });

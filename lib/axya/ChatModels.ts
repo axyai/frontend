@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { listModels, readAiStatus, savePreferences, type AiStatus } from "@/lib/api/ai";
 import { modelName } from "@/lib/ai/model-name";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { initialChoice, type ModelChoice, type ModelOption } from "@/lib/axya/ModelChoice";
 
 export type { ModelChoice, ModelOption };

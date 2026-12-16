@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useReveal } from "@/components/site/Site";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* What the home page's sections share, so they read as one language however their layouts differ: one card (the site tiles' radius tier, hairline edge, and quiet fill, 26px in), one stage (the same card, larger, for a working piece of the product), and one section shape (centered title and sentence, content, centered call to action). */
 

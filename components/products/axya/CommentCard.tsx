@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, MessageSquarePlus, MoreVertical, Pencil, Trash2 } from "@thry/ui/icons";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ColorDot, ColorSelect, colorName } from "@thry/ui/pickers/ColorSelect";
-import { Menu } from "@thry/ui/overlays/Menu";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Copy, MessageSquarePlus, MoreVertical, Pencil, Trash2 } from "@razzui/ui/icons";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ColorDot, ColorSelect, colorName } from "@razzui/ui/pickers/ColorSelect";
+import { Menu } from "@razzui/ui/overlays/Menu";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { highlightColors, type HighlightColor, type PdfHighlight } from "@/lib/axya/PdfAnnotations";
 
 /* Ported from Axya's panels/CommentCard: the highlight's color (a ColorSelect over Axya's six), who wrote it and when, the comment, an edited stamp, and the author's Edit beside a menu with Copy contents, Add to chat, and (for the author) Delete comment; anyone else gets the menu alone. The card lives in a narrow list, so its head keeps to small controls and the name is never squeezed to a stub. Saving an empty comment turns it back into a plain highlight, as in the product. The product imports the card without placing it; here it is how the PDF panel's Annotations list shows comments, with the quoted passage above the comment as the way back to the page. */

@@ -1,11 +1,11 @@
 "use client";
 
 import { createElement, useEffect, useMemo, useRef, useState } from "react";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Button } from "@thry/ui/buttons/Button";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { cn } from "@thry/ui/lib/utils";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { cn } from "@razzui/ui/lib/utils";
 
 type TokenKind =
   | "command"

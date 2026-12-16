@@ -1,21 +1,21 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { Message, MessageMarkdown, Source, Sources } from "@thry/ui/chat/Conversation";
-import { ResearchReport, type ReportSection } from "@thry/ui/chat/ResearchReport";
-import type { ReferenceSource } from "@thry/ui/content/References";
-import { MathText } from "@thry/ui/content/Math";
-import { MessageSquare } from "@thry/ui/icons";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
-import { Avatar, AvatarGroup } from "@thry/ui/people/Avatar";
-import { TypingIndicator } from "@thry/ui/people/Presence";
+import { Message, MessageMarkdown, Source, Sources } from "@razzui/ui/chat/Conversation";
+import { ResearchReport, type ReportSection } from "@razzui/ui/chat/ResearchReport";
+import type { ReferenceSource } from "@razzui/ui/content/References";
+import { MathText } from "@razzui/ui/content/Math";
+import { MessageSquare } from "@razzui/ui/icons";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
+import { Avatar, AvatarGroup } from "@razzui/ui/people/Avatar";
+import { TypingIndicator } from "@razzui/ui/people/Presence";
 import { fusionFences, fusionMarks } from "@/components/products/axya/fusion/FusionMarks";
 import { FusionContext } from "@/components/products/axya/fusion/FusionParts";
 import { FusionSummary } from "@/components/products/axya/fusion/FusionSummary";
 import { homeStage, sitePiece } from "@/components/products/axya/site/HomeParts";
 import type { DraftLabel, FusionRecord, StoredDraft } from "@/lib/axya/fusion/FusionFormat";
 import { modelById } from "@/lib/axya/Models";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { demoPeople, demoProjects } from "@/data/axya-demo";
 
 /* The features page's own working pieces, each inside the frame of a chat so it reads as a conversation: an answer that searched papers and the web, a deep-research report, a fused answer with its support marks and a disagreement, and a chat two people share. Each is drawn by the chat's own components from fixtures in this file; nothing is asked, searched, or sent. The mathematics and the papers are real: Montgomery's pair correlation theorem (1973), Odlyzko's computations of the zeros (1987), Ben Arous and Bourgade on extreme gaps (2013), the rearrangements of the alternating harmonic series, and the rigidity of eigenvalues of Wigner matrices. */

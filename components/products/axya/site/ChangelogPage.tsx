@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, type BadgeTone } from "@thry/ui/feedback/Badge";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
+import { Badge, type BadgeTone } from "@razzui/ui/feedback/Badge";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
 import { PageHeader } from "@/components/products/axya/site/PageHeader";
 import { useReveal } from "@/components/site/Site";
 import { axyaHistory, changeTags, type ChangeEntry, type ChangeTag, type ChangelogPeriod } from "@/data/changelog";

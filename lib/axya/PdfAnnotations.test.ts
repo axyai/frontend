@@ -10,7 +10,7 @@ const api = vi.hoisted(() => ({
 }));
 const toasts = vi.hoisted(() => ({ toast: vi.fn() }));
 vi.mock("@/lib/api/pdfs", () => api);
-vi.mock("@thry/ui/feedback/Toast", () => toasts);
+vi.mock("@razzui/ui/feedback/Toast", () => toasts);
 
 import { HIGHLIGHT_UNDO_MS, pdfHighlightsNow, removePdfHighlight, retryPdfHighlights } from "./PdfAnnotations";
 

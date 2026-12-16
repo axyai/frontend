@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Search } from "@thry/ui/icons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Input } from "@thry/ui/inputs/Input";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Search } from "@razzui/ui/icons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Input } from "@razzui/ui/inputs/Input";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import {
   constantCategories,
   filterConstants,

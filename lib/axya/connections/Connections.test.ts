@@ -4,9 +4,9 @@ import { fileItem, fileQuoteBody, fileQuoteOf, linkedPlace, linkedSnippet, place
 import { changesSummary, fileSize, sourceSummary } from "./LinkedSources";
 
 /* The words and addresses of linked sources: pure functions, so the modules they sit beside (the toast, the client) are stood in for. */
-vi.mock("@thry/ui/feedback/Toast", () => ({ toast: vi.fn() }));
+vi.mock("@razzui/ui/feedback/Toast", () => ({ toast: vi.fn() }));
 vi.mock("@/lib/api/connections", () => ({}));
-vi.mock("@thry/ui/lib/failure", () => ({ failureSentence: () => "" }));
+vi.mock("@razzui/ui/lib/failure", () => ({ failureSentence: () => "" }));
 vi.mock("@/lib/axya/live/LiveConnection", () => ({ acquireLive: vi.fn(), releaseLive: vi.fn() }));
 vi.mock("@/lib/notifications", () => ({ onStreamEvent: vi.fn() }));
 

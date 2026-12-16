@@ -1,25 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Checkbox } from "@thry/ui/inputs/Checkbox";
-import { Segmented } from "@thry/ui/inputs/Segmented";
-import { Switch } from "@thry/ui/inputs/Switch";
-import { TimePicker } from "@thry/ui/pickers/TimePicker";
-import { TimeZoneSelect } from "@thry/ui/pickers/TimeZoneSelect";
+import { Button } from "@razzui/ui/buttons/Button";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Checkbox } from "@razzui/ui/inputs/Checkbox";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
+import { Switch } from "@razzui/ui/inputs/Switch";
+import { TimePicker } from "@razzui/ui/pickers/TimePicker";
+import { TimeZoneSelect } from "@razzui/ui/pickers/TimeZoneSelect";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { toast } from "@thry/ui/feedback/Toast";
-import { SettingGroup, SettingRow, settingRow } from "@thry/ui/account/Settings";
-import { cn } from "@thry/ui/lib/utils";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { SettingGroup, SettingRow, settingRow } from "@razzui/ui/account/Settings";
+import { cn } from "@razzui/ui/lib/utils";
 import { SectionSkeleton } from "@/components/products/ProductSettings";
 import { errorMessage } from "@/lib/api/http";
 import { changeNotificationSettings, readNotificationSettings, setMute, type Channel, type Digest, type NotificationSettings, type SettingsChange } from "@/lib/api/notifications";
 import { syncMutes } from "@/lib/axya/Notifications";
 import { disablePush, enablePush, pushState, pushSupported, type PushState } from "@/lib/axya/push";
 import { entryHref } from "@/lib/navigation";
-import type { TimeValue } from "@thry/ui/lib/date";
+import type { TimeValue } from "@razzui/ui/lib/date";
 
 /* Settings, Notifications: for each kind of notification, whether it shows in the app, comes by email, and is pushed to devices that allow it; how email arrives (at once, every hour, or once a day); a quiet window in the person's time zone when nothing is pushed and mail waits; push on this device, asked of the browser only when the person presses the control; and the chats and projects they muted. Security notices cannot be turned off, and the page says so. Every change is saved at once and put back with the server's sentence when it is refused. */
 

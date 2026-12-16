@@ -1,12 +1,12 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { ChartSpline, FileCode, NotebookPen, PenTool } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { CodeSnippet } from "@thry/ui/content/CodeSnippet";
-import type { MarkdownFence } from "@thry/ui/content/Markdown";
-import { toast } from "@thry/ui/feedback/Toast";
-import { useShellActions } from "@thry/ui/workspace/Shell";
+import { ChartSpline, FileCode, NotebookPen, PenTool } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { CodeSnippet } from "@razzui/ui/content/CodeSnippet";
+import type { MarkdownFence } from "@razzui/ui/content/Markdown";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { useShellActions } from "@razzui/ui/workspace/Shell";
 import type { SlashCommand } from "@/components/products/axya/SlashCommands";
 import { newPanel, TOOL_KINDS, usePanelTools, type Desk } from "@/components/products/axya/panels/PanelDesk";
 import { openPlans, planUsageNow } from "@/lib/axya/PlanUsage";
@@ -14,7 +14,7 @@ import type { PanelKind } from "@/lib/api/panels";
 import { codeContent, graphFromPlot, noteFromMarkdown, titleFrom, type AnyPanelContent } from "@/lib/axya/panels/PanelContent";
 import { createPanel, useChatPanels } from "@/lib/axya/panels/PanelStore";
 import { fitGraphView } from "@/lib/axya/panels/Graph";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* From an answer to the desk: a reply's plot opens as a graph, a LaTeX or TikZ block or any code block as code, and the reply's prose can be kept as a note. Each is a quiet action under what it acts on, offered only inside a chat whose panels the person may edit (the context below is provided by the chat's page); the panel is made on the server with the answer's content as its first, sealed version, and opens on the desk. Also the slash commands that make a panel from the message box. */
 

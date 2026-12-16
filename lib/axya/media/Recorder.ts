@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
-import { streamLevelSource, type LevelSource } from "@thry/ui/lib/voice";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { streamLevelSource, type LevelSource } from "@razzui/ui/lib/voice";
 import type { PlanLimitRefusal } from "@/lib/api/usage";
 import { uploadAllowance, planUsageNow } from "@/lib/axya/PlanUsage";
 import { dictationNotice, type DictationFailure } from "@/lib/axya/dictation/machine";

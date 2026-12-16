@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { ApiError } from "@/lib/api/http";
 import { finishRecordingUpload, getRecording, getTranscript, listChatRecordings, renameRecordingRow, retryRecordingRow, startRecording, trashRecordingRow, type RecordingKind, type RecordingRow, type RecordingStatus, type TranscriptRow } from "@/lib/api/recordings";
 import { putToBucket } from "@/lib/api/storage";
@@ -10,7 +10,7 @@ import { refreshPlanUsage } from "@/lib/axya/PlanUsage";
 import { movedToTrashToast } from "@/lib/axya/Trash";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { followRecording } from "@/lib/axya/media/MediaOpen";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { mediaKindOf } from "@/lib/axya/media/Transcript";
 import { entryHref } from "@/lib/navigation";
 

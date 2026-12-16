@@ -1,16 +1,16 @@
 "use client";
 
 import { useId, useMemo, useState, type CSSProperties } from "react";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { AgentLanes, type AgentLane } from "@thry/ui/chat/AgentLanes";
-import { MessageMarkdown, StatusMark, type ProcessMark } from "@thry/ui/chat/Conversation";
-import { MathText } from "@thry/ui/content/Math";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { AgentLanes, type AgentLane } from "@razzui/ui/chat/AgentLanes";
+import { MessageMarkdown, StatusMark, type ProcessMark } from "@razzui/ui/chat/Conversation";
+import { MathText } from "@razzui/ui/content/Math";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { LaneDot, LaneStack, shortNames } from "@/components/products/axya/fusion/FusionParts";
 import { disagreementCount, listWords, readDisagreement, readSupport, type DraftLabel, type DraftStatus, type FusionRecord, type StoredDraft } from "@/lib/axya/fusion/FusionFormat";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A fused reply once it is stored: one quiet row above the answer ("Fused from 3 models", who they were, how many disagreements), collapsed by default, that opens the comparison: each draft side by side in its hue with its numbered claims, the claims the answer leans on marked, the whole draft a press away, how the support marks checked out on the server, and the run's timeline (chat/AgentLanes). Everything is read from the block stored in the message, so it is the same after a reload and for everyone in the chat. */
 

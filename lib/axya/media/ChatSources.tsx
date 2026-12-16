@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { AudioWaveform } from "@thry/ui/icons";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import { AudioWaveform } from "@razzui/ui/icons";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import type { SlashCommand } from "@/components/products/axya/SlashCommands";
 import { openRecording, registerMediaPage } from "@/lib/axya/media/MediaOpen";
 import { addRecordingFiles } from "@/lib/axya/media/Recordings";

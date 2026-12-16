@@ -1,16 +1,16 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { Info, Maximize2 } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { normalizeLanguage, tokenize } from "@thry/ui/content/CodeTokenizer";
-import { TextShimmer } from "@thry/ui/motion/TextShimmer";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { cn } from "@thry/ui/lib/utils";
+import { Info, Maximize2 } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { normalizeLanguage, tokenize } from "@razzui/ui/content/CodeTokenizer";
+import { TextShimmer } from "@razzui/ui/motion/TextShimmer";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The parts every artifact is built from: its frame (a card whose 40px bar holds the title, a detail, the artifact's own tools, Open larger for figures, and Copy, built like CodeSnippet and JsonViewer), the failure (the shared Alert in the failure tone with one sentence, over the source as it came), highlighted source, the line that says what Axya computed and what it shows as given, and the quiet block a fence shows while the reply is still writing it. */
 

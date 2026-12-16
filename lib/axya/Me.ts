@@ -5,7 +5,7 @@ import { signOut, useAccount } from "@/lib/account/useAccount";
 import type { AccountUser } from "@/lib/api/account";
 import type { Person } from "@/lib/dto/common";
 import { initialsOf, personOf } from "@/lib/axya/AxyaApi";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* The signed-in person as Axya's pages use them (the profile menu, the greeting's first name, who owns what), from the account's shared store (lib/account/useAccount.ts, GET /users/me). The last person seen is also kept here for code outside React, such as the sidebar store deciding which projects the reader owns; listeners hear when it changes. */
 

@@ -1,10 +1,10 @@
 import Cookies from "js-cookie";
 import { refreshAccessToken } from "@/lib/api-client";
-import { answeredWithError, unreachable } from "@thry/ui/lib/failure";
+import { answeredWithError, unreachable } from "@razzui/ui/lib/failure";
 import { clearSessionCookies } from "@/lib/session-cookies";
 import { API_URL } from "@/lib/site-urls";
 
-/* The one fetch every typed client under lib/api/ goes through: it sends the access token from the `accessToken` cookie as a bearer token, trades the refresh token for a new pair once when the server answers 401 (sharing the refresh with the axios client in lib/api-client.ts, so two clients never refresh at once), and rejects with an ApiError carrying the status and the server's own sentence. A request that never reached the server rejects with status 0 and @thry/ui/lib/failure's sentence. */
+/* The one fetch every typed client under lib/api/ goes through: it sends the access token from the `accessToken` cookie as a bearer token, trades the refresh token for a new pair once when the server answers 401 (sharing the refresh with the axios client in lib/api-client.ts, so two clients never refresh at once), and rejects with an ApiError carrying the status and the server's own sentence. A request that never reached the server rejects with status 0 and @razzui/ui/lib/failure's sentence. */
 
 export class ApiError extends Error {
   readonly status: number;

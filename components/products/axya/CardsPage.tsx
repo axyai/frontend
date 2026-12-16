@@ -1,29 +1,29 @@
 "use client";
 
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
-import { type ShellVariant } from "@thry/ui/lib/workspace";
+import { type ShellVariant } from "@razzui/ui/lib/workspace";
 import { useCallback, useEffect, useState } from "react";
 import { Flashcards } from "@/components/AxyaIcons";
-import { Trash2 } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { MathText } from "@thry/ui/content/Math";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { Trash2 } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { MathText } from "@razzui/ui/content/Math";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
-import { SegmentedProgress } from "@thry/ui/feedback/Progress";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Kbd } from "@thry/ui/foundations/Kbd";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { SegmentedProgress } from "@razzui/ui/feedback/Progress";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Kbd } from "@razzui/ui/foundations/Kbd";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
 import { AxyaReadFailure, AxyaShell } from "@/components/products/axya/Shell";
 import { deleteCardRow, listCardRows, rateCardRow, reviewRound, type CardRating, type CardRow, type ReviewCardRow } from "@/lib/api/cards";
 import { errorMessage } from "@/lib/api/http";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { navigateAxya } from "@/lib/axya/SidebarState";
 import { refreshCardsDue } from "@/lib/axya/CardsDue";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The Cards page: a person's flashcards, kept from chats (a reply's `cards` artifact, Save to my cards), and their review. The review comes first: the cards due now, one at a time, the front until Show answer (or Space), then the back with four ratings, each saying when that rating brings the card back (Again, Hard, Good, Easy; or 1 to 4). FSRS-6 schedules each card to come back just before it would be forgotten (backend/src/cards). With nothing due it says when the next card is. Under it, every card, newest first, with when it is due and Delete. */
 

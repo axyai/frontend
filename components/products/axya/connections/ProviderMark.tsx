@@ -1,7 +1,7 @@
-import { FlaskConical } from "@thry/ui/icons";
+import { FlaskConical } from "@razzui/ui/icons";
 import { BrandMark } from "@/components/products/Shared";
 import type { ProviderId } from "@/lib/api/connections";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A provider's own mark in its own colors (app/globals.css's brand paints); the test source, which has no brand, is a flask. Decorative: the text beside it names the provider. */
 

@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ArrowDown, ArrowUp, CircleAlert, Globe, Layers, ListPlus, Pencil, Plus, RotateCw, Square, Telescope, Trash2, X } from "@thry/ui/icons";
+import { ArrowDown, ArrowUp, CircleAlert, Globe, Layers, ListPlus, Pencil, Plus, RotateCw, Square, Telescope, Trash2, X } from "@razzui/ui/icons";
 import {
   AttachButton,
   AttachmentDropOverlay,
@@ -21,41 +21,41 @@ import {
   type AttachmentLimits,
   type AttachmentsState,
   type ChatAttachment,
-} from "@thry/ui/chat/Attachments";
+} from "@razzui/ui/chat/Attachments";
 import {
   ApprovalRequest,
   type ApprovalDecision,
   type ApprovalKind,
-} from "@thry/ui/chat/ApprovalRequest";
+} from "@razzui/ui/chat/ApprovalRequest";
 import { useRouter } from "next/navigation";
-import { BranchPicker, BranchView } from "@thry/ui/chat/BranchPicker";
-import { Checkpoint } from "@thry/ui/chat/Checkpoint";
+import { BranchPicker, BranchView } from "@razzui/ui/chat/BranchPicker";
+import { Checkpoint } from "@razzui/ui/chat/Checkpoint";
 import {
   ClarifyingQuestions,
   clarifyingAnswerText,
   type ClarifyingAnswers,
   type ClarifyingQuestion,
-} from "@thry/ui/chat/ClarifyingQuestions";
-import { ContextMeter, type ContextPart } from "@thry/ui/chat/ContextMeter";
-import { ConversationMap, type ConversationMapTurn } from "@thry/ui/chat/ConversationMap";
-import type { FeedbackDraft, FeedbackReason } from "@thry/ui/chat/FeedbackPopover";
-import { DayMarker, SystemMarker } from "@thry/ui/chat/MessageMarker";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { toast } from "@thry/ui/feedback/Toast";
-import { dayKey } from "@thry/ui/data-display/Timeline";
+} from "@razzui/ui/chat/ClarifyingQuestions";
+import { ContextMeter, type ContextPart } from "@razzui/ui/chat/ContextMeter";
+import { ConversationMap, type ConversationMapTurn } from "@razzui/ui/chat/ConversationMap";
+import type { FeedbackDraft, FeedbackReason } from "@razzui/ui/chat/FeedbackPopover";
+import { DayMarker, SystemMarker } from "@razzui/ui/chat/MessageMarker";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { dayKey } from "@razzui/ui/data-display/Timeline";
 import {
   MessageRow,
   MessageScroller,
   MessageScrollerProvider,
   useMessageScroller,
   type MessageScrollerOpen,
-} from "@thry/ui/chat/MessageScroller";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { GhostAcceptBar, GhostMirror, typeIntoTextarea, useGhostCompletion, type GhostSuggest } from "@thry/ui/content/GhostCompletion";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
+} from "@razzui/ui/chat/MessageScroller";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { GhostAcceptBar, GhostMirror, typeIntoTextarea, useGhostCompletion, type GhostSuggest } from "@razzui/ui/content/GhostCompletion";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
 import {
   Message,
   MessageAction,
@@ -70,16 +70,16 @@ import {
   ToolCall,
   type ReplyFeedback,
   type ToolState,
-} from "@thry/ui/chat/Conversation";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+} from "@razzui/ui/chat/Conversation";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
 import {
   ReferencesDialog,
   type ReferenceSource,
-} from "@thry/ui/content/References";
-import { TypingIndicator } from "@thry/ui/people/Presence";
+} from "@razzui/ui/content/References";
+import { TypingIndicator } from "@razzui/ui/people/Presence";
 import { PersonLink, type Profile } from "@/components/people/ProfileHoverCard";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { ArtifactView } from "@/components/products/axya/Artifacts";
 import type { ArtifactData } from "@/lib/axya/Artifacts";
 import {
@@ -93,9 +93,9 @@ import { ContextChip, ContextChipList } from "@/components/products/axya/Context
 import { replyFences, replyMarks } from "@/components/products/axya/ReplyArtifacts";
 import { plainAnswer, withoutFusionBlock } from "@/lib/axya/fusion/FusionFormat";
 import { plainStored, withoutStoredBlocks } from "@/lib/axya/research/StoredBlocks";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { TextShimmer } from "@thry/ui/motion/TextShimmer";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { TextShimmer } from "@razzui/ui/motion/TextShimmer";
 import { applyThreadChange, type ThreadFeed } from "@/lib/axya/live/ThreadFeed";
 import {
   CommandChip,
@@ -139,7 +139,7 @@ import {
   type ContextItem,
 } from "@/lib/axya/ContextItems";
 import { newClientMessageId } from "@/lib/api/stream";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The composer, its input, its toolbar, and its mode switch, which the hero demo, the greeting, and the library's chat examples draw too. Built as TeXeR's assistant composer is: one recessed field (the control surface, its stroke taking the focus color with a halo) on the tray radius with 4px inside it, the text at the default size growing from one line, and one row of tools under it. */
 /* The composer is a tray-tier container: padded at the tray tier so the send button and the toolbar's controls sit concentric with its corner (the leaf radius plus the tray's gap). */

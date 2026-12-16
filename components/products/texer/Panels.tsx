@@ -1,17 +1,17 @@
 "use client";
 
 import { useId, useMemo, type ReactNode } from "react";
-import { AlertCircle, CheckCircle2, ChevronRight, List, RotateCcw, XCircle } from "@thry/ui/icons";
-import { cn } from "@thry/ui/lib/utils";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { Diagnostics, type Diagnostic } from "@thry/ui/content/Diagnostics";
-import { parseLatexLog } from "@thry/ui/content/LatexLogParser";
-import { LogViewer } from "@thry/ui/content/LogViewer";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+import { AlertCircle, CheckCircle2, ChevronRight, List, RotateCcw, XCircle } from "@razzui/ui/icons";
+import { cn } from "@razzui/ui/lib/utils";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { Diagnostics, type Diagnostic } from "@razzui/ui/content/Diagnostics";
+import { parseLatexLog } from "@razzui/ui/content/LatexLogParser";
+import { LogViewer } from "@razzui/ui/content/LogViewer";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
 import type { OutlineEntry } from "@/components/products/texer/LatexEditor";
 
 /* A log line's action, which the file tree and Axya's project page show too. */

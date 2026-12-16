@@ -1,12 +1,12 @@
 "use client";
 
-import { Quote } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { CodeSnippet } from "@thry/ui/content/CodeSnippet";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { plainMath } from "@thry/ui/content/Math";
-import { formatCitation, type ReferenceWork } from "@thry/ui/content/References";
-import { Popover } from "@thry/ui/overlays/Popover";
+import { Quote } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { CodeSnippet } from "@razzui/ui/content/CodeSnippet";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { plainMath } from "@razzui/ui/content/Math";
+import { formatCitation, type ReferenceWork } from "@razzui/ui/content/References";
+import { Popover } from "@razzui/ui/overlays/Popover";
 import type { PaperRow } from "@/lib/api/papers";
 
 /* Cite: the paper's BibTeX entry and a plain reference, both written from the fields the indexes returned (through the kit's one citation formatter), each with the copy button that says Copied only once the clipboard has the text. */

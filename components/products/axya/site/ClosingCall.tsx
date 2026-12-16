@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "@thry/ui/icons";
+import { ArrowRight } from "@razzui/ui/icons";
 import { ContextChipList } from "@/components/products/axya/ContextChip";
-import { ShaderLayer } from "@thry/ui/backgrounds/ShaderBackground";
+import { ShaderLayer } from "@razzui/ui/backgrounds/ShaderBackground";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { homeStage } from "@/components/products/axya/site/HomeParts";
 import { SiteAction, useReveal } from "@/components/site/Site";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import { axyaPages, axyaSiteSources } from "@/lib/axya/Site";
 import { entryHref } from "@/lib/navigation";

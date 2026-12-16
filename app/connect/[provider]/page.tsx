@@ -2,9 +2,10 @@
 
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { SpecialPage } from "@thry/ui/special/SpecialPage";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { AxyaGlyph } from "@/components/brand/AxyaLoader";
+import { SpecialPage } from "@razzui/ui/special/SpecialPage";
 import type { ProviderId } from "@/lib/api/connections";
 import { finishRoundTrip } from "@/lib/axya/connections/Connections";
 import { entryHref } from "@/lib/navigation";
@@ -39,7 +40,7 @@ function Connect() {
 
   const name = isProvider(provider) ? NAMES[provider] : null;
   return (
-    <SpecialPage product="axya" homeHref={entryHref("axya-home")} labelledBy="connect-title" className="h-svh overflow-y-auto">
+    <SpecialPage homeHref={entryHref("axya-home")} labelledBy="connect-title" className="h-svh overflow-y-auto">
       {!name || failure ? (
         <div className="flex w-full max-w-md flex-col items-center gap-4 text-center" role="alert">
           <h1 id="connect-title" className="text-[22px] font-semibold tracking-[-0.02em] text-balance">
@@ -58,7 +59,7 @@ function Connect() {
         </div>
       ) : (
         <div className="flex flex-col items-center gap-4 text-center" role="status">
-          <Loader kind="axya" size="lg" label={`Connecting ${name}`} />
+          <Loader glyph={<AxyaGlyph />} size="lg" label={`Connecting ${name}`} />
           <h1 id="connect-title" className="text-[22px] font-semibold tracking-[-0.02em]">
             Connecting {name}
           </h1>

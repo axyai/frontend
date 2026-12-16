@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The head of every inner page of Axya's site: the title in two tones (what the page is, then its quieter second half, on its own line when `stack` is set), one lede, a quiet line under it (a date), the page's actions, and an `aside` that stands across from the title on a wide page and under it on a narrow one (the billing switch on pricing, the release on the changelog). Everything starts at the column's left edge, so the header lines up with the content under it, and a hairline closes it when `rule` is set. */
 export function PageHeader({ title, muted, stack = false, lede, actions, aside, meta, rule = false, className }: { title: ReactNode; muted?: ReactNode; stack?: boolean; lede?: ReactNode; actions?: ReactNode; aside?: ReactNode; meta?: ReactNode; rule?: boolean; className?: string }) {

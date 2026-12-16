@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Alert } from "@thry/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Alert } from "@razzui/ui/feedback/Alert";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Field } from "@thry/ui/inputs/Field";
-import { RadioGroup } from "@thry/ui/inputs/RadioGroup";
-import { TagInput } from "@thry/ui/inputs/TagInput";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Field } from "@razzui/ui/inputs/Field";
+import { RadioGroup } from "@razzui/ui/inputs/RadioGroup";
+import { TagInput } from "@razzui/ui/inputs/TagInput";
 import { adminApi, type AccessMode, type AdminAccess as Access } from "@/lib/api/admin";
 import { AdminPage, AdminSection, reasonOf, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";

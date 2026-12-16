@@ -3,22 +3,22 @@
 import Cookies from "js-cookie";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Activity, ArrowUpRight, CreditCard, LayoutDashboard, Lock, Mail, ScrollText, ShieldCheck, Sparkles, UserPlus, Users, Workflow } from "@thry/ui/icons";
+import { Activity, ArrowUpRight, CreditCard, LayoutDashboard, Lock, Mail, ScrollText, ShieldCheck, Sparkles, UserPlus, Users, Workflow } from "@razzui/ui/icons";
 import { ProfileMenu } from "@/components/account/ProfileMenu";
 import { TwoFactorCodeDialog } from "@/components/account/TwoFactorDialog";
-import { Button } from "@thry/ui/buttons/Button";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { Toaster, toast } from "@thry/ui/feedback/Toast";
-import { HeaderNavList } from "@thry/ui/navigation/HeaderNav";
-import { RailNav, SidebarNav, type SidebarNavItem } from "@thry/ui/navigation/SidebarNav";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { ProductLogo, ProductMark } from "@thry/ui/brand/ProductLogo";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { Toaster, toast } from "@razzui/ui/feedback/Toast";
+import { HeaderNavList } from "@razzui/ui/navigation/HeaderNav";
+import { RailNav, SidebarNav, type SidebarNavItem } from "@razzui/ui/navigation/SidebarNav";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { Logo, LogoMark } from "@razzui/ui/brand/Logo";
 import { AxyaNotFound } from "@/components/products/axya/site/SitePages";
-import { useLanguageMenuItem } from "@thry/ui/theme/Language";
+import { useLanguageMenuItem } from "@razzui/ui/theme/Language";
 import { useThemeMenuItem } from "@/components/theme/ThemeModeSwitch";
-import { PageShell } from "@thry/ui/workspace/PageShell";
-import { ErrorPage } from "@thry/ui/special/ErrorPage";
+import { PageShell } from "@razzui/ui/workspace/PageShell";
+import { ErrorPage } from "@razzui/ui/special/ErrorPage";
 import { adminApi, stepUpNeeded, type AdminMe } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/http";
 import { entryHref } from "@/lib/navigation";
@@ -81,7 +81,7 @@ export function AdminFrame({ base, children }: { base: string; children: ReactNo
   if (gate.state === "checking") return <div className="h-dvh bg-background" aria-busy="true" />;
   if (gate.state === "denied") return <AxyaNotFound />;
   if (gate.state === "unreachable")
-    return <ErrorPage status={503} product="axya" title="The server did not answer" description="Axya's API could not be reached. Check your connection, then try again." className="h-dvh overflow-y-auto" onRetry={retry} />;
+    return <ErrorPage status={503} title="The server did not answer" description="Axya's API could not be reached. Check your connection, then try again." className="h-dvh overflow-y-auto" onRetry={retry} />;
   return (
     <AdminShell base={base} me={gate.me} onMe={(me) => setGate({ state: "ready", me })}>
       {children}
@@ -212,8 +212,8 @@ function AdminShell({ base, me, onMe, children }: { base: string; me: AdminMe; o
     <AdminContext.Provider value={context}>
       <div className="h-dvh min-h-0 w-full min-w-0 overflow-hidden bg-background" data-admin-shell="">
         <PageShell
-          logo={<ProductLogo product="axya" />}
-          logoMark={<ProductMark product="axya" />}
+          logo={<Logo />}
+          logoMark={<LogoMark />}
           headerLayout="leading"
           leftToggle="pane"
           defaultLayout={{ leftWidth: 248, rightOpen: false }}

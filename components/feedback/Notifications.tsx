@@ -9,25 +9,25 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { Bell, Check, CheckCheck, CircleAlert, CircleDot, Settings, X } from "@thry/ui/icons";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText } from "@thry/ui/content/Math";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
-import { Drawer } from "@thry/ui/overlays/Drawer";
+import { Bell, Check, CheckCheck, CircleAlert, CircleDot, Settings, X } from "@razzui/ui/icons";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText } from "@razzui/ui/content/Math";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
+import { Drawer } from "@razzui/ui/overlays/Drawer";
 import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
-import type { MenuSection } from "@thry/ui/overlays/Menu";
+import type { MenuSection } from "@razzui/ui/overlays/Menu";
 import { PersonFace } from "@/components/people/ProfileHoverCard";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { TabStrip, type TabItem } from "@thry/ui/navigation/Tabs";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { useStageHost } from "@thry/ui/workspace/Stage";
-import { regionBounds } from "@thry/ui/lib/region";
-import { cn } from "@thry/ui/lib/utils";
-import { fillKitCopy, useKitCopy, useKitLocale } from "@thry/ui/theme/Language";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { TabStrip, type TabItem } from "@razzui/ui/navigation/Tabs";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { useStageHost } from "@razzui/ui/workspace/Stage";
+import { regionBounds } from "@razzui/ui/lib/region";
+import { cn } from "@razzui/ui/lib/utils";
+import { fillKitCopy, useKitCopy, useKitLocale } from "@razzui/ui/theme/Language";
 
 /* Notifications: a list grouped by day and a header bell that opens it. The host owns the items and every change to them; the list only reports intent (open, read, read all, dismiss). A host that reads its rows a page at a time (the product shells' database feeds in lib/notifications.ts) passes the account's `unreadCount` for the counts and `hasMore` with `onLoadMore`, and the list ends with a quiet Show older. A row is one target that opens the item and marks it read; unread rows carry an accent dot and a heavier title, never a tinted ground, and a title or excerpt that holds mathematics is typeset. A feed that could not be read (`failure`) says so in the server's words with Retry in place of the rows, and an empty feed can say what will arrive there (`emptyDescription`). Row actions appear on hover or focus and, for touch and right-click, in the row's context menu. The bell opens the list in a native auto popover anchored to it, or in the bottom Drawer when the page it sits in (its page shell, or the preview viewport standing in for a window) is narrower than 640px. */
 

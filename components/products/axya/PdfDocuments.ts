@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { ApiError } from "@/lib/api/http";
 import { fetchArxivPdf, fetchDoiPdf, getPdfTextState, listChatPdfRows, recordPdfRow, retryPdfText, type PdfRow, type PdfTextStatus } from "@/lib/api/pdfs";
 import type { PaperAddress } from "@/components/products/axya/PdfAddress";
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_LABEL, presignUpload, putToBucket } from "@/lib/api/storage";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { planLimitOf } from "@/lib/api/usage";
 import { openPlans, planUsageNow, refreshPlanUsage, sizeLabel, uploadAllowance } from "@/lib/axya/PlanUsage";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";

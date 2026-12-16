@@ -1,16 +1,16 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useState, type ReactNode } from "react";
-import { Check, CircleAlert, Minus } from "@thry/ui/icons";
-import { DescriptionList } from "@thry/ui/data-display/DescriptionList";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { Check, CircleAlert, Minus } from "@razzui/ui/icons";
+import { DescriptionList } from "@razzui/ui/data-display/DescriptionList";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
 import { adminApi, type AlertsStatus, type ConfigCheck } from "@/lib/api/admin";
 import { configuredCookieDomain } from "@/lib/session-cookies";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { ServiceHealth } from "@/components/products/axya/admin/AdminHealth";
 import { AdminPage, AdminSection, formatBytes, formatDuration, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 

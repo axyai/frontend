@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { fileNameField } from "@/components/lists/ResourceList";
 
 /* The inline name field for Axya's rows and titles (the rail's projects and recent chats, the Chats list, the Project page's title and knowledge files), on the kit's `.file-name-field`. It behaves as ResourceList's private rename field does: focus and select on mount; Enter keeps the name, Escape keeps the old one, leaving the field keeps what was typed; a blur in the first 300ms is ignored and focus put back, because a menu that opened the rename returns focus to its trigger as it closes; it reports once. `onDone` gets the trimmed name, or null when nothing should change (Escape, or an emptied field). */

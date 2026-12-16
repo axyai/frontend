@@ -11,7 +11,7 @@ import {
   SettingsPanel,
   SliderSetting,
 } from "@/components/products/eigennote/toolbar/SettingControls";
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import { setStrokeColor, setToolField, useToolSettings } from "@/lib/eigennote/ToolSettings";
 
 /* The pen's popover and quick row, ported from Eigennote's ToolSettingsPanel and QuickSettingsRow. The pen draws in the shared stroke color. */

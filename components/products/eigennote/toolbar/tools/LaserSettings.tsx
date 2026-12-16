@@ -1,6 +1,6 @@
 "use client";
 
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import {
   ColorSetting,
   ColorSettings,

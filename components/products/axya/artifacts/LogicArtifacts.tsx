@@ -1,15 +1,15 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
-import { CheckCircle2, CircleDashed, XCircle } from "@thry/ui/icons";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { TruthTable } from "@thry/ui/data-display/TruthTable";
+import { CheckCircle2, CircleDashed, XCircle } from "@razzui/ui/icons";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { TruthTable } from "@razzui/ui/data-display/TruthTable";
 import { ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { parseFitch, type FitchLine } from "@/lib/logic/Fitch";
 import { parseProofTree, type ProofTree, type TreeNode } from "@/lib/logic/ProofTree";
-import { assignments, evaluate, formulaTex, parseFormula, variablesOf, type Formula } from "@thry/ui/lib/logic/Propositional";
+import { assignments, evaluate, formulaTex, parseFormula, variablesOf, type Formula } from "@razzui/ui/lib/logic/Propositional";
 import type { StepCheck } from "@/lib/logic/Rules";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The logic artifacts: a truth table computed from a formula (and, for two formulas, whether they are equivalent), a proof tree in natural deduction or the sequent calculus, and a Fitch-style proof. The trees and the Fitch proof carry Axya's own check of each step: a step that is an instance of its rule reads as usual, one that is not is drawn in the failure hue with the reason under the proof, and one whose rule is outside the propositional rules is marked as not checked. */
 

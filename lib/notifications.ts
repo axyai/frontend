@@ -2,7 +2,7 @@
 
 import { createElement, useSyncExternalStore, type ReactNode } from "react";
 import type { NotificationItem } from "@/components/feedback/Notifications";
-import { AtSign, Bell, BookOpenCheck, ChartColumn, FileText, Library, ShieldCheck, Sparkles, Trash2, UserPlus } from "@thry/ui/icons";
+import { AtSign, Bell, BookOpenCheck, ChartColumn, FileText, Library, ShieldCheck, Sparkles, Trash2, UserPlus } from "@razzui/ui/icons";
 import { Flashcards, MessageSquareText } from "@/components/AxyaIcons";
 import { errorMessage } from "@/lib/api/http";
 import {

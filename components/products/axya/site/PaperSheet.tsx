@@ -1,9 +1,9 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { MathText } from "@thry/ui/content/Math";
-import { paperMock } from "@thry/ui/chat/RetrievalChunks";
-import { cn } from "@thry/ui/lib/utils";
+import { MathText } from "@razzui/ui/content/Math";
+import { paperMock } from "@razzui/ui/chat/RetrievalChunks";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A page of a paper as Axya's reader shows it, white in every theme: the title, the authors and where it appeared, the paragraph whose passage is marked in a highlight color, and the rest of the page as quiet lines (what the page goes on to say is not quoted). `color` picks the highlight; a new `pulse` flashes the mark, as the reader does when a citation opens it (a still outline under Reduced and Off). `aside` floats over the page beside the mark, for a comment. */
 

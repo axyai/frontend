@@ -2,29 +2,29 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Check } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { BillingOverview, type BillingMeter, type BillingStatus, type BillingSubscription, type Invoice, type InvoiceStatus, type PaymentCard } from "@thry/ui/account/Billing";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { ArrowLeft, Check } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { BillingOverview, type BillingMeter, type BillingStatus, type BillingSubscription, type Invoice, type InvoiceStatus, type PaymentCard } from "@razzui/ui/account/Billing";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { SettingGroup, SettingGroupHeading, SettingRow, settingGroup, settingRow } from "@thry/ui/account/Settings";
+import { SettingGroup, SettingGroupHeading, SettingRow, settingGroup, settingRow } from "@razzui/ui/account/Settings";
 import { SectionSkeleton } from "@/components/products/ProductSettings";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { PricingPlans, formatMoney, type BillingPeriod } from "@thry/ui/account/PricingPlans";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { toast } from "@thry/ui/feedback/Toast";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { PricingPlans, formatMoney, type BillingPeriod } from "@razzui/ui/account/PricingPlans";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { billingStatus, cancelSubscription, listInvoices, listPlans, openPortal, readBilling, resumeSubscription, startCheckout, type BillingRow, type InvoiceRow, type PurchasablePlan } from "@/lib/api/billing";
 import { errorMessage } from "@/lib/api/http";
 import { confirmStudentVerification, readStudent, startStudentVerification, type StudentState } from "@/lib/api/students";
 import { axyaPricing } from "@/lib/axya/Plans";
-import type { ProductPricing } from "@thry/ui/lib/pricing";
+import type { ProductPricing } from "@razzui/ui/lib/pricing";
 import { entryHref, entryUrl } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Axya's billing on the backend's /billing routes: the plan and its state from GET /billing/me, invoices from GET /billing/invoices, the card Stripe keeps on file, and the design's four plans (lib/axya/Plans.ts) for Upgrade. A plan changes only through Stripe: choosing one starts a Stripe checkout (POST /billing/checkout) and the card is managed in Stripe's portal (POST /billing/portal), each only when the backend has what it needs (a configured price for the plan, a Stripe customer for the portal); until then the buttons say billing is not open yet and nothing is sent. */
 

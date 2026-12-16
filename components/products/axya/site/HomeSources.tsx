@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Source, chatBubble } from "@thry/ui/chat/Conversation";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
-import { TransitionPanel } from "@thry/ui/motion/TransitionPanel";
-import { plainMath } from "@thry/ui/content/Math";
+import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Source, chatBubble } from "@razzui/ui/chat/Conversation";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
+import { TransitionPanel } from "@razzui/ui/motion/TransitionPanel";
+import { plainMath } from "@razzui/ui/content/Math";
 import { CitedReply } from "@/components/products/axya/CitedReply";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";

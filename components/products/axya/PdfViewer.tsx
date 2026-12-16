@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
-import { paperMock, pdfPage } from "@thry/ui/chat/RetrievalChunks";
+import { paperMock, pdfPage } from "@razzui/ui/chat/RetrievalChunks";
 import { SheetLines, SheetPlaceholder } from "@/components/products/axya/PdfSheet";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The reader's pages, drawn by pdf.js through react-pdf in the browser only (PdfPanel loads this file with ssr off): each page is a white sheet at the reader's zoom with pdf.js's text layer over its canvas, so text can be selected, and the host's overlay (highlights, the cited passage's mark) on top in page percentages. A long paper stays smooth because only the pages near the viewport are drawn: every page keeps its place as a sized sheet, and an IntersectionObserver on the scroller draws the ones within a screen of view and lets the rest go. The worker is the copy in public/, matching pdfjs-dist. */
 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";

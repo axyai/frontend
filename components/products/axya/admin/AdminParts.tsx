@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight } from "@thry/ui/icons";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { ArrowUpRight } from "@razzui/ui/icons";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { ApiError } from "@/lib/api/http";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 
 /* The pieces every page of the operators' panel shares: reading one route with every state (loading after a short delay, refreshing over the old answer, error with Retry), the page's frame and heading, a section with its source, and the number formats. */

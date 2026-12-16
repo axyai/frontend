@@ -1,7 +1,7 @@
 "use client";
 
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Underline } from "@thry/ui/icons";
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Underline } from "@razzui/ui/icons";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import {
   ColorSetting,
   ColorSettings,

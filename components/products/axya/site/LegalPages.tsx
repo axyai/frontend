@@ -1,6 +1,6 @@
 "use client";
 
-import type { SiteLegalSection } from "@thry/ui/site/SiteLegal";
+import type { SiteLegalSection } from "@razzui/ui/site/SiteLegal";
 import { PageHeader } from "@/components/products/axya/site/PageHeader";
 import { siteConfig } from "@/config/site";
 

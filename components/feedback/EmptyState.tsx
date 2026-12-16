@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* What a few places still draw by hand for a small "nothing here" line (a project's empty chats, an admin list): a plain muted block, no border. Full empty states are EmptyState. */
 export const emptyState = "empty-state";

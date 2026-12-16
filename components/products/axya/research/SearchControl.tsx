@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, Globe, SearchX, Telescope } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { BookOpen, Globe, SearchX, Telescope } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { researchOptions, type ResearchOptions } from "@/lib/axya/research/ResearchApi";
 import { chooseSearch, useSearchChoice, type SearchChoice } from "@/lib/axya/research/SearchChoice";
 

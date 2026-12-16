@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Download, FilePlus, Minus, Plus, Scan } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { ExportDialog, type ExportRenderer } from "@thry/ui/overlays/ExportDialog";
-import { Select } from "@thry/ui/pickers/Select";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { Download, FilePlus, Minus, Plus, Scan } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ExportDialog, type ExportRenderer } from "@razzui/ui/overlays/ExportDialog";
+import { Select } from "@razzui/ui/pickers/Select";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { Board, type BoardPageDefinition } from "@/components/products/eigennote/Board";
 import { PanelFoot, PanelSave, SaveNotices, ToolGap, ToolRow, ViewOnlyRow } from "@/components/products/axya/panels/PanelParts";
 import { setPanelSelection } from "@/components/products/axya/panels/PanelSelection";
@@ -19,7 +19,7 @@ import { boardObjects, getSelection, loadBoard, subscribeBoard } from "@/lib/eig
 import { pageBackgrounds, pageDimensions, withPageBackground, type NotePageSettings, type PageBackground } from "@/lib/eigennote/PageSizes";
 import { editPanel, type PanelDocument } from "@/lib/axya/panels/PanelStore";
 import type { BoardPageContent, WhiteboardContent } from "@/lib/axya/panels/PanelContent";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* A whiteboard on the desk: the canvas from the note app (pen, marker, shapes and connectors, text, LaTeX, calculations, tables, pictures, the ruler, the eraser, selection with move, turn, flip, group, and lock), its own undo and redo per page, zoom (with fit to the pane), more pages, the paper's pattern, and export of the page as PNG or SVG, with its text, LaTeX, pictures, and paper (BoardExport.ts). The canvas keeps its objects in its own store (lib/eigennote/canvas/board.ts) under this panel's document; every change there is written back as the panel's content and saved. Objects get fresh ids when a board is opened, so new ones never collide with saved ones. A picture is uploaded to the chat's storage and saved as `storage:<key>`; the panel signs a short-lived address to show it, and a picture still uploading is left out of the save until it arrives. */
 

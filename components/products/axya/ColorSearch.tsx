@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { Highlighter, MessageSquare } from "@thry/ui/icons";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ColorDot, swatchProps } from "@thry/ui/pickers/ColorSelect";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Shortcut } from "@thry/ui/foundations/Shortcut";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { Highlighter, MessageSquare } from "@razzui/ui/icons";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ColorDot, swatchProps } from "@razzui/ui/pickers/ColorSelect";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Shortcut } from "@razzui/ui/foundations/Shortcut";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { highlightColors, type PdfHighlight } from "@/lib/axya/PdfAnnotations";
 
 /* Ported from Axya's panels/ColorSearchModal: every highlight and comment on the open document in reading order (page, then height on the page), filtered by color, each row a color rule, its page, whether it is a comment, and its text. Picking a row closes the dialog and takes the document there. Arrow keys walk the rows (and step down from the filter into them), Enter opens one. The product's color pills with count bubbles are a TabStrip here, one tab per color in use with its count; colors with nothing in them are left out rather than shown disabled. Custom colors appear under All. */

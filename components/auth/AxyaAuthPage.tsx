@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft } from "@thry/ui/icons";
+import { ArrowLeft } from "@razzui/ui/icons";
 import { AuthFlow, authBack, type AuthStep } from "@/components/auth/AuthFlow";
 import { SignUpSteps } from "@/components/auth/SignUpSteps";
-import { ShaderLayer } from "@thry/ui/backgrounds/ShaderBackground";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
+import { ShaderLayer } from "@razzui/ui/backgrounds/ShaderBackground";
+import { LogoMark } from "@razzui/ui/brand/Logo";
 import { refreshAccount } from "@/lib/account/useAccount";
 import { AFTER_SIGN_IN, safeNext } from "@/lib/account/redirect";
 import type { AuthMode } from "@/lib/account/SignIn";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A shader look's five colors from one hue, set on the layer itself (each look sets its own there, from the ink, which is gray in this palette): the ground stays the page's, the three tones and the highlight are the hue at rising strengths. */
 const tinted = {
@@ -24,7 +24,7 @@ const clearMiddle = "bg-[radial-gradient(ellipse_78%_78%_at_50%_50%,var(--backgr
 function HomeMark({ large = false }: { large?: boolean }) {
   return (
     <Link href={entryHref("axya-home")} aria-label="Axya home" className="inline-flex rounded-(--radius)">
-      <ProductMark product="axya" className={large ? "size-10" : "size-7"} />
+      <LogoMark className={large ? "size-10" : "size-7"} />
     </Link>
   );
 }
@@ -67,7 +67,6 @@ export function AxyaAuthPage({ mode, next: requested, email = "" }: { mode: Auth
   };
   const flow = (
     <AuthFlow
-      product="axya"
       mode={mode}
       initialEmail={email.trim()}
       initialStep={initialStep}

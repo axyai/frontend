@@ -1,14 +1,14 @@
 "use client";
 
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { MathField } from "@thry/ui/inputs/MathField";
-import type { MathInputHandle } from "@thry/ui/inputs/MathInputHandle";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { PaneFooter } from "@thry/ui/workspace/Pane";
+import { Button } from "@razzui/ui/buttons/Button";
+import { MathField } from "@razzui/ui/inputs/MathField";
+import type { MathInputHandle } from "@razzui/ui/inputs/MathInputHandle";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { PaneFooter } from "@razzui/ui/workspace/Pane";
 import { latexHtml, renderLatex, type LatexObject, type LatexStyle } from "@/lib/eigennote/canvas/latex";
 import { objectTransform } from "@/lib/eigennote/canvas/objects";
-import { formatShortcut, usePlatform } from "@thry/ui/lib/keys";
+import { formatShortcut, usePlatform } from "@razzui/ui/lib/keys";
 
 /* A board formula and the box it is measured in, which a calculation and the calculator dialog draw too. */
 export const boardLatex = "inline-block w-[max-content] leading-[1.2] whitespace-nowrap text-[var(--board-ink,black)] select-none data-error:text-[var(--board-danger,var(--danger))] [&_.katex]:text-[1em]! [&_.katex-display]:m-0!";

@@ -1,12 +1,12 @@
 "use client";
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type KeyboardEvent } from "react";
-import { Copy, MessageSquarePlus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Math as Formula, splitMath } from "@thry/ui/content/Math";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { Copy, MessageSquarePlus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Math as Formula, splitMath } from "@razzui/ui/content/Math";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import type { TranscriptPassage } from "@/lib/api/recordings";
 import { clock, quoteOf } from "@/lib/axya/media/Transcript";
 

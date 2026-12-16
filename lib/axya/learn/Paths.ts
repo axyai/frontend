@@ -1,9 +1,9 @@
 "use client";
 
 /* Planning a learning path from the /path command (components/products/axya/SlashCommands.tsx): the backend plans it on the person's model (up to a minute), makes it a project of learning chats, and the project opens. A toast says it is being planned, then what happened. */
-import { toast, updateToast } from "@thry/ui/feedback/Toast";
+import { toast, updateToast } from "@razzui/ui/feedback/Toast";
 import { planPath } from "@/lib/api/learn";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { navigateAxya, refreshAxyaLists, selectAxyaProject } from "@/lib/axya/SidebarState";
 
 export function planLearningPath(goal: string) {

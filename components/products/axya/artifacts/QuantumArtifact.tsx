@@ -1,8 +1,8 @@
 "use client";
 
 import { Fragment, useMemo, type CSSProperties } from "react";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { Alert } from "@thry/ui/feedback/Alert";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { Alert } from "@razzui/ui/feedback/Alert";
 import { ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { amplitudes, complexTex, layoutQuantum, parseQuantum, quantumLimits, simulate, stateTex, type PlacedOperation } from "@/lib/axya/artifacts/Quantum";
 

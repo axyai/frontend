@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode, type SubmitEvent } from "react";
-import { ArrowLeft, KeyRound, Mail, RotateCw, ShieldCheck } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { InputGroup } from "@thry/ui/inputs/InputGroup";
-import { OtpInput } from "@thry/ui/auth/OtpInput";
-import { type Product } from "@thry/ui/brand/ProductLogo";
+import { ArrowLeft, KeyRound, Mail, RotateCw, ShieldCheck } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { InputGroup } from "@razzui/ui/inputs/InputGroup";
+import { OtpInput } from "@razzui/ui/auth/OtpInput";
+import { useBrand } from "@razzui/ui/brand/Logo";
 import { AuthRefusal, axyaAuth, type AuthDetails, type AuthHandlers, type AuthMode } from "@/lib/account/SignIn";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The sign-in flow's headline, lead line, and back link. */
 export const authHeadline = "auth-headline text-[28px] font-semibold tracking-[-0.02em] leading-[1.15] text-balance";
@@ -25,7 +25,6 @@ export type AuthStep = "start" | "details" | "verify" | "two-factor" | "done";
 export type { AuthDetails, AuthMode };
 
 export type AuthFlowProps = Partial<AuthHandlers> & {
-  product?: Product;
   mode?: AuthMode;
   /* Which step to open on: sign-up opens at details when the address is already known. */
   initialStep?: AuthStep;
@@ -49,7 +48,6 @@ export type AuthFlowProps = Partial<AuthHandlers> & {
   className?: string;
 };
 
-const productName: Record<Product, string> = { thry: "Thry", axya: "Axya", texer: "TeXeR", eigennote: "Eigennote" };
 const RESEND_SECONDS = 20;
 /* Codes stop working ten minutes after they are sent (the backend's OTP lifetime). */
 const CODE_LIFETIME_MS = 10 * 60 * 1000;
@@ -64,7 +62,6 @@ type UsernameCheck = "idle" | "checking" | "free" | "taken" | "unknown";
 type Problem = { message: string; suggest?: AuthMode; retry?: () => void } | null;
 
 export function AuthFlow({
-  product = "axya",
   mode = "sign-in",
   initialStep = "start",
   initialEmail = "",
@@ -330,7 +327,7 @@ export function AuthFlow({
     }
   }
 
-  const name = productName[product];
+  const { name } = useBrand();
   const firstName = fullName.trim().split(/\s+/)[0] ?? "";
   const copy: Record<AuthStep, { title: string; lead: ReactNode }> = {
     start:

@@ -1,9 +1,9 @@
 import { createElement, forwardRef } from "react";
 import { BellOffIcon, BookOpenTextIcon, BookmarkCheck01Icon, Cards01Icon, GitMergeIcon, MessageSquareTextIcon, ScaleIcon } from "@hugeicons/core-free-icons";
-import type { IconComponent, IconProps } from "@thry/ui/icons";
-import { cn } from "@thry/ui/lib/utils";
+import type { IconComponent, IconProps } from "@razzui/ui/icons";
+import { cn } from "@razzui/ui/lib/utils";
 
-/* The glyphs Axya draws that @thry/ui/icons does not name: muted notifications, the docs, a saved paper, flashcards, fusion, a highlighted passage's note, and the judge's scale. They are the same Hugeicons Stroke Rounded drawings (MIT) and are built exactly as the kit builds its own icons (an `<svg>` whose strokes take `currentColor`, `size` 24 and `strokeWidth` 1.5 by default, decorative unless named), so they sit in a row of kit icons without a seam. */
+/* The glyphs Axya draws that @razzui/ui/icons does not name: muted notifications, the docs, a saved paper, flashcards, fusion, a highlighted passage's note, and the judge's scale. They are the same Hugeicons Stroke Rounded drawings (MIT) and are built exactly as the kit builds its own icons (an `<svg>` whose strokes take `currentColor`, `size` 24 and `strokeWidth` 1.5 by default, decorative unless named), so they sit in a row of kit icons without a seam. */
 
 type IconNode = readonly (readonly [string, { readonly [key: string]: string | number }])[];
 

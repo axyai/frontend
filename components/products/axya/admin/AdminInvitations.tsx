@@ -1,12 +1,12 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useMemo, useState } from "react";
-import { Inbox } from "@thry/ui/icons";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { Clamp } from "@thry/ui/foundations/Clamp";
+import { Inbox } from "@razzui/ui/icons";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
 import { adminApi, type AdminInvitation } from "@/lib/api/admin";
 import { AdminPage, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 

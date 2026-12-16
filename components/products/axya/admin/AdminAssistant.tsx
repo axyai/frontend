@@ -1,17 +1,17 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useMemo, useState } from "react";
-import { Sparkles } from "@thry/ui/icons";
-import { BarChart } from "@thry/ui/charts/BarChart";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { DescriptionList } from "@thry/ui/data-display/DescriptionList";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { Sparkles } from "@razzui/ui/icons";
+import { BarChart } from "@razzui/ui/charts/BarChart";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { DescriptionList } from "@razzui/ui/data-display/DescriptionList";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { StatusDot } from "@thry/ui/feedback/StatusDot";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Switch } from "@thry/ui/inputs/Switch";
+import { StatusDot } from "@razzui/ui/feedback/StatusDot";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Switch } from "@razzui/ui/inputs/Switch";
 import { adminApi, type AdminAssistant as Assistant } from "@/lib/api/admin";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 import { AdminPage, AdminSection, FigureGrid, formatCompact, formatCount, reasonOf, useAdminRead } from "@/components/products/axya/admin/AdminParts";

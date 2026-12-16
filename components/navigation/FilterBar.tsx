@@ -1,16 +1,16 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { ArrowUpDown, ChevronDown, X } from "@thry/ui/icons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Button } from "@thry/ui/buttons/Button";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
-import { Drawer } from "@thry/ui/overlays/Drawer";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { SearchField } from "@thry/ui/navigation/SearchResults";
-import { Select, selectChevron } from "@thry/ui/pickers/Select";
-import { cn } from "@thry/ui/lib/utils";
+import { ArrowUpDown, ChevronDown, X } from "@razzui/ui/icons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
+import { Drawer } from "@razzui/ui/overlays/Drawer";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { SearchField } from "@razzui/ui/navigation/SearchResults";
+import { Select, selectChevron } from "@razzui/ui/pickers/Select";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The one filter bar for every catalog and list (courses, problems, posts, books): a search, the filters, a sort, and the host's own trailing controls (a grid or list switch), laid out from its own width, never the window's.
 

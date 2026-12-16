@@ -1,21 +1,21 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useEffect, useState } from "react";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { CodeDiff } from "@thry/ui/content/CodeDiff";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { CodeDiff } from "@razzui/ui/content/CodeDiff";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { ToolRow } from "@/components/products/axya/panels/PanelParts";
 import { diffPanelVersions, listPanelVersions, type PanelDiffRow, type PanelVersionRow } from "@/lib/api/panels";
 import { flushPanel, restorePanel, type PanelDocument } from "@/lib/axya/panels/PanelStore";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { cn } from "@thry/ui/lib/utils";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A panel's history: its versions, newest first, each with who saved it and when, how it came to be (made, saved, restored from an older one), and whether it is still being worked on. Choosing a version shows a readable diff of its text (a note as Markdown, a graph as its lines, code as itself, a whiteboard as what is on each page) against the current version or the one before it, through the kit's CodeDiff. Restore brings it back as a new version; nothing is ever deleted. "Save a version" seals what is there now as a version of its own. */
 

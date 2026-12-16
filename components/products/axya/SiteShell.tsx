@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Toaster } from "@thry/ui/feedback/Toast";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Toaster } from "@razzui/ui/feedback/Toast";
 import { FrameHeader, axyaSiteMenus } from "@/components/products/axya/site/FrameHeader";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
 
 export { axyaSiteMenus };
 

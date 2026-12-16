@@ -1,5 +1,5 @@
 import { apiFetch as request, ApiError } from "@/lib/api/http";
-import { unreachable } from "@thry/ui/lib/failure";
+import { unreachable } from "@razzui/ui/lib/failure";
 
 /* The backend's uploads (backend/src/modules/storage): the server issues a signed address for one file, the browser PUTs the file straight to the bucket, then records what it uploaded (for a PDF, lib/api/pdfs.ts's recordPdfRow). The server refuses a file over its limit before any address is issued. */
 

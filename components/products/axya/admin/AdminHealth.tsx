@@ -1,14 +1,14 @@
 "use client";
 
-import { RotateCw } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
+import { RotateCw } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { StatusDot, type StatusTone } from "@thry/ui/feedback/StatusDot";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { StatusDot, type StatusTone } from "@razzui/ui/feedback/StatusDot";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { adminApi, type ServiceState } from "@/lib/api/admin";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { AdminSection, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 
 const STATE: Record<ServiceState, { tone: StatusTone; label: string }> = {

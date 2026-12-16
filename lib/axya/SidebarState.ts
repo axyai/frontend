@@ -2,13 +2,13 @@
 
 import { demoProjects, demoRecent } from "@/data/axya-demo";
 import { createContext, createElement, useContext, useEffect, useLayoutEffect, useSyncExternalStore, type ReactNode } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import type { ChatSummaryDto, ProjectSummaryDto } from "@/lib/dto/axya";
 import { createChat, createProject, listChats, listProjects, updateChat, updateProject } from "@/lib/axya/AxyaApi";
 import { starRow, trashChatRow, trashProjectRow, unstarRow } from "@/lib/api/trash";
 import { movedManyToTrashToast, movedToTrashToast, onAxyaRestored } from "@/lib/axya/Trash";
 import { axyaMe, onAxyaMe } from "@/lib/axya/Me";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { openEntry } from "@/lib/navigation";
 
 /* The Axya account's chats and projects, which every Axya page and the shell's rail share. Two stores behind one interface. Inside the signed-in app (AxyaLiveProvider, mounted by app/(user)/layout.tsx) it is the live store: on first use it reads every project and every chat from the backend (the routes do not page), and every write shows at once, is sent, and on refusal is put back with a failure toast carrying the server's own sentence and a re-read. Anywhere else (the website's hero, which mounts the chat page as a still demo) it is the sample store: a few labelled sample rows, never sent anywhere. Deleting a chat or a project (its owner only) moves it to the trash, with an Undo in the toast; the trash page (TrashPage.tsx) has its own store (lib/axya/Trash.ts), so `trash` stays empty in the live store. Stars are the reader's own and kept on the server. Times are ISO strings, rendered through RelativeTime. */

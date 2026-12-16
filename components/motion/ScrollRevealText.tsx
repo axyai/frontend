@@ -1,9 +1,9 @@
 "use client";
 
 import { useLayoutEffect, useRef, type CSSProperties, type ElementType } from "react";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { scrollParent, tokenize } from "@thry/ui/motion/textMotion";
-import { cn } from "@thry/ui/lib/utils";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { scrollParent, tokenize } from "@razzui/ui/motion/textMotion";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A passage whose words light up one after another as it is scrolled through, from dim and soft to full: the reading position made visible, for a statement on a long page. Behavior after React Bits' ScrollReveal (MIT) without GSAP, and without its rotation. Progress is measured against the element's own scroller (the nearest scrolling ancestor, or the page), so it works inside a pane, a card, or the library gallery, and it is written to one custom property on the passage without re-rendering; every word derives its own brightness from that number in CSS. It starts as the passage enters near the bottom of the scroller and finishes when its end reaches `end` of the way down. The words are ordinary text, so screen readers and selection read them as written. Reduced and Off show the passage fully lit and do not listen to scrolling. */
 

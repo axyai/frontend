@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 
 /* Simulated collaborators for previews and product samples: wandering pointers and who is typing. Timers pause while the tab is hidden and stop while disabled; nothing talks to a network. Hosts map the 0 to 1 points onto their own surface (a page, a text grid, a card). */
 

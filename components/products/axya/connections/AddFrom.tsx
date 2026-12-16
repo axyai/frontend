@@ -1,12 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FolderPlus, Paperclip, Plus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { AttachButton, type AttachmentsState } from "@thry/ui/chat/Attachments";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { FolderPlus, Paperclip, Plus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { AttachButton, type AttachmentsState } from "@razzui/ui/chat/Attachments";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { AddSourceDialog } from "@/components/products/axya/connections/AddSourceDialog";
 import { ProviderMark } from "@/components/products/axya/connections/ProviderMark";
 import type { LinkedSource, Owner, ProviderId, ProviderView } from "@/lib/api/connections";
@@ -14,7 +14,7 @@ import { connectProvider, useConnections } from "@/lib/axya/connections/Connecti
 import { noteSource } from "@/lib/axya/connections/LinkedSources";
 import { planLimitOf } from "@/lib/api/usage";
 import { openPlans } from "@/lib/axya/PlanUsage";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* Add from GitHub, Google Drive, Dropbox, or OneDrive: a menu of the providers this server offers that link files (Zotero is synced into the papers library instead, from Settings), in the composer of a chat (beside the paperclip) and of a project. Choosing one that is not connected connects it first, in a small window; then its picker opens here, or for Google Drive its own picker opens in that window and the picked files arrive already linked. A plan without connections is led to the plans. A provider the server is not set up for is not listed, and with none set up the control is not drawn. A chat hands it the composer's files (`attachments`): it then draws the paperclip too, and where the composer is narrow the two fold into one Add menu (Attach files, then the providers), so the toolbar stays one row. */
 

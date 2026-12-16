@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import type { BillingPeriod, PricingPlan } from "@thry/ui/account/PricingPlans";
+import type { BillingPeriod, PricingPlan } from "@razzui/ui/account/PricingPlans";
 import { ClosingCall } from "@/components/products/axya/site/ClosingCall";
 import { usePageSignedIn } from "@/components/products/axya/site/PageHeader";
 import { PricingCompare } from "@/components/products/axya/site/PricingCompare";
 import { PricingPeriodSwitch, PricingPlanCards } from "@/components/products/axya/site/PricingPlanCards";
-import { Button } from "@thry/ui/buttons/Button";
+import { Button } from "@razzui/ui/buttons/Button";
 import { SiteAction, SiteFaq, SitePageHeader, SiteSection, type SiteQuestion } from "@/components/site/Site";
 import { axyaPricing } from "@/lib/axya/Plans";
 import { axyaPages } from "@/lib/axya/Site";

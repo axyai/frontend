@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode, type RefObject } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertCircle, Download, FileUp, SearchX, Tag, Timer } from "@thry/ui/icons";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { BusyButton, type BusyState } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Countdown } from "@thry/ui/data-display/Countdown";
-import { BusyOverlay } from "@thry/ui/feedback/BusyOverlay";
+import { AlertCircle, Download, FileUp, SearchX, Tag, Timer } from "@razzui/ui/icons";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { BusyButton, type BusyState } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Countdown } from "@razzui/ui/data-display/Countdown";
+import { BusyOverlay } from "@razzui/ui/feedback/BusyOverlay";
 import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { FilterBar, type FilterBarProps, type FilterField } from "@/components/navigation/FilterBar";
 import { LibraryAddToChat, LibraryView, RemoveDialog, useLibraryPage, useLibraryPane, type LibraryPage, type PapersMode } from "@/components/products/axya/LibraryView";
 import { PaperAddToChat } from "@/components/products/axya/PaperAddToChat";
@@ -36,7 +36,7 @@ import {
 import type { LibraryItem } from "@/lib/api/library";
 import { useSavedCheck } from "@/lib/axya/LibrarySaved";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Papers: the person's library and one search across the open scholarly indexes, on one page in one column (LibraryView.tsx). The toolbar's first control says which is searched: Your library (search, Show, Reading state, Tags, Sort, Select) or Find new papers (the field and Search, then Years, Access, Indexes, and Sort, then the results). Each scope's filters are its own, so nothing overlaps. Find new papers merges the indexes' results (backend/src/modules/papers); the address holds the words and the filters, so a search can be reloaded or sent to someone. A DOI, an arXiv id, a PubMed id, or one of their addresses goes straight to that paper instead. Every state is drawn: searching (skeleton rows), refreshing after a filter (the results held and dimmed), nothing found, some indexes silent (one quiet line naming them), none answering, and too many searches in a minute (the wait). Import, Tags, and Export are in the shell's top bar. */
 

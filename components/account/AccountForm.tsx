@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { AtSign, CircleAlert, Mail, Save, User } from "@thry/ui/icons";
-import { OtpInput } from "@thry/ui/auth/OtpInput";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { AvatarPickerDialog, avatarFromChoice, type AvatarChoice } from "@thry/ui/people/AvatarPicker";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { DeleteForeverDialog } from "@thry/ui/overlays/Confirm";
-import { Field, fieldErrorSlot, fieldError } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { InputGroup } from "@thry/ui/inputs/InputGroup";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { cn } from "@thry/ui/lib/utils";
+import { AtSign, CircleAlert, Mail, Save, User } from "@razzui/ui/icons";
+import { OtpInput } from "@razzui/ui/auth/OtpInput";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { AvatarPickerDialog, avatarFromChoice, type AvatarChoice } from "@razzui/ui/people/AvatarPicker";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { DeleteForeverDialog } from "@razzui/ui/overlays/Confirm";
+import { Field, fieldErrorSlot, fieldError } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { InputGroup } from "@razzui/ui/inputs/InputGroup";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The danger zone's card and its text, which the project page has too. */
 export const dangerCard = "border border-[color-mix(in_oklch,var(--danger)_40%,var(--line))] rounded-(--radius-surface) bg-[color-mix(in_oklch,var(--danger)_8%,var(--card))]";

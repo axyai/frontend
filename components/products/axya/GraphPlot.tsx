@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import type { Hue } from "@thry/ui/pickers/ColorSelect";
+import type { Hue } from "@razzui/ui/pickers/ColorSelect";
 import { curvePath, parseGraphLines, tickStep, type Viewport } from "@/lib/axya/artifacts/Expression";
 import { defaultGraphView, panGraphView, zoomGraphView } from "@/lib/axya/GraphPanelState";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A plotted series, which an artifact's graph draws too. */
 export const artifactSeries = "[--series:var(--hue-gray)] data-[hue=red]:[--series:var(--hue-red)] data-[hue=orange]:[--series:var(--hue-orange)] data-[hue=amber]:[--series:var(--hue-amber)] data-[hue=green]:[--series:var(--hue-green)] data-[hue=teal]:[--series:var(--hue-teal)] data-[hue=blue]:[--series:var(--hue-blue)] data-[hue=indigo]:[--series:var(--hue-indigo)] data-[hue=purple]:[--series:var(--hue-purple)] data-[hue=pink]:[--series:var(--hue-pink)]";

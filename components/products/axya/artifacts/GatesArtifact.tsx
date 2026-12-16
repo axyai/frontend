@@ -3,7 +3,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { evaluateNetlist, gateLimits, layoutNetlist, parseNetlist, truthTableOf, type GateKind, type LaidGate } from "@/lib/axya/artifacts/Gates";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A logic circuit from its netlist: the gates in their ANSI shapes on wires laid out left to right, a dot wherever a wire branches, and a toggle for each input; turning one on lights every wire that carries a 1, so the signal can be followed through the gates to the outputs. Under it the truth table computed from the netlist, with the row the toggles select marked. */
 

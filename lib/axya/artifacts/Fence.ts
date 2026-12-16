@@ -1,7 +1,7 @@
 import type { ArtifactData } from "@/lib/axya/Artifacts";
 import { parseFitch } from "../../logic/Fitch";
 import { parseProofTree } from "../../logic/ProofTree";
-import { parseFormula } from "@thry/ui/lib/logic/Propositional";
+import { parseFormula } from "@razzui/ui/lib/logic/Propositional";
 import { parseMatrices, parseTable } from "./DataTable";
 import { parseDiagram } from "./Diagram";
 import { parseNetlist } from "./Gates";

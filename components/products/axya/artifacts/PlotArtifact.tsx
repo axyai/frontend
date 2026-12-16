@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { ChartFrame, ChartTooltip, chartAxisTitle, chartBaseline, chartDot, chartGridline, chartLine, chartTick, hueOf, useHiddenSeries, type ChartHue, type ChartTableData, type LegendEntry, type TooltipRow } from "@thry/ui/charts/ChartFrame";
-import { labelWidth, linePath } from "@thry/ui/charts/ChartScale";
+import { ChartFrame, ChartTooltip, chartAxisTitle, chartBaseline, chartDot, chartGridline, chartLine, chartTick, hueOf, useHiddenSeries, type ChartHue, type ChartTableData, type LegendEntry, type TooltipRow } from "@razzui/ui/charts/ChartFrame";
+import { labelWidth, linePath } from "@razzui/ui/charts/ChartScale";
 import { ArtifactFailure, ArtifactFrame, Provenance } from "@/components/products/axya/artifacts/Frame";
 import { axisTicks, axisTitle, formatQuantity, parsePlot, peakOf, plotRanges, sampleAxis, sampleCurve, type Plot, type PlotAxis, type PlotFunction, type PlotPoint } from "@/lib/axya/artifacts/Plot";
 

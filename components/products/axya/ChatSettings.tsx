@@ -1,19 +1,19 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { Input } from "@thry/ui/inputs/Input";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import {
   SelectSetting,
   SettingGroup,
   SettingRow,
   SwitchSetting,
-} from "@thry/ui/account/Settings";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { PaneFooter } from "@thry/ui/workspace/Pane";
+} from "@razzui/ui/account/Settings";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { PaneFooter } from "@razzui/ui/workspace/Pane";
 import {
   axyaChatSettings,
   saveAxyaChatSettings,

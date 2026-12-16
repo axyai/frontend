@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseMarkdown } from "@thry/ui/content/MarkdownParser";
+import { parseMarkdown } from "@razzui/ui/content/MarkdownParser";
 import { artifactOfFence, checkArtifact } from "./Fence";
 
 /* The backend teaches models the artifact formats (backend/src/ai/artifact-instructions.ts) and scripts answers that carry them for the local test model (backend/src/ai/local-model-artifacts.ts). Both are plain modules with no imports, so this test loads them from the backend checkout beside this one and runs every block through the same readers the chat uses: every example and every scripted block must read, and the correct ones must pass Axya's own checks. When the backend is not checked out beside the frontend, the test is skipped. */

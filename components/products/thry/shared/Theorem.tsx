@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Copy, FileText, History, Quote, Share2 } from "@thry/ui/icons";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
+import { ChevronDown, Copy, FileText, History, Quote, Share2 } from "@razzui/ui/icons";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
 import { daysBeforeSeed, HistoryDialog, shortHash } from "@/components/products/thry/shared/History";
 import { anchorUrl } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A theorem's frame, a proof's frame, and a proof's body, which CellEditor's theorem cell draws while it is edited. */
 export const proofBlock = "outline-none";

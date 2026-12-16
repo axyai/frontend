@@ -1,18 +1,18 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { X } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { ColorDot } from "@thry/ui/pickers/ColorSelect";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { X } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { ColorDot } from "@razzui/ui/pickers/ColorSelect";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 import { clock } from "@/lib/axya/media/Transcript";
 import { fileNameOf } from "@/lib/axya/connections/ChatSources";
 import { defaultHighlightColor, highlightColors } from "@/lib/axya/PdfAnnotations";
-import { cn } from "@thry/ui/lib/utils";
-import { attachmentChip, attachmentRemove, attachmentList } from "@thry/ui/chat/Attachments";
+import { cn } from "@razzui/ui/lib/utils";
+import { attachmentChip, attachmentRemove, attachmentList } from "@razzui/ui/chat/Attachments";
 
 /* Port of Axya's chat/ContextChip: something the next message carries besides its text (a PDF highlight, a panel, a whole PDF), as a chip above the composer's field. It is gap-1's attachment chip (the same plate, name and meta lines, and Remove) without a tile or a colored edge: a highlight shows its color only as a small dot before its name, the ColorDot the Highlights dialog uses, the default yellow until the PDF panel passes one. Delete or Backspace on a focused chip removes it, and focus moves to the next chip or back to the field. The items live in lib/axya/ContextItems.ts. */
 

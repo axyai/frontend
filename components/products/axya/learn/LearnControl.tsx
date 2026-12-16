@@ -1,8 +1,8 @@
 "use client";
 
-import { GraduationCap } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { GraduationCap } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { chooseLearn, useLearnOn } from "@/lib/axya/learn/LearnChoice";
 
 /* The composer's Learn control, beside Search and built the same way: a quiet icon while off, like the paperclip, and the word Learn tinted green while on (the icon alone where the chat is narrow). On, the model teaches as a tutor: it finds out what the person already holds with a quiz before explaining, teaches one step at a time with walkthroughs and derivations, and checks each step (backend/src/ai/learning-instructions.ts). A switch, remembered per chat (lib/axya/learn/LearnChoice.ts). */

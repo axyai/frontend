@@ -1,21 +1,21 @@
 "use client";
 
 import { useMemo, useState, type DragEvent, type ReactNode } from "react";
-import { Download, FileText, Folder, FolderOpen, FolderPlus, Inbox, Library as LibraryGlyph, Plus, Star, Tag, Trash2 } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { TreeView, type TreeNode } from "@thry/ui/data-display/TreeView";
+import { Download, FileText, Folder, FolderOpen, FolderPlus, Inbox, Library as LibraryGlyph, Plus, Star, Tag, Trash2 } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { TreeView, type TreeNode } from "@razzui/ui/data-display/TreeView";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { InlineCreate } from "@thry/ui/inputs/InlineCreate";
-import { SidebarNav, sidebarNavSectionTitle } from "@thry/ui/navigation/SidebarNav";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import type { MenuSection } from "@thry/ui/overlays/Menu";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { ColorDot, ColorSelect, hues } from "@thry/ui/pickers/ColorSelect";
-import { Select } from "@thry/ui/pickers/Select";
+import { InlineCreate } from "@razzui/ui/inputs/InlineCreate";
+import { SidebarNav, sidebarNavSectionTitle } from "@razzui/ui/navigation/SidebarNav";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import type { MenuSection } from "@razzui/ui/overlays/Menu";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { ColorDot, ColorSelect, hues } from "@razzui/ui/pickers/ColorSelect";
+import { Select } from "@razzui/ui/pickers/Select";
 import { TAG_COLORS, type LibraryChoice, type LibraryOverview, type LibraryQuery, type TagColor } from "@/lib/api/library";
 import { folderAndBelow, folderTree, LIBRARY_DRAG_TYPE, type FolderNode } from "@/lib/axya/Library";
 import type { LibraryState } from "@/lib/axya/LibraryState";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The library's places, beside the list (a drawer on a narrow page): which library (the person's own, or a project's they are in), the places every library has (All papers, Starred, With a PDF in a chat, Not in a folder), the folder tree, and the tags. Folders and tags are the kit's TreeView, so they are one tab stop each with arrows, F2 renames, folders move by dragging or by Cut and Paste, and every row has a right-click menu (the menu key from the keyboard). Papers dragged from the list drop onto a folder (filed there) or a tag (tagged), with the row ringed while they are held over it; the keyboard does the same from a paper's menu. A viewer of a project's library sees all of it and changes none of it. */
 

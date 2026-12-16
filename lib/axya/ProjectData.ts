@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import type { ProjectDto } from "@/lib/dto/axya";
 import { findProject, inviteProjectMember, removeProjectMember, setProjectMemberRole, updateProject } from "@/lib/axya/AxyaApi";
 import { axyaMe } from "@/lib/axya/Me";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import type { AxyaChat, AxyaProject } from "@/lib/axya/SidebarState";
 import type { MemberRole } from "@/lib/api/members";
 

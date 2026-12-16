@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarClock, CreditCard, ShieldCheck, UserPlus } from "@thry/ui/icons";
-import type { BillingPeriod } from "@thry/ui/account/PricingPlans";
-import { formatMoney } from "@thry/ui/account/PricingPlans";
+import { CalendarClock, CreditCard, ShieldCheck, UserPlus } from "@razzui/ui/icons";
+import type { BillingPeriod } from "@razzui/ui/account/PricingPlans";
+import { formatMoney } from "@razzui/ui/account/PricingPlans";
 import { PageFeature } from "@/components/products/axya/site/PageFeature";
 import { PageHeader } from "@/components/products/axya/site/PageHeader";
 import { PricingPeriodSwitch, PricingPlanCards } from "@/components/products/axya/site/PricingPlanCards";

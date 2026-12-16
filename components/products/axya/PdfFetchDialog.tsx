@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { Dialog } from "@thry/ui/overlays/Modal";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Dialog } from "@razzui/ui/overlays/Modal";
 import { paperAddress } from "@/components/products/axya/PdfAddress";
 import { fetchChatPaper } from "@/components/products/axya/PdfDocuments";
 
@@ -52,7 +52,7 @@ export function PdfFetchDialog({ open, chatId, initialText = "", onClose, onAdde
         }}
       >
         <Field label="arXiv id, DOI, or link" description={wrong ? undefined : (understood ?? "Such as 2401.01234 or 10.1007/BF01464225")} error={wrong ? "Not an arXiv id, a DOI, or a link to one" : undefined}>
-          {/* The dialog focuses the control marked autofocus as it opens (@thry/ui/overlays/Dialog); React's own prop sets no attribute. */}
+          {/* The dialog focuses the control marked autofocus as it opens (@razzui/ui/overlays/Dialog); React's own prop sets no attribute. */}
           <Input ref={(node) => node?.setAttribute("autofocus", "")} value={text} spellCheck={false} autoComplete="off" onChange={(event) => setText(event.target.value)} />
         </Field>
       </form>

@@ -1,5 +1,5 @@
 import type { JSONContent } from "@tiptap/react";
-import { parseMarkdown, type Block, type Inline } from "@thry/ui/content/MarkdownParser";
+import { parseMarkdown, type Block, type Inline } from "@razzui/ui/content/MarkdownParser";
 import type { PanelKind } from "@/lib/api/panels";
 
 /* What each kind of panel stores on the server, in the format the backend checks (backend/src/panels/panel-content.ts), and how content that came from somewhere else becomes a panel: an answer's plot a graph, a code block code, a reply's prose a note. Every content names its format and the format's version, so a later shape can be migrated from it. No React. */

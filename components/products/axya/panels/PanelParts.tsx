@@ -1,15 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { AudioWaveform, ChartSpline, FileCode, FileText, FolderOpen, LayoutGrid, NotebookPen, PenTool } from "@thry/ui/icons";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
-import { SaveStatus } from "@thry/ui/feedback/SaveStatus";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { AudioWaveform, ChartSpline, FileCode, FileText, FolderOpen, LayoutGrid, NotebookPen, PenTool } from "@razzui/ui/icons";
+import { LogoMark } from "@razzui/ui/brand/Logo";
+import { eigennote as eigennoteBrand } from "@/config/brands";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
+import { SaveStatus } from "@razzui/ui/feedback/SaveStatus";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import type { PanelKind } from "@/lib/api/panels";
 import { keepMine, takeTheirs, flushPanel, type PanelDocument } from "@/lib/axya/panels/PanelStore";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Pieces every panel on the desk shares: each kind's glyph, the one tool row under the pane's header (tools at the start, the save state at the end), the line a reader sees in place of tools, and the notice for a save that met someone else's. */
 
@@ -42,7 +43,7 @@ export function PanelFoot({ children, eigennote = false }: { children?: ReactNod
         <span className="inline-flex shrink-0 items-center gap-1.5">
           Powered by
           <span aria-hidden="true" className="contents">
-            <ProductMark product="eigennote" className="size-3.5 bg-current" />
+            <LogoMark brand={eigennoteBrand} className="size-3.5 bg-current" />
           </span>
           <span className="font-medium text-foreground">Eigennote</span>
         </span>

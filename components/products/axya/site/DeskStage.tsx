@@ -1,22 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChartSpline, FileCode, History, House, MessageSquarePlus, NotebookPen, RotateCcw, Sigma, ZoomIn, ZoomOut } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { CodeDiff } from "@thry/ui/content/CodeDiff";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { MathText } from "@thry/ui/content/Math";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Slider } from "@thry/ui/inputs/Slider";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
-import { Menu } from "@thry/ui/overlays/Menu";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
+import { ChartSpline, FileCode, History, House, MessageSquarePlus, NotebookPen, RotateCcw, Sigma, ZoomIn, ZoomOut } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { CodeDiff } from "@razzui/ui/content/CodeDiff";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { MathText } from "@razzui/ui/content/Math";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Slider } from "@razzui/ui/inputs/Slider";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
+import { Menu } from "@razzui/ui/overlays/Menu";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
 import { GraphPlot } from "@/components/products/axya/GraphPlot";
 import { ArtifactCode } from "@/components/products/axya/artifacts/Frame";
 import { findExtrema, findRoots } from "@/lib/axya/panels/Graph";
 import type { Viewport } from "@/lib/axya/artifacts/Expression";
 import type { ContextItem } from "@/lib/axya/ContextItems";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The desk beside a chat, as a visitor can try it: a graph, a note, a code panel, and a panel's history, switched from the strip in its header. The graph is a damped oscillator drawn by the plot the app's answers and panels share (GraphPlot), with the damping γ and the frequency ω on sliders, and roots and turning points found numerically by the Graph panel's own finders (lib/axya/panels/Graph.ts) and marked on the curve; the view pans by dragging and zooms with the keys or the buttons. The note is Markdown with its mathematics typeset; the code panel holds the same curve in TikZ; the history lists the graph's versions and shows any of them against the current one as a diff. Ask about this puts the open panel on the next message as a chip, as the app does. Nothing here is saved or sent. */
 

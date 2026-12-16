@@ -1,11 +1,6 @@
 @import "tailwindcss";
-/* @thry/ui: its palettes, tokens, shared classes, keyframes, and the corners and glass every surface reads. It turns Tailwind's literal palette off; every color in the app is one of the kit's tokens. Everything below is Axya's own: its typeface, its two palettes' values, the tokens and rules of its own parts, and the keyframes they and the kit's header menu run. */
-@import "@thry/ui/styles.css";
-
-/* Inter, Axya's interface face (app/layout.tsx loads it as --font-inter), in place of the kit's Proxima Nova. */
-@theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-}
+/* @razzui/ui: its palettes, tokens, shared classes, keyframes, and the corners and glass every surface reads. It turns Tailwind's literal palette off; every color in the app is one of the kit's tokens. Its interface face is Inter, which app/layout.tsx loads as --font-interface. Everything below is Axya's own: its two palettes' values, the tokens and rules of its own parts, and the keyframes they and the kit's header menu run. */
+@import "@razzui/ui/styles.css";
 
 /* Axya's palettes. Axya offers two of the kit's palettes, Dark and Light (components/theme/ThemeModeSwitch.tsx), in its own values, written here over the kit's blocks of the same names: its primary is the ink rather than a hue, its secondary a violet, and every other token within a step of the kit's. Each block sets only what Axya changes; every token it leaves out is the kit's. */
 :root,

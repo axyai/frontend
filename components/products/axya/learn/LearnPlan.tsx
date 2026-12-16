@@ -1,8 +1,8 @@
 "use client";
 
 /* What learning mode's tutor recorded, drawn in its tool row in the reply: the plan (the harness's plan tool) as the trail from what the learner holds to the goal, and the assessment that ended measuring (the assessment tool) as the goal, each strand it depends on, and where teaching begins. A node of the plan counts as learned when the learner held it from the start, or answered a question tagged with it correctly. The plan is replaced when the tutor calls the tool again, so each row shows the plan as it was then. */
-import { Markdown } from "@thry/ui/content/Markdown";
-import { PrerequisiteTrail, type PrerequisiteNode } from "@thry/ui/content/PrerequisiteTrail";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { PrerequisiteTrail, type PrerequisiteNode } from "@razzui/ui/content/PrerequisiteTrail";
 import type { QuestionState } from "@/lib/api/learn";
 
 type PlanNode = { id: string; label: string; kind: "held" | "foundation" | "derived" | "goal" };

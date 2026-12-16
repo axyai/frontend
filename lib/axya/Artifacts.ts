@@ -1,4 +1,4 @@
-import type { Hue } from "@thry/ui/pickers/ColorSelect";
+import type { Hue } from "@razzui/ui/pickers/ColorSelect";
 import type { Viewport } from "@/lib/axya/artifacts/Expression";
 
 /* What an assistant reply can carry besides text, as data: each kind of artifact with the source its fence carried (the fences and their formats are in lib/axya/artifacts/Fence.ts), plus the older typed payloads (code with stored output, a Desmos-style graph, the whiteboard) that a message can hold directly. */

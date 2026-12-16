@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Message, MessageMarkdown } from "@thry/ui/chat/Conversation";
-import { MathText } from "@thry/ui/content/Math";
-import { MessageSquare } from "@thry/ui/icons";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { Message, MessageMarkdown } from "@razzui/ui/chat/Conversation";
+import { MathText } from "@razzui/ui/content/Math";
+import { MessageSquare } from "@razzui/ui/icons";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { homeStage, sitePiece } from "@/components/products/axya/site/HomeParts";
 import { ChemistryArtifact, DiagramArtifact } from "@/components/products/axya/Artifacts";
 import { GatesArtifact } from "@/components/products/axya/artifacts/GatesArtifact";
@@ -13,7 +13,7 @@ import { FitchArtifact, ProofTreeArtifact } from "@/components/products/axya/art
 import { PlotArtifact } from "@/components/products/axya/artifacts/PlotArtifact";
 import { QuantumArtifact } from "@/components/products/axya/artifacts/QuantumArtifact";
 import { MatrixArtifact, TableArtifact } from "@/components/products/axya/artifacts/TableArtifacts";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { demoArtifacts, demoFigures, demoMoreArtifacts } from "@/data/axya-demo";
 
 /* The answer pieces the home and features pages let a visitor operate, each drawn by the chat's own renderer (components/products/axya/artifacts) from the block an answer carries (data/axya-demo.ts), and each computed in the browser as it is in the app: a Lean proof whose goals follow the chosen line, proofs whose every step is checked against its rule, a circuit whose inputs toggle, a quantum circuit simulated exactly, and plots evaluated from their formulas. These are the heavy pieces of the site, so the pages load this file only when a stage comes near the view (site/NearView.tsx). */

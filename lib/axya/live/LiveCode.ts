@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as Y from "yjs";
-import type { CodeRemote } from "@thry/ui/content/CodeEditor";
-import type { EditorSelection } from "@thry/ui/content/CodeEditorCommands";
+import type { CodeRemote } from "@razzui/ui/content/CodeEditor";
+import type { EditorSelection } from "@razzui/ui/content/CodeEditorCommands";
 import type { LiveNote } from "@/lib/axya/live/LiveNote";
 import { axyaMe } from "@/lib/axya/Me";
 

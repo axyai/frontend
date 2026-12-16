@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Ways to reach something, as plain rows under hairlines: each row is the link, with what it is for at the start and its address at the end. A real brand's mark may lead a row; nothing else does. */
 export function LinkRows({ label, children, className }: { label: string; children: ReactNode; className?: string }) {

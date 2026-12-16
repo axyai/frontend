@@ -1,17 +1,17 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Check, CircleHelp } from "@thry/ui/icons";
+import { Check, CircleHelp } from "@razzui/ui/icons";
 import { Scale } from "@/components/AxyaIcons";
-import type { MarkdownFenceRenderer } from "@thry/ui/content/Markdown";
-import { MathText } from "@thry/ui/content/Math";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { HoverCard } from "@thry/ui/overlays/HoverCard";
-import { Popover } from "@thry/ui/overlays/Popover";
+import type { MarkdownFenceRenderer } from "@razzui/ui/content/Markdown";
+import { MathText } from "@razzui/ui/content/Math";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { HoverCard } from "@razzui/ui/overlays/HoverCard";
+import { Popover } from "@razzui/ui/overlays/Popover";
 import { PendingArtifact } from "@/components/products/axya/artifacts/Frame";
 import { LaneDot, draftsOf, useFusionView } from "@/components/products/axya/fusion/FusionParts";
 import { SUPPORT_PATTERN, listWords, readDisagreement, readSupport, type DraftLabel } from "@/lib/axya/fusion/FusionFormat";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* What a fused answer draws inline: a support mark after each claim (each drafting model's logo, full for the models that said it, dimmed for those that did not; hovering or focusing it previews which models said it and their own words, pressing it pins that card) and the disagreement block, where the drafts parted and which side the answer took. Both read their models from the reply's FusionContext. */
 

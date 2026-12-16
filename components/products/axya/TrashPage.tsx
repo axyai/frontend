@@ -2,18 +2,18 @@
 
 import { DEFAULT_SHELL_VARIANT } from "@/lib/axya/ShellStyle";
 import { useMemo, useState } from "react";
-import { CheckSquare, Search, Trash2, TriangleAlert } from "@thry/ui/icons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { SelectButton, TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { BusyOverlay } from "@thry/ui/feedback/BusyOverlay";
+import { CheckSquare, Search, Trash2, TriangleAlert } from "@razzui/ui/icons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { SelectButton, TrashButton } from "@razzui/ui/buttons/ActionButtons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { BusyOverlay } from "@razzui/ui/feedback/BusyOverlay";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { toast } from "@thry/ui/feedback/Toast";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { ListPageHeader, listPageFrame } from "@/components/products/axya/ListPage";
 import { FilterBar } from "@/components/navigation/FilterBar";
 import {
@@ -21,15 +21,15 @@ import {
   SelectionBar,
   SelectionSwap,
   useSelection,
-} from "@thry/ui/lists/Selection";
+} from "@razzui/ui/lists/Selection";
 import {
   projectRow,
   projectRowSelected,
 } from "@/components/lists/ResourceList";
-import { DeleteForeverDialog } from "@thry/ui/overlays/Confirm";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
-import type { MenuSection } from "@thry/ui/overlays/Menu";
-import { Avatar } from "@thry/ui/people/Avatar";
+import { DeleteForeverDialog } from "@razzui/ui/overlays/Confirm";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
+import type { MenuSection } from "@razzui/ui/overlays/Menu";
+import { Avatar } from "@razzui/ui/people/Avatar";
 import {
   AxyaReadFailure,
   AxyaRowsSkeleton,
@@ -50,8 +50,8 @@ import {
   useTrash,
 } from "@/lib/axya/Trash";
 import { openEntry } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
-import type { ShellVariant } from "@thry/ui/lib/workspace";
+import { cn } from "@razzui/ui/lib/utils";
+import type { ShellVariant } from "@razzui/ui/lib/workspace";
 
 /* Axya's Trash (GET /trash): everything the reader moved to the trash, and everything moved there from what they own, for 30 days. It is read as one list and shown by kind (projects first, since their chats come back with them), each row saying where the thing was and where it goes back to, who moved it and when, and how many days remain, with Restore and Delete forever on the row, on a right-click, and for a selection. Delete forever and Empty trash go through DeleteForeverDialog (a project asks for its own name; emptying asks for "empty trash"); what the reader may restore but not delete for good says so on its row. Restoring is optimistic and its toast opens the thing again, or says where it went when it could not go back where it was. Every state is drawn: the first read, a failed read with Retry, an empty trash, nothing matching, and a refresh. */
 

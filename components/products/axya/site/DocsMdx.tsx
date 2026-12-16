@@ -1,12 +1,12 @@
 import { Children, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import Link from "next/link";
 import type { MDXComponents } from "mdx/types";
-import { Link2 } from "@thry/ui/icons";
-import { Callout as KitCallout, CodeBlock, ReferenceTable, ShortcutTable, Step as KitStep, Steps as KitSteps, type CalloutKind } from "@thry/ui/docs/Blocks";
-import { Shortcut as Keys } from "@thry/ui/foundations/Shortcut";
+import { Link2 } from "@razzui/ui/icons";
+import { Callout as KitCallout, CodeBlock, ReferenceTable, ShortcutTable, Step as KitStep, Steps as KitSteps, type CalloutKind } from "@razzui/ui/docs/Blocks";
+import { Shortcut as Keys } from "@razzui/ui/foundations/Shortcut";
 import { DocsArtifact } from "@/components/products/axya/site/DocsArtifact";
 import { fenceNames } from "@/lib/axya/artifacts/Fence";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* How a docs page's Markdown is drawn (mdx-components.tsx hands this to every page), and the few components a page may use by name. The pages are written in the docs repository and cannot import anything, so what is listed in `docsPageComponents` is the whole vocabulary beyond Markdown; lib/docs/allowed.mjs lists the same names with their attributes, and the sync refuses anything else. Headings arrive with their ids from lib/docs/anchors.mjs, the same ids the contents beside the page and the search use. */
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ChatMessage } from "@/components/products/axya/ChatPanel";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import type { MessageRow } from "@/lib/api/messages";
 import type { StreamSource } from "@/lib/api/stream";
 import { listMessages, messageOf } from "@/lib/axya/AxyaApi";

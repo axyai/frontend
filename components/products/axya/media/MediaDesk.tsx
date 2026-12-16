@@ -2,16 +2,16 @@
 
 import { PanelFoot, ToolRow } from "@/components/products/axya/panels/PanelParts";
 import { useEffect, useRef, useState } from "react";
-import { AudioWaveform, Mic, Upload, Video } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
+import { AudioWaveform, Mic, Upload, Video } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
 import { EmptyState, Skeleton } from "@/components/feedback/EmptyState";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { StatusDot } from "@thry/ui/feedback/StatusDot";
-import { LiveWaveform } from "@thry/ui/voice/LiveWaveform";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { StatusDot } from "@razzui/ui/feedback/StatusDot";
+import { LiveWaveform } from "@razzui/ui/voice/LiveWaveform";
 import { PlanLimitNotice } from "@/components/products/axya/PlanNotices";
 import { MediaPlayer } from "@/components/products/axya/media/MediaPlayer";
 import type { TranscriptQuote } from "@/components/products/axya/media/MediaTranscript";
@@ -21,7 +21,7 @@ import { closeRecording, openRecording, useMediaView } from "@/lib/axya/media/Me
 import { clearLectureProblem, discardLecture, discardLectureDraft, finishLecture, lectureElapsed, lectureTitle, pauseLecture, resumeLecture, saveLectureDraft, startLecture, useLecture, useLectureDrafts, type LectureDraft, type LectureState } from "@/lib/axya/media/Recorder";
 import { MEDIA_ACCEPT, addRecordingFiles, useChatRecordings, type MediaItem } from "@/lib/axya/media/Recordings";
 import { clock, lengthLabel } from "@/lib/axya/media/Transcript";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The recordings of a chat, on the desk beside it: the list (each with its length and where it stands: uploading, being transcribed, ready, or failed with why), Record and Upload for someone who may write in the chat, and one recording open in the player (MediaPlayer.tsx). Recording a lecture happens here: a card with the red Recording mark, the time, a waveform of what the microphone hears, Pause, Finish, and Discard; it is its own surface, away from the message box, so it is never taken for dictation. A recording a reload interrupted is offered back above the list. */
 

@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { ArrowRight } from "@thry/ui/icons";
+import { ArrowRight } from "@razzui/ui/icons";
 import { HeroChat, heroPaperControls, type HeroPaper } from "@/components/products/axya/site/HeroChat";
 import { usePressThrough, useWheelThrough } from "@/components/products/axya/site/useWheelThrough";
-import { ShaderLayer } from "@thry/ui/backgrounds/ShaderBackground";
+import { ShaderLayer } from "@razzui/ui/backgrounds/ShaderBackground";
 import { SiteAction } from "@/components/site/Site";
 
-import { SiteWindow } from "@thry/ui/site/SiteHero";
+import { SiteWindow } from "@razzui/ui/site/SiteHero";
 import { axyaPages } from "@/lib/axya/Site";
 import { entryHref } from "@/lib/navigation";
 

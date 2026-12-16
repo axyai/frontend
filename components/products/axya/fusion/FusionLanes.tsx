@@ -1,17 +1,17 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { MessageMarkdown, StatusMark, useChanged, type ProcessMark } from "@thry/ui/chat/Conversation";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { TextShimmer } from "@thry/ui/motion/TextShimmer";
-import { TailText } from "@thry/ui/motion/TailText";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { MessageMarkdown, StatusMark, useChanged, type ProcessMark } from "@razzui/ui/chat/Conversation";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { TextShimmer } from "@razzui/ui/motion/TextShimmer";
+import { TailText } from "@razzui/ui/motion/TailText";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { LaneDot, LaneStack, shortNames } from "@/components/products/axya/fusion/FusionParts";
 import { listWords, type DraftLabel } from "@/lib/axya/fusion/FusionFormat";
 import type { FusionRun, Lane, LaneStatus } from "@/lib/axya/fusion/FusionRuns";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A fusion while it is written: one lane per drafting model in its own hue, side by side on a wide pane and one at a time behind a switcher on a narrow one, each showing the last lines of its draft as they arrive (TailText, so nothing below moves), its status, and how it ended. Once the drafts are in, the lanes fold into one quiet row that says who is writing the answer, and open again from it. */
 

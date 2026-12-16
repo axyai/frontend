@@ -1,22 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { Eye } from "@thry/ui/icons";
-import { avatarTone } from "@thry/ui/people/Avatar";
-import { LiveCursorLayer, followFrame, type PresencePerson, personHue } from "@thry/ui/people/Presence";
+import { Eye } from "@razzui/ui/icons";
+import { avatarTone } from "@razzui/ui/people/Avatar";
+import { LiveCursorLayer, followFrame, type PresencePerson, personHue } from "@razzui/ui/people/Presence";
 import { BoardSheet } from "@/components/products/eigennote/BoardCanvas";
 import { commentStepOf, isDraftThreadId, numberThreads, SheetComments, type BoardComments, type BoardCommentThread } from "@/components/products/eigennote/BoardComments";
 import { BoardToolbar, type BoardToolbarMode, type BoardToolbarPlacement } from "@/components/products/eigennote/toolbar/BoardToolbar";
 import { useDeskNavigation } from "@/components/products/eigennote/useDeskNavigation";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import { DEFAULT_BOARD } from "@/lib/eigennote/canvas/board";
 import { isTypingTarget, runBoardKey } from "@/lib/eigennote/canvas/keys";
 import { showRuler } from "@/lib/eigennote/canvas/ruler";
 import { isDarkPaper, pageColorValue, pageDimensions, type NotePageSettings } from "@/lib/eigennote/PageSizes";
 import { getToolSettings, setActiveTool, useToolSettings } from "@/lib/eigennote/ToolSettings";
-import { usePlatform } from "@thry/ui/lib/keys";
+import { usePlatform } from "@razzui/ui/lib/keys";
 import { PRESENCE_TICK, useSimulatedCursors, type SimulatedPoint } from "@/lib/presence/useSimulatedPresence";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The desk a note's pages lie on, which the shared note view lays them on too; the desk a board's canvas lies on, which the library's board examples lay out too; and a board sheet's image, which a note's cover draws too. */
 export const noteDesk = "note-desk data-dark:[&_.board-sheet]:[--board-focus:color-mix(in_oklch,var(--focus)_60%,white)]! relative-color:data-dark:[&_.board-sheet]:[--board-focus:oklch(from_var(--focus)_0.88_c_h)]! data-dark:[&_.board-sheet]:[--board-guide:color-mix(in_oklch,var(--hue-pink)_70%,white)]! relative-color:data-dark:[&_.board-sheet]:[--board-guide:oklch(from_var(--hue-pink)_0.8_c_h)]! data-dark:[&_.board-sheet]:[--paper-rule:var(--paper-rule-dark)]! data-dark:[&_.board-sheet]:[--paper-rule-bold:var(--paper-rule-bold-dark)]! data-dark:[&_.board-sheet]:[--paper-dot:var(--paper-dot-dark)]! data-dark:[&_.board-sheet]:[--board-accent:color-mix(in_oklch,var(--accent)_70%,white)]! data-dark:[&_.board-sheet]:[--board-danger:color-mix(in_oklch,var(--danger)_70%,white)]! data-dark:[&_.board-sheet]:[--board-tag:color-mix(in_oklch,var(--foreground),white_90%)]! data-dark:[&_.board-sheet]:[--board-tag-text:color-mix(in_oklch,var(--background),black_85%)]! relative-color:data-dark:[&_.board-sheet]:[--board-accent:oklch(from_var(--accent)_0.8_c_h)]! relative-color:data-dark:[&_.board-sheet]:[--board-danger:oklch(from_var(--danger)_0.74_c_h)]!";

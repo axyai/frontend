@@ -288,7 +288,7 @@ export const QUICK_COLORS = [
 const quickColorNames = ["Black", "White", "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Pink", "Gray"];
 export const quickColorOptions = QUICK_COLORS.map((hex, index) => ({ id: hex, name: quickColorNames[index], value: hex }));
 
-/* Keyboard shortcuts in the neutral notation of @thry/ui/lib/keys. LaTeX and Calculate have none; Space held down is a temporary Hand. */
+/* Keyboard shortcuts in the neutral notation of @razzui/ui/lib/keys. LaTeX and Calculate have none; Space held down is a temporary Hand. */
 export const toolShortcuts: Partial<Record<ToolType, string[]>> = {
   pen: ["1", "P"],
   marker: ["2", "M"],

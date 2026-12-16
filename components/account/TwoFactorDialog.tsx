@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { RotateCw } from "@thry/ui/icons";
-import { OtpInput } from "@thry/ui/auth/OtpInput";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Field } from "@thry/ui/inputs/Field";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { QrCode } from "@thry/ui/data-display/QrCode";
-import { formatSecret, generateSecret, otpauthUri, recoveryCodes, verifyTotp } from "@thry/ui/lib/totp";
+import { RotateCw } from "@razzui/ui/icons";
+import { OtpInput } from "@razzui/ui/auth/OtpInput";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { QrCode } from "@razzui/ui/data-display/QrCode";
+import { formatSecret, generateSecret, otpauthUri, recoveryCodes, verifyTotp } from "@razzui/ui/lib/totp";
 
-/* Turning two-factor authentication on, end to end: a secret, a QR code (the shared data-display/QrCode) and the key for typing it by hand, a six-digit code from the authenticator that must verify against the secret before anything turns on, and then the one-use recovery codes. With `server`, the secret comes from the server's setup, the code is checked there, and the recovery codes are the ones it returns (Axya's /users/me/2fa routes); without it the secret is made and checked here (RFC 6238, @thry/ui/lib/totp) and the host stores what it is handed. TwoFactorCodeDialog below asks for a code before a step that needs one (turning two-factor off, making new recovery codes). */
+/* Turning two-factor authentication on, end to end: a secret, a QR code (the shared data-display/QrCode) and the key for typing it by hand, a six-digit code from the authenticator that must verify against the secret before anything turns on, and then the one-use recovery codes. With `server`, the secret comes from the server's setup, the code is checked there, and the recovery codes are the ones it returns (Axya's /users/me/2fa routes); without it the secret is made and checked here (RFC 6238, @razzui/ui/lib/totp) and the host stores what it is handed. TwoFactorCodeDialog below asks for a code before a step that needs one (turning two-factor off, making new recovery codes). */
 
 /* What a finished setup hands the host to keep: the secret and the recovery codes, which the host must store (the codes only as hashes). */
 export type TwoFactorSetup = { secret: string; recoveryCodes: string[] };

@@ -1,12 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Clamp } from "@thry/ui/foundations/Clamp";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
 import { adminInsightsApi, type AdminOperations as Operations, type PersonRef, type Timing } from "@/lib/api/admin-insights";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { capital, count, formatDay, formatSeconds, PersonLink, Row, RowList, settled } from "@/components/products/axya/admin/AdminInsightParts";
 import { AdminLink, AdminPage, AdminSection, FigureGrid, formatCount, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 

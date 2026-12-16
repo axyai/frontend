@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { addSource, listSources, refreshSource, removeSource, type LinkedSource, type LinkTarget, type Owner, type ProviderId } from "@/lib/api/connections";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 import { onStreamEvent } from "@/lib/notifications";
 

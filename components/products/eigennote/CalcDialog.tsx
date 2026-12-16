@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Ruler } from "@thry/ui/icons";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
-import { Input } from "@thry/ui/inputs/Input";
-import { Math as MathBlock } from "@thry/ui/content/Math";
-import { Modal } from "@thry/ui/overlays/Modal";
+import { Ruler } from "@razzui/ui/icons";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Math as MathBlock } from "@razzui/ui/content/Math";
+import { Modal } from "@razzui/ui/overlays/Modal";
 import { calcInk } from "@/components/products/eigennote/BoardCalc";
-import { PaneFooter } from "@thry/ui/workspace/Pane";
+import { PaneFooter } from "@razzui/ui/workspace/Pane";
 import { calcRender, defaultCalcStyle, type CalcStyle } from "@/lib/eigennote/canvas/calc";
 import { calcExamples, evaluateCalc } from "@/lib/eigennote/Calc";
 import { boardLatexMeasure, boardLatex } from "@/components/products/eigennote/BoardLatex";

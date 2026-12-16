@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { errorMessage } from "@/lib/api/http";
 import { readNotificationSettings, setMute } from "@/lib/api/notifications";
 import { createFeed } from "@/lib/notifications";

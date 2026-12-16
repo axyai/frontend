@@ -3,16 +3,16 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { Check, Mail, RotateCw, TriangleAlert } from "@thry/ui/icons";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { SpecialPage } from "@thry/ui/special/SpecialPage";
+import { Check, Mail, RotateCw, TriangleAlert } from "@razzui/ui/icons";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { SpecialPage } from "@razzui/ui/special/SpecialPage";
 import { emptyStateTile } from "@/components/feedback/EmptyState";
 import { ApiError, errorMessage } from "@/lib/api/http";
 import { describeUnsubscribe, unsubscribe } from "@/lib/api/notifications";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The page a notification mail's "Stop mail about …" link opens (/unsubscribe?token=...). It needs no sign-in: the link is signed for one person and one kind of mail. It says what the link turns off, and one press does it. A link that is not valid, has run out, or was used already says so, and points to notification settings. */
 
@@ -74,7 +74,7 @@ function Unsubscribe() {
     </Link>
   );
   return (
-    <SpecialPage product="axya" homeHref={entryHref("axya-home")} labelledBy="unsubscribe-title" className="h-svh overflow-y-auto">
+    <SpecialPage homeHref={entryHref("axya-home")} labelledBy="unsubscribe-title" className="h-svh overflow-y-auto">
       {state.kind === "reading" ? (
         <Panel icon={<Loader size="sm" label="Reading the link" />} title="Reading the link">
           One moment.

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { deleteTrashRows, emptyTrashRows, listTrashRows, restoreTrashRow, restoreTrashRows, type ItemRef, type RestoreRow, type TrashKind, type TrashRow } from "@/lib/api/trash";
 
 /* The trash as Axya's pages see it (backend/src/trash): the page's list with every write optimistic and put back with the server's own sentence when refused, and the toast every "Move to trash" in the app raises, whose Undo restores the thing at once. What a restore changes elsewhere (the sidebar's lists, a chat's panels and papers) is told to whoever asked through `onRestored`, and to the rest of the app through the live events the server sends. */

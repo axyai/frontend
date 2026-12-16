@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import {
   bulkItems,
   createFolder,

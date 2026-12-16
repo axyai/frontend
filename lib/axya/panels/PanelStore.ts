@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { ApiError } from "@/lib/api/http";
 import { trashPanelRow } from "@/lib/api/trash";
 import { movedToTrashToast } from "@/lib/axya/Trash";
@@ -17,7 +17,7 @@ import {
   type PanelSummaryRow,
 } from "@/lib/api/panels";
 import { emptyContent, kindOfType, panelKindNames, readContent, type AnyPanelContent } from "@/lib/axya/panels/PanelContent";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { acquireLive, releaseLive } from "@/lib/axya/live/LiveConnection";
 
 /* The panels beside each chat, kept in module memory so the pane, its rail, the phone's sheet, and the composer read one copy, and a panel's unsaved edits survive switching panels, closing the pane, or the sheet moving the editor.

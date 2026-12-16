@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { AvatarVariant } from "@thry/ui/people/Avatar";
-import type { AvatarChoice, AvatarStyle } from "@thry/ui/people/AvatarPicker";
+import type { AvatarVariant } from "@razzui/ui/people/Avatar";
+import type { AvatarChoice, AvatarStyle } from "@razzui/ui/people/AvatarPicker";
 import { profilePictureUpload, updateMe, type AccountUser } from "@/lib/api/account";
 import { ApiError } from "@/lib/api/http";
 import { setAccountUser, useAccount } from "@/lib/account/useAccount";

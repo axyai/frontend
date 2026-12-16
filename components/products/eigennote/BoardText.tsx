@@ -5,7 +5,7 @@ import type { XY } from "@/lib/eigennote/canvas/geometry";
 import { objectTransform, toLocalPoint } from "@/lib/eigennote/canvas/objects";
 import { A4_PAGE, type PageBox } from "@/lib/eigennote/canvas/strokes";
 import type { TextObject } from "@/lib/eigennote/canvas/text";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A board text's body, which a connector's label draws too. */
 export const boardText = "inline-block [font-family:Inter,var(--font-sans)] font-normal not-italic leading-[1.16] whitespace-pre text-[var(--board-ink,black)] select-none data-bold:font-bold data-italic:italic data-underline:underline data-[align=center]:text-center data-[align=right]:text-right";

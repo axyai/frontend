@@ -1,23 +1,23 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useMemo, useState, type ReactNode } from "react";
-import { Check, X } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { MathText, Math as Tex, plainMath } from "@thry/ui/content/Math";
-import { SegmentedProgress } from "@thry/ui/feedback/Progress";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+import { Check, X } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { MathText, Math as Tex, plainMath } from "@razzui/ui/content/Math";
+import { SegmentedProgress } from "@razzui/ui/feedback/Progress";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
 import { ArtifactFailure, ArtifactFrame } from "@/components/products/axya/artifacts/Frame";
 import { parseDerivation, parseFlashcards, parseQuiz, parseWalkthrough, quizReport, type QuizOutcome, type QuizQuestion, type StepKind } from "@/lib/axya/artifacts/Learning";
 import { useArtifactHost } from "@/components/products/axya/artifacts/ArtifactHost";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { errorMessage } from "@/lib/api/http";
 import { saveCardRows } from "@/lib/api/cards";
 import { refreshCardsDue } from "@/lib/axya/CardsDue";
 import { openEntry } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The learning artifacts, ported from Thry Tutor (harness/ beside this checkout) into Axya's artifact frame. A walkthrough shows a proof one step at a time (Step by step, the default, so the reader can try to see each step coming) or whole: the theorem, the key idea, numbered steps with the reason each holds and the earlier steps it uses (pointing at "Uses steps 1, 2" washes them), a fuller explanation opened in place, and what carries over once the last step is shown. A derivation is a chain of display lines, set from the start edge so each line's relation sits under the last, each with what was done to reach it beside it (under it when narrow), all at once or line by line. A quiz asks before it tells: a choice is committed by pressing it, then marked right or wrong with the explanation; an open question takes the reader's attempt, shows the model answer, and asks the reader whether they had it; the score shows once every question is answered, and inside a chat Send my answers puts what the reader did into the composer, so the tutor can respond to it (ArtifactHost.tsx). */
 

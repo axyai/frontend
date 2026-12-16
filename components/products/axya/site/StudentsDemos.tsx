@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { BookCheck, FilePlus, Undo2 } from "@thry/ui/icons";
-import { StarButton, TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Message } from "@thry/ui/chat/Conversation";
-import { MathText } from "@thry/ui/content/Math";
-import { ColorRow } from "@thry/ui/pickers/ColorSelect";
+import { BookCheck, FilePlus, Undo2 } from "@razzui/ui/icons";
+import { StarButton, TrashButton } from "@razzui/ui/buttons/ActionButtons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Message } from "@razzui/ui/chat/Conversation";
+import { MathText } from "@razzui/ui/content/Math";
+import { ColorRow } from "@razzui/ui/pickers/ColorSelect";
 import { CitedReply } from "@/components/products/axya/CitedReply";
 import { CommentCard } from "@/components/products/axya/CommentCard";
 import { FitchArtifact } from "@/components/products/axya/artifacts/LogicArtifacts";

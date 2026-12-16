@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("js-cookie", () => ({ default: { get: () => undefined, remove: () => undefined } }));
 vi.mock("@/lib/api-client", () => ({ refreshAccessToken: async () => null }));
-vi.mock("@thry/ui/lib/failure", () => ({ answeredWithError: (status: number) => `The server answered ${status}.`, unreachable: () => "Axya could not be reached." }));
+vi.mock("@razzui/ui/lib/failure", () => ({ answeredWithError: (status: number) => `The server answered ${status}.`, unreachable: () => "Axya could not be reached." }));
 vi.mock("@/lib/site-urls", () => ({ API_URL: "http://api.test" }));
 
 import { ApiError } from "../../api/http";

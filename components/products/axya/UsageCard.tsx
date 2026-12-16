@@ -1,9 +1,9 @@
 "use client";
 
-import { LogIn } from "@thry/ui/icons";
-import { LinearGauge } from "@thry/ui/charts/LinearGauge";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { LogIn } from "@razzui/ui/icons";
+import { LinearGauge } from "@razzui/ui/charts/LinearGauge";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { usePlanUsage } from "@/lib/axya/PlanUsage";
 

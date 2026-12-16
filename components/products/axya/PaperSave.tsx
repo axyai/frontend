@@ -2,18 +2,18 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Bookmark, ChevronDown, Library, Users } from "@thry/ui/icons";
+import { Bookmark, ChevronDown, Library, Users } from "@razzui/ui/icons";
 import { BookmarkCheck } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { plainMath } from "@thry/ui/content/Math";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Menu } from "@thry/ui/overlays/Menu";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Button } from "@razzui/ui/buttons/Button";
+import { plainMath } from "@razzui/ui/content/Math";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Menu } from "@razzui/ui/overlays/Menu";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { listLibraries, saveItem, type LibraryChoice } from "@/lib/api/library";
 import type { PaperRow } from "@/lib/api/papers";
 import { emptyLibraryQuery, libraryQueryParams } from "@/lib/axya/LibraryAddress";
 import { markSaved, rememberSaved, savedItemOf, useSavedVersion } from "@/lib/axya/LibrarySaved";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { entryHref, openEntry } from "@/lib/navigation";
 
 /* Stands in for the item's id while the save is on its way. */

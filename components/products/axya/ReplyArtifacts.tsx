@@ -1,12 +1,12 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
-import { Atom, ChartSpline, CircuitBoard, FileCode, FileText, FlaskConical, Footprints, Grid3x3, ListChecks, ListTree, PenTool, ShieldCheck, Sigma, Table, Workflow } from "@thry/ui/icons";
+import { Atom, ChartSpline, CircuitBoard, FileCode, FileText, FlaskConical, Footprints, Grid3x3, ListChecks, ListTree, PenTool, ShieldCheck, Sigma, Table, Workflow } from "@razzui/ui/icons";
 import { Flashcards } from "@/components/AxyaIcons";
-import type { MarkdownFence, MarkdownFenceRenderer } from "@thry/ui/content/Markdown";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { DisclosureBody } from "@thry/ui/navigation/DisclosureBody";
+import type { MarkdownFence, MarkdownFenceRenderer } from "@razzui/ui/content/Markdown";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { DisclosureBody } from "@razzui/ui/navigation/DisclosureBody";
 import { ArtifactView } from "@/components/products/axya/Artifacts";
 import { ArtifactPanelAction, CodeFenceWithPanel } from "@/components/products/axya/panels/PanelOpen";
 import { PendingArtifact } from "@/components/products/axya/artifacts/Frame";

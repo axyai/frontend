@@ -1,21 +1,21 @@
 "use client";
 
-import { ChevronDown, CreditCard, HelpCircle, LayoutDashboard, LogIn, LogOut, Settings, User, UserPlus } from "@thry/ui/icons";
-import { Avatar, AvatarPlaceholder } from "@thry/ui/people/Avatar";
-import type { AvatarChoice } from "@thry/ui/people/AvatarPicker";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { ChevronDown, CreditCard, HelpCircle, LayoutDashboard, LogIn, LogOut, Settings, User, UserPlus } from "@razzui/ui/icons";
+import { Avatar, AvatarPlaceholder } from "@razzui/ui/people/Avatar";
+import type { AvatarChoice } from "@razzui/ui/people/AvatarPicker";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import {
   Menu,
   type MenuItem,
   type MenuSection,
-} from "@thry/ui/overlays/Menu";
+} from "@razzui/ui/overlays/Menu";
 import { faceOf, faceProps, useAccountFace } from "@/lib/account/AccountFaces";
 import { useAccount } from "@/lib/account/useAccount";
 import { entryHref } from "@/lib/navigation";
-import { cn } from "@thry/ui/lib/utils";
-import { fillKitCopy, useKitCopy } from "@thry/ui/theme/Language";
+import { cn } from "@razzui/ui/lib/utils";
+import { fillKitCopy, useKitCopy } from "@razzui/ui/theme/Language";
 
 export type ProfileDestination =
   | "dashboard"

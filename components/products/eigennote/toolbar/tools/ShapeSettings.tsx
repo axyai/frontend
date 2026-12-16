@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { ArrowRight, AudioWaveform, Axis3d, Braces, ChartSpline, Circle, Cone, Cuboid, Cylinder, Diamond, Globe, Hexagon, MessageSquare, Minus, RectangleHorizontal, Spline, Square, Star, Tent, TrendingUp, Triangle, Waves } from "@thry/ui/icons";
-import { Segmented } from "@thry/ui/inputs/Segmented";
+import { ArrowRight, AudioWaveform, Axis3d, Braces, ChartSpline, Circle, Cone, Cuboid, Cylinder, Diamond, Globe, Hexagon, MessageSquare, Minus, RectangleHorizontal, Spline, Square, Star, Tent, TrendingUp, Triangle, Waves } from "@razzui/ui/icons";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
 import {
   ColorSetting,
   ColorSettings,
@@ -20,7 +20,7 @@ import {
   type ToolIcon,
 } from "@/components/products/eigennote/toolbar/SettingControls";
 import { setToolField, shapeOptions, solidShapes, useToolSettings, type LineCap, type ShapeId } from "@/lib/eigennote/ToolSettings";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The Shapes tool's popover and quick row: Eigennote's 22 shapes as glyph tiles, in a seven-column grid in the popover and wrapping in the quick row, where N-gon adds its side count and the solids their back lines. Line and Arrow add Route, Straight or Elbow, which is the kit's (their ends bind to what they are drawn to, lib/eigennote/canvas/connectors.ts; beyond the port). */
 

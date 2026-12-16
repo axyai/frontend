@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
-import type { InlineMarks } from "@thry/ui/chat/Conversation";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Avatar } from "@thry/ui/people/Avatar";
+import type { InlineMarks } from "@razzui/ui/chat/Conversation";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Avatar } from "@razzui/ui/people/Avatar";
 import { listChatPeopleRows } from "@/lib/api/chats";
 import { listItems } from "@/lib/api/library";
 import { emptyLibraryQuery } from "@/lib/axya/LibraryAddress";
-import { FileText } from "@thry/ui/icons";
+import { FileText } from "@razzui/ui/icons";
 import { MENTION_PATTERN, detectMention, insertMention, mentionedPerson, type MentionMatch, type MentionPerson } from "@/lib/axya/Mentions";
 
 /* Naming a person in a chat (lib/axya/Mentions.ts holds the rules). The chat's page wraps its thread in MentionPeople, which reads everyone who can read the chat except the reader (GET /chats/:id/people); the composer opens MentionMenu over itself on "@" through useMentionMenu, and a sent message draws each `@username` of someone here as their name on a faint tint through useMentionMarks. A chat only its owner reads has nobody to name, so "@" stays a character. */

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, FileText, PenLine } from "@thry/ui/icons";
-import { Breadcrumbs } from "@thry/ui/navigation/Breadcrumbs";
+import { ArrowLeft, ArrowRight, FileText, PenLine } from "@razzui/ui/icons";
+import { Breadcrumbs } from "@razzui/ui/navigation/Breadcrumbs";
 import { docsProse } from "@/components/products/axya/site/DocsMdx";
 import { docEditHref, docGroupOf, docHref, docMarkdownHref, docNeighbors, type DocPage } from "@/lib/docs/content";
 

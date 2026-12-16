@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { RotateCw, WifiOff } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
+import { RotateCw, WifiOff } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { cn } from "@thry/ui/lib/utils";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Axya keeps the kit's failure state with one change: it stands on Axya's empty state (components/feedback/EmptyState.tsx, the field of drifting ASCII behind the words), so a page that could not load reads like Axya's empty pages. */
 /* What a page, a list, or a panel shows in place of content it could not load: the one failure state of the kit, so every product says it the same way. The title is "Could not load" and the thing, in the host's words (`what`: "the roadmap", "your chats"); under it the request's own sentence, or packages/ui/src/lib/failure.ts's when the request brought none or a browser's string; then Retry. Three sizes: `page` fills a content area, `panel` sits in a card or a narrow column, and `row` is one line for a sidebar or a strip, where the sentence moves to the title's place and the action is a quiet button. A host whose page still has content to show uses an Alert with the same title and Retry instead. */

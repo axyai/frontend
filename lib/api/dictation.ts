@@ -1,7 +1,7 @@
 import Cookies from "js-cookie";
 import { refreshAccessToken } from "@/lib/api-client";
 import { ApiError, retryAfterOf } from "@/lib/api/http";
-import { answeredWithError, unreachable } from "@thry/ui/lib/failure";
+import { answeredWithError, unreachable } from "@razzui/ui/lib/failure";
 import { API_URL } from "@/lib/site-urls";
 
 /* Dictation, POST /speech/transcribe (backend/src/speech/speech.controller.ts): one recorded clip in `audio` with its length in `duration_ms`, and its words back. Free on every plan and limited by rate only (429 with `retry_after`); 503 with `code: "speech_unavailable"` when nothing can transcribe. The clip is multipart, which lib/api/http.ts does not send, so this makes its own request with the same token and the same single refresh. Outside production the server may answer from its test transcriber, and says so in `transcriber`. */

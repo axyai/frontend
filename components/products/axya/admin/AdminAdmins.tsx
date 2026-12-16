@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { Button } from "@razzui/ui/buttons/Button";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { Avatar } from "@thry/ui/people/Avatar";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { Avatar } from "@razzui/ui/people/Avatar";
 import { adminApi, type AdminAdmin, type AdminAdmins as Admins } from "@/lib/api/admin";
 import { AdminSection, reasonOf, useAdminRead } from "@/components/products/axya/admin/AdminParts";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";

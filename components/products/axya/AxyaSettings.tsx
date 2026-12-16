@@ -2,30 +2,30 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Bell, BrainCircuit, ChartColumn, Cpu, HelpCircle, Plug, Trash2 } from "@thry/ui/icons";
-import { LinearGauge } from "@thry/ui/charts/LinearGauge";
+import { Bell, BrainCircuit, ChartColumn, Cpu, HelpCircle, Plug, Trash2 } from "@razzui/ui/icons";
+import { LinearGauge } from "@razzui/ui/charts/LinearGauge";
 import { readLimitsTable, type Entitlement, type LimitsTable, type MeasureUse } from "@/lib/api/usage";
 import { refreshPlanUsage, resetDay, sizeLabel, usePlanUsage } from "@/lib/axya/PlanUsage";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ConfirmDialog } from "@thry/ui/overlays/Confirm";
-import { CopyButton } from "@thry/ui/content/CopyButton";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ConfirmDialog } from "@razzui/ui/overlays/Confirm";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { SettingGroup, SettingRow, settingRow, settingRowLabel, type SettingsSection } from "@thry/ui/account/Settings";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { SettingGroup, SettingRow, settingRow, settingRowLabel, type SettingsSection } from "@razzui/ui/account/Settings";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { AxyaShell } from "@/components/products/axya/Shell";
-import { TrashButton } from "@thry/ui/buttons/ActionButtons";
+import { TrashButton } from "@razzui/ui/buttons/ActionButtons";
 import { BrandMark } from "@/components/products/Shared";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
+import { LogoMark } from "@razzui/ui/brand/Logo";
 import { SectionSkeleton, accountSections } from "@/components/products/ProductSettings";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { siteConfig } from "@/config/site";
 import { modelName } from "@/lib/ai/model-name";
 import {
@@ -51,7 +51,7 @@ import { signInHref } from "@/lib/account/redirect";
 import { formatTokens, providerBrands } from "@/lib/axya/Models";
 import { entryHref, openEntry } from "@/lib/navigation";
 import { retryTrash, useTrash } from "@/lib/axya/Trash";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { NotificationSettingsSection } from "@/components/products/axya/NotificationSettings";
 import { ConnectionsSection } from "@/components/products/axya/connections/ConnectionsSection";
 
@@ -63,7 +63,7 @@ const nameOf = (provider: string | null, id: string) => (provider === "local" ? 
 const failed = (title: string, reason: unknown) => toast({ title, description: errorMessage(reason), tone: "failure" });
 
 function Mark({ provider, className }: { provider: string; className?: string }) {
-  if (provider === "platform") return <ProductMark product="axya" className={cn("size-3.5 bg-current", className)} />;
+  if (provider === "platform") return <LogoMark className={cn("size-3.5 bg-current", className)} />;
   const brand = providerBrands[provider];
   if (brand) return <BrandMark brand={brand} paint className={cn("size-3.5", className)} />;
   return <Cpu className={cn("size-3.5", className)} aria-hidden="true" />;
@@ -808,7 +808,7 @@ export const axyaTrailingList = (): SettingsSection[] => [
 /* The rail's order: the account, then the plan, then the assistant, then what is left. Ten sections need no group headings. */
 const NAV_ORDER = ["profile", "appearance", "notifications", "security", "billing", "usage", "models", "connections", "trash", "help"];
 
-/* The account settings rail's item, as the settings dialog's rail draws it (@thry/ui/account/Settings, SettingsLayout), as a link. */
+/* The account settings rail's item, as the settings dialog's rail draws it (@razzui/ui/account/Settings, SettingsLayout), as a link. */
 const navItem =
   "sidebar-nav-item flex min-h-8 shrink-0 items-center gap-2 px-2 py-1.5 align-start [&>svg]:size-4 [&>svg]:shrink-0 @min-[880px]/content:w-full bg-transparent text-foreground border-0 rounded-(--radius) type-small whitespace-nowrap transition-[background-color,color] duration-(--motion-control-duration) ease-[ease] hover:bg-surface-hover focus-visible:bg-surface-hover data-[selected=true]:bg-surface-hover data-[selected=true]:font-semibold";
 

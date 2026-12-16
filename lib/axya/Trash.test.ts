@@ -11,8 +11,8 @@ const api = vi.hoisted(() => ({
   restoreTrashRow: vi.fn(),
 }));
 vi.mock("@/lib/api/trash", () => api);
-vi.mock("@thry/ui/feedback/Toast", () => ({ toast: vi.fn() }));
-vi.mock("@thry/ui/lib/failure", () => ({ failureSentence: (reason: unknown, fallback = "The server could not be reached.") => (reason instanceof Error && reason.message) || fallback }));
+vi.mock("@razzui/ui/feedback/Toast", () => ({ toast: vi.fn() }));
+vi.mock("@razzui/ui/lib/failure", () => ({ failureSentence: (reason: unknown, fallback = "The server could not be reached.") => (reason instanceof Error && reason.message) || fallback }));
 
 const row = (kind: TrashRow["kind"], id: string, overrides: Partial<TrashRow> = {}): TrashRow => ({
   kind,
@@ -77,7 +77,7 @@ describe("the trash store", () => {
 
   it("counts again, quietly, after something is moved to the trash, and keeps the old count without a word when that read fails", async () => {
     const store = await freshStore([row("chat", "a")]);
-    const { toast } = await import("@thry/ui/feedback/Toast");
+    const { toast } = await import("@razzui/ui/feedback/Toast");
     expect(store.trashState().items).toHaveLength(1);
     api.listTrashRows.mockResolvedValue({ items: [row("chat", "a"), row("paper", "p")], retention_days: 30 });
     store.movedToTrashToast({ kind: "paper", id: "p", title: "Paper" });

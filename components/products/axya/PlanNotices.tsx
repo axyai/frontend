@@ -1,7 +1,7 @@
 "use client";
 
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Button } from "@thry/ui/buttons/Button";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Button } from "@razzui/ui/buttons/Button";
 import type { PlanLimitRefusal } from "@/lib/api/usage";
 import { countedProvider, messagesLeftIfFew, openPlans, resetDay, usePlanUsage } from "@/lib/axya/PlanUsage";
 import { useChatModels } from "@/lib/axya/ChatModels";

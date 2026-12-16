@@ -1,33 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, ExternalLink, MessageSquarePlus, MoreHorizontal, Pencil, Plus, Trash2, X } from "@thry/ui/icons";
-import { StarButton } from "@thry/ui/buttons/ActionButtons";
-import { Button } from "@thry/ui/buttons/Button";
-import { CodeSnippet } from "@thry/ui/content/CodeSnippet";
-import { CopyButton } from "@thry/ui/content/CopyButton";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Alert } from "@thry/ui/feedback/Alert";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { BookOpen, ExternalLink, MessageSquarePlus, MoreHorizontal, Pencil, Plus, Trash2, X } from "@razzui/ui/icons";
+import { StarButton } from "@razzui/ui/buttons/ActionButtons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { CodeSnippet } from "@razzui/ui/content/CodeSnippet";
+import { CopyButton } from "@razzui/ui/content/CopyButton";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Alert } from "@razzui/ui/feedback/Alert";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { SaveStatus, type SaveState } from "@thry/ui/feedback/SaveStatus";
-import { Field } from "@thry/ui/inputs/Field";
-import { InlineCreate } from "@thry/ui/inputs/InlineCreate";
-import { Input } from "@thry/ui/inputs/Input";
-import { StatusPicker } from "@thry/ui/inputs/StatusCycle";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { ColorDot } from "@thry/ui/pickers/ColorSelect";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { SaveStatus, type SaveState } from "@razzui/ui/feedback/SaveStatus";
+import { Field } from "@razzui/ui/inputs/Field";
+import { InlineCreate } from "@razzui/ui/inputs/InlineCreate";
+import { Input } from "@razzui/ui/inputs/Input";
+import { StatusPicker } from "@razzui/ui/inputs/StatusCycle";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { ColorDot } from "@razzui/ui/pickers/ColorSelect";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { exportLibrary, type LibraryItem, type LibraryOverview, type ReadStatus } from "@/lib/api/library";
 import { folderPath, plainReference, READ_STATES } from "@/lib/axya/Library";
 import type { LibraryState } from "@/lib/axya/LibraryState";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { readerHref } from "@/components/products/axya/PdfDocuments";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A saved paper, in the pane beside the list (a sheet on a phone): what it is (title and abstract with their mathematics typeset, every author, where it appeared, its DOI and arXiv id with the category), what to do with it (open the PDF in the reader when it is in a chat, else add it to a chat; open it at the publisher), what the person keeps about it (reading state, star, tags, folders, and a note written in Markdown with TeX, typeset as it is written and saved a moment after the last key), and how to cite it (the library's citation key, the BibTeX entry exactly as an export writes it, and a plain reference in the style of the AMS journals). */
 

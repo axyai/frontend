@@ -1,18 +1,18 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { BarChart } from "@thry/ui/charts/BarChart";
-import { BarList } from "@thry/ui/charts/BarList";
-import { DataTable, type DataTableColumn } from "@thry/ui/data-display/DataTable";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { Badge, type BadgeTone } from "@thry/ui/feedback/Badge";
+import { BarChart } from "@razzui/ui/charts/BarChart";
+import { BarList } from "@razzui/ui/charts/BarList";
+import { DataTable, type DataTableColumn } from "@razzui/ui/data-display/DataTable";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { Badge, type BadgeTone } from "@razzui/ui/feedback/Badge";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Pagination } from "@thry/ui/navigation/Pagination";
-import { SearchField } from "@thry/ui/navigation/SearchResults";
-import { Select } from "@thry/ui/pickers/Select";
+import { Pagination } from "@razzui/ui/navigation/Pagination";
+import { SearchField } from "@razzui/ui/navigation/SearchResults";
+import { Select } from "@razzui/ui/pickers/Select";
 import { adminInsightsApi, type AdminBilling as Billing, type AdminInvoice, type SubscriptionState } from "@/lib/api/admin-insights";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 import { capital, count, formatDay, PersonLink, Row, RowList, settled } from "@/components/products/axya/admin/AdminInsightParts";
 import { AdminLink, AdminPage, AdminSection, FigureGrid, formatCount, formatMoney, planHue, planName, useAdminRead } from "@/components/products/axya/admin/AdminParts";

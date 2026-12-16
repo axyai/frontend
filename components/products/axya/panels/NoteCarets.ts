@@ -1,5 +1,5 @@
-import { avatarTone } from "@thry/ui/people/Avatar";
-import { personHue } from "@thry/ui/people/Presence";
+import { avatarTone } from "@razzui/ui/people/Avatar";
+import { personHue } from "@razzui/ui/people/Presence";
 
 /* The other people's carets and selections in a note edited together, in each person's own hue (avatarTone, the hue their avatar, the board's cursors, and Presence's SelectionHighlight wear), with their name on a tag over the caret. The editor's collaboration extension builds these outside React, so they are plain elements carrying the same token classes. The name comes from the server, which sets it from the person's account. */
 

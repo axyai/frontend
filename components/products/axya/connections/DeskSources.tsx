@@ -2,7 +2,7 @@
 
 import { PanelFoot } from "@/components/products/axya/panels/PanelParts";
 import { useEffect, useRef } from "react";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { FileViewer, type FilePlace } from "@/components/products/axya/connections/FileViewer";
 import { SourcesList } from "@/components/products/axya/connections/SourcesList";
 import { readChatPdfs, showChatPdf } from "@/components/products/axya/PdfDocuments";

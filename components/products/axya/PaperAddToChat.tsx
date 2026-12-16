@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, MessageSquare } from "@thry/ui/icons";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { Alert } from "@thry/ui/feedback/Alert";
+import { ExternalLink, MessageSquare } from "@razzui/ui/icons";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { Alert } from "@razzui/ui/feedback/Alert";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { RadioGroup } from "@thry/ui/inputs/RadioGroup";
-import { SearchField } from "@thry/ui/navigation/SearchResults";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
+import { RadioGroup } from "@razzui/ui/inputs/RadioGroup";
+import { SearchField } from "@razzui/ui/navigation/SearchResults";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
 import { errorMessage } from "@/lib/api/http";
 import { paperImportOf, type PaperRow } from "@/lib/api/papers";
 import { fetchArxivPdf, fetchDoiPdf } from "@/lib/api/pdfs";

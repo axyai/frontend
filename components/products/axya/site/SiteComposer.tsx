@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowUp, Mic, Paperclip } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
+import { ArrowUp, Mic, Paperclip } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
 import { composerClass, composerInput, composerSend, composerToolbar } from "@/components/products/axya/ChatPanel";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The app's composer as a picture, drawn with ChatPanel's own composer classes: the chips a message carries, the field's text or its placeholder, then attach, the microphone, the model, and Send, exactly the controls a chat in the app has (no research modes, which the app does not offer). The host shows it inside something inert, or passes `onSend` to make Send a real button of its demo. */
 export function SiteComposer({ text, placeholder = "Message Axya", context, model, onSend, className }: { text?: string; placeholder?: string; context?: ReactNode; model?: ReactNode; onSend?: () => void; className?: string }) {

@@ -2,20 +2,22 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { AxyaAccountAdapter } from "@/components/app/AccountAdapter";
 import { NavigationBridge } from "@/components/app/NavigationBridge";
-import { ThemeProvider } from "@thry/ui/theme/ThemeProvider";
+import { BrandProvider } from "@razzui/ui/brand/Logo";
+import { ThemeProvider } from "@razzui/ui/theme/ThemeProvider";
+import { axya } from "@/config/brands";
 import { siteConfig } from "@/config/site";
-import { RADIUS_STORAGE_KEY, serializeAppearanceScript } from "@thry/ui/lib/themes";
-import { WORKSPACE_STORAGE_KEY, serializeWorkspaceScript, type ShellVariant } from "@thry/ui/lib/workspace";
+import { RADIUS_STORAGE_KEY, serializeAppearanceScript, serializeEarlierSettings } from "@razzui/ui/lib/themes";
+import { WORKSPACE_STORAGE_KEY, serializeWorkspaceScript, type ShellVariant } from "@razzui/ui/lib/workspace";
 import "@/lib/polyfills/promise-with-resolvers";
 import "katex/dist/katex.min.css";
 /* The kit typesets its math (content/Math) with its own KaTeX, a newer release whose markup renamed several classes, so its stylesheet comes too; the two share every rule they both have, and Axya's own KaTeX (the docs' rehype-katex, the editor's math) keeps the stylesheet above. */
-import "../node_modules/@thry/ui/node_modules/katex/dist/katex.min.css";
+import "../node_modules/@razzui/ui/node_modules/katex/dist/katex.min.css";
 import "@/app/globals.css";
 
 /* Inter, TeXeR's interface face (SIL Open Font License), served by Next from Google Fonts at build time, so no font file is kept in the repository. */
 const sans = Inter({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
+  variable: "--font-interface",
   display: "swap",
 });
 
@@ -40,14 +42,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" data-theme="dark" data-mode="dark" className={`${sans.variable} dark`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: axyaAppearance + serializeAppearanceScript() + axyaFallback + serializeWorkspaceScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: serializeEarlierSettings() + axyaAppearance + serializeAppearanceScript() + axyaFallback + serializeWorkspaceScript() }} />
       </head>
       <body>
         <ThemeProvider>
-          <AxyaAccountAdapter>
-            <NavigationBridge />
-            {children}
-          </AxyaAccountAdapter>
+          <BrandProvider brand={axya}>
+            <AxyaAccountAdapter>
+              <NavigationBridge />
+              {children}
+            </AxyaAccountAdapter>
+          </BrandProvider>
         </ThemeProvider>
       </body>
     </html>

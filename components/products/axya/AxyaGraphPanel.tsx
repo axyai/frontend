@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type Ref, type RefObject } from "react";
-import { History, House, Plus, Scan, ZoomIn, ZoomOut } from "@thry/ui/icons";
-import { TrashButton } from "@thry/ui/buttons/ActionButtons";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Button } from "@thry/ui/buttons/Button";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { ColorSelect, hues, swatchProps, type Hue, colorSwatch } from "@thry/ui/pickers/ColorSelect";
-import { Math as Tex } from "@thry/ui/content/Math";
-import { MathField } from "@thry/ui/inputs/MathField";
-import { LiveCursorLayer } from "@thry/ui/people/Presence";
-import { SaveStatus, type SaveState } from "@thry/ui/feedback/SaveStatus";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Toolbar, ToolbarButton } from "@thry/ui/buttons/Toolbar";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
-import { ReorderList } from "@thry/ui/motion/ReorderList";
+import { History, House, Plus, Scan, ZoomIn, ZoomOut } from "@razzui/ui/icons";
+import { TrashButton } from "@razzui/ui/buttons/ActionButtons";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { ColorSelect, hues, swatchProps, type Hue, colorSwatch } from "@razzui/ui/pickers/ColorSelect";
+import { Math as Tex } from "@razzui/ui/content/Math";
+import { MathField } from "@razzui/ui/inputs/MathField";
+import { LiveCursorLayer } from "@razzui/ui/people/Presence";
+import { SaveStatus, type SaveState } from "@razzui/ui/feedback/SaveStatus";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Toolbar, ToolbarButton } from "@razzui/ui/buttons/Toolbar";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
+import { ReorderList } from "@razzui/ui/motion/ReorderList";
 import { GraphPlot, type GraphPlotExpression } from "@/components/products/axya/GraphPlot";
 import { parseGraphLines, type GraphNotPlotted, type Viewport } from "@/lib/axya/artifacts/Expression";
 import { axyaPanelPeople } from "@/lib/axya/ChatPeople";
@@ -34,9 +34,9 @@ import {
 } from "@/lib/axya/GraphPanelState";
 import { currentAxyaPanelVersion, saveAxyaPanelVersion, setAxyaPanelEditing, useAxyaPanelHistory } from "@/lib/axya/PanelVersions";
 import { matchesShortcut } from "@/lib/eigennote/canvas/keys";
-import { usePlatform } from "@thry/ui/lib/keys";
+import { usePlatform } from "@razzui/ui/lib/keys";
 import { PRESENCE_TICK, useSimulatedCursors } from "@/lib/presence/useSimulatedPresence";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The chat's Graph panel, a port of the product's DesmosArtifact as it sits in PanelsSidebar, on the kit's one plot (GraphPlot) and parser (lib/axya/artifacts/Expression.ts) instead of Desmos. The same two header rows as every panel sit above the A4 frame region: Graph, the version, and the save state, then a toolbar (Add expression, Zoom in, Zoom out, Zoom to fit, Reset view). The body is a container query on the frame region: the expression list above the plot when narrow, a 13rem column beside it from 520px. Each expression is a ReorderList row (drag by the grip, or lift it from the keyboard) with its hue (ColorSelect over the ten `--hue-*` tokens), its LaTeX typeset until it is pressed (or Enter or F2 on it), when it becomes a MathField: Enter commits and opens a new row below, Backspace in an empty field removes the row and goes to the one above, ArrowUp on the first line and ArrowDown on the last move between rows, Escape reverts, and leaving the field commits. A line the plot cannot draw says why under it ("Not plotted: slider"). Saving follows the product's usePanelContent with Desmos's 2 second change debounce: an edit marks the panel unsaved and puts Maryam Mirzakhani among the history's editors (so History's Restore waits), and a save 2 seconds after the last change, on Mod+S, or when the panel goes appends a version through lib/axya/PanelVersions.ts, which History shows at once. With nothing unsaved the panel follows the current version, so a restore made in History shows here. The view (pan and zoom) is not part of a save; Reset view returns to the saved version's viewport. With `presence`, Henri Poincaré (lib/axya/ChatPeople.ts) moves his pointer over the plot in plot fractions. `saving` simulates a slow or refused save for the library. Not ported: Desmos itself (sliders, implicit curves, lists, polar), one history per chat, and Yjs sync. */
 
@@ -343,7 +343,8 @@ export function AxyaGraphPanel({
           <div className="@container/graph-panel w-full min-w-0">
             <div className="grid grid-cols-1 items-start gap-3 @min-[520px]/graph-panel:grid-cols-[13rem_minmax(0,1fr)]">
               <ReorderList
-                className="axya-graph-panel-list [&_ul]:gap-y-1"
+                className="[&_ul]:gap-y-1"
+                itemClassName="p-1 gap-1 rounded-(--radius-popover)"
                 label="Expressions"
                 items={rows}
                 getKey={(entry) => entry.id}

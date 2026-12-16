@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Segmented } from "@thry/ui/inputs/Segmented";
-import type { MenuItem } from "@thry/ui/overlays/Menu";
-import { elementCenter, useThemeReveal } from "@thry/ui/theme/ThemeToggle";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
+import type { MenuItem } from "@razzui/ui/overlays/Menu";
+import { elementCenter, useThemeReveal } from "@razzui/ui/theme/ThemeToggle";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 
 /* Axya has two palettes, Dark and Light (its own values, in app/globals.css), so its theme controls offer only those two, each with the sun and moon glyph that turns between them, where the kit's controls list all six of its palettes. Both switch through the kit's circular reveal (useThemeReveal). */
 const AXYA_THEMES = ["dark", "light"];

@@ -2,17 +2,17 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Hash, Menu, Search } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Kbd } from "@thry/ui/foundations/Kbd";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { CommandPalette, type CommandItem, type CommandKind } from "@thry/ui/navigation/CommandPalette";
-import { SidebarNav, type SidebarNavItem } from "@thry/ui/navigation/SidebarNav";
-import { MobileToc, TableOfContents, type TocItem } from "@thry/ui/navigation/TableOfContents";
-import { Drawer } from "@thry/ui/overlays/Drawer";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { BookOpen, Hash, Menu, Search } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Kbd } from "@razzui/ui/foundations/Kbd";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { CommandPalette, type CommandItem, type CommandKind } from "@razzui/ui/navigation/CommandPalette";
+import { SidebarNav, type SidebarNavItem } from "@razzui/ui/navigation/SidebarNav";
+import { MobileToc, TableOfContents, type TocItem } from "@razzui/ui/navigation/TableOfContents";
+import { Drawer } from "@razzui/ui/overlays/Drawer";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import { docBySlug, docGroups, docHref, docSlugOf } from "@/lib/docs/content";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The docs inside the site frame: on a wide frame the guides' sidebar on the start side, the page in the middle, and its contents ("On this page") on the end side, both sidebars staying put while the page scrolls; below 1000px of the column the contents fold into a bar over the page that follows the reader, and below 720px the sidebar goes into the kit's sheet, opened from that bar. Everything is read from content/docs.json (lib/docs/content.ts). The search is the kit's CommandPalette over every page's title, description, keywords, and headings; Mod+K, or / when no field has focus, opens it from anywhere in the docs. The page scrolls inside the frame, not the window, so the contents watch the frame's scroller. */
 

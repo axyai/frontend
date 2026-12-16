@@ -1,7 +1,7 @@
 /* The fixtures the public site shows Axya with: one research conversation about the smallest gaps between eigenvalues of Wigner matrices, the papers it cites (real papers, cited with their real authors, venues, and years; each passage paraphrases the paper's abstract), the people in the chat (historical mathematicians), and the reader's projects and chats in the sidebar. Nothing here is fetched or sent anywhere. */
 
 import type { ChatMessage } from "@/components/products/axya/ChatPanel";
-import type { ReferenceSource } from "@thry/ui/content/References";
+import type { ReferenceSource } from "@razzui/ui/content/References";
 import type { ContextItem } from "@/lib/axya/ContextItems";
 
 export const demoReader = { name: "Maryam Mirzakhani", plan: "Pro plan" };

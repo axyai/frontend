@@ -1,17 +1,17 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { FileText, MessageSquarePlus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { MathText } from "@thry/ui/content/Math";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { FileText, MessageSquarePlus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { MathText } from "@razzui/ui/content/Math";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { projectRow } from "@/components/lists/ResourceList";
 import { PaperCite } from "@/components/products/axya/PaperCite";
 import { PaperSave } from "@/components/products/axya/PaperSave";
 import { PAPER_SOURCE_NAMES, type PaperRow, type PaperSourceId } from "@/lib/api/papers";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* One paper found by search or lookup, drawn as a list row like every other list's: its title (a link to where it is published, in a new tab), its people, year, and venue on the muted line under it, the abstract held to two lines with Show more, and a last line with the indexes that found it (each a chip with its hue inside), the arXiv category, whether it is free to read, how often it is cited, and its actions (PDF, Save, Cite, Add to chat). */
 

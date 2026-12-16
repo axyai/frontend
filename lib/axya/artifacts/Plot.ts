@@ -1,4 +1,4 @@
-import type { ChartHue } from "@thry/ui/charts/ChartFrame";
+import type { ChartHue } from "@razzui/ui/charts/ChartFrame";
 import { compileFormula, evaluateFormula, readConstants, type Scope } from "./Formula";
 import { failed, finite, isRecord, readJsonObject, text, type Read } from "./Json";
 

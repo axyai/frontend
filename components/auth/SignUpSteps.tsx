@@ -1,6 +1,6 @@
 "use client";
 
-import { Stepper } from "@thry/ui/navigation/Stepper";
+import { Stepper } from "@razzui/ui/navigation/Stepper";
 import type { AuthStep } from "@/components/auth/AuthFlow";
 
 /* The three steps of signing up (the address, a name and a username, the emailed code), the current one marked, so the form never surprises. */

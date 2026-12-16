@@ -1,4 +1,4 @@
-import type { LevelSource } from "@thry/ui/lib/voice";
+import type { LevelSource } from "@razzui/ui/lib/voice";
 import { DICTATION_LIMIT_MS, DICTATION_SHORTEST_MS, dictationNotice, idleDictation, stepDictation, type DictationEffect, type DictationEvent, type DictationFailure, type DictationPhase, type DictationState } from "./machine";
 
 /* One composer's dictation: the state machine (machine.ts) joined to the things it acts on, each handed in as a port so the whole flow runs in a test with no browser. It holds the open microphone, the request in flight, and a clip kept for Retry, all in memory and nowhere else; cancelling, finishing, or disposing lets go of them. */

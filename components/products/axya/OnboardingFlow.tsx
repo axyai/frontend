@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Code2, FileText, Network, PenLine } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { PresenceStack, TypingIndicator } from "@thry/ui/people/Presence";
+import { Code2, FileText, Network, PenLine } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { PresenceStack, TypingIndicator } from "@razzui/ui/people/Presence";
 import { finishAxyaOnboarding } from "@/lib/axya/Onboarding";
 import { highlightColors } from "@/lib/axya/PdfAnnotations";
 

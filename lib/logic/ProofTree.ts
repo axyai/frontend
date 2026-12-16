@@ -1,5 +1,5 @@
 import { failed, isRecord, readJsonObject, type Read } from "../axya/artifacts/Json";
-import { formulaTex, parseFormula, type Formula } from "@thry/ui/lib/logic/Propositional";
+import { formulaTex, parseFormula, type Formula } from "@razzui/ui/lib/logic/Propositional";
 import { checkStep, connectives, discharging, ruleTex, type StepCheck, type StepPart } from "./Rules";
 
 /* Proof trees from a nested JSON object: natural deduction in Gentzen's layout (each node a formula, the rule on its line, assumptions in brackets with the label of the rule that discharges them) and the sequent calculus (each node a sequent Γ ⊢ Δ). The shape is checked (every labelled assumption discharged below it, every inner step naming a rule, every leaf of a sequent proof an axiom), and each step whose rule is propositional is checked to be an instance of it; a step that is not is flagged with a sentence, and a rule outside the checked set is marked as not checked. No React. */

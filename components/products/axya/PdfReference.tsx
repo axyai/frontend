@@ -1,8 +1,8 @@
 "use client";
 
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { MathText } from "@thry/ui/content/Math";
-import { cn } from "@thry/ui/lib/utils";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { MathText } from "@razzui/ui/content/Math";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Ported from Axya's chat/PDFReferenceInline: a passage from a PDF quoted in a message, as a card that opens the PDF panel at its page. The product has the component but no page renders it yet; here a user message shows one for each passage the PDF panel's Add to chat put in the draft. */
 

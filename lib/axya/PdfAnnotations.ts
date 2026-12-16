@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { toast } from "@thry/ui/feedback/Toast";
+import { toast } from "@razzui/ui/feedback/Toast";
 import { createHighlightRow, deleteHighlightRow, listHighlightRows, updateHighlightRow, type HighlightRow } from "@/lib/api/pdfs";
 
 /* Ported from Axya's frontend/lib/highlight-colors.ts and hooks/usePDFPanel.ts: six named highlight colors, highlights that are either plain or carry a comment, and one list per PDF, saved through the backend's highlight routes (below). */

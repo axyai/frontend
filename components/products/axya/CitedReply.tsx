@@ -1,11 +1,11 @@
 "use client";
 
 import { Fragment, type ReactNode } from "react";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { InlineCitation, chatReply } from "@thry/ui/chat/Conversation";
-import { useStreamRelease } from "@thry/ui/motion/StreamingText";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { InlineCitation, chatReply } from "@razzui/ui/chat/Conversation";
+import { useStreamRelease } from "@razzui/ui/motion/StreamingText";
 import type { AxyaSiteSource } from "@/lib/axya/Site";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A reply that cites its sources by name ("Local law") instead of by number, for Axya's site, which numbers nothing. It is drawn as Conversation's MessageMarkdown draws a reply: content/Markdown in the reply's reading size, paced by StreamingText's useStreamRelease while `streaming` (the even pace under Full, as it arrives under Reduced, whole under Off), with each `[@key]` in the text turned into Conversation's InlineCitation chip for that source through Markdown's transformText, so hovering a chip previews its passage and pressing it opens the card. A citation still arriving waits off screen until its closing bracket, so a half-written chip never shows as text. */
 

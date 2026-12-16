@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseFitch } from "./Fitch";
 import { parseProofTree, checkSequentStep, parseSequent, canonicalSequentRule } from "./ProofTree";
-import { parseFormula } from "@thry/ui/lib/logic/Propositional";
+import { parseFormula } from "@razzui/ui/lib/logic/Propositional";
 import { canonicalRule, checkStep } from "./Rules";
 
 const f = (source: string) => {

@@ -1,24 +1,24 @@
 "use client";
 
-import { TabStrip, tabItems } from "@thry/ui/navigation/Tabs";
+import { TabStrip, tabItems } from "@razzui/ui/navigation/Tabs";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { Copy, MessageSquarePlus } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { CodeSnippet } from "@thry/ui/content/CodeSnippet";
+import { Copy, MessageSquarePlus } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { CodeSnippet } from "@razzui/ui/content/CodeSnippet";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Markdown } from "@thry/ui/content/Markdown";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
+import { Markdown } from "@razzui/ui/content/Markdown";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { ProviderMark } from "@/components/products/axya/connections/ProviderMark";
 import { readSourceFile, type SourceFileView } from "@/lib/api/connections";
 import { fileQuoteOf, type FileQuote } from "@/lib/axya/connections/ChatSources";
 import { findPassage, percentRects } from "@/components/products/axya/PdfLocate";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import type { HighlightRect } from "@/lib/axya/PdfAnnotations";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* A linked file, read only: its source with line numbers, the cited lines marked and brought into view; Markdown can be read typeset instead, with its mathematics; a PDF kept with a project is drawn page by page and opened on the cited page. A citation opens the version it quoted, so a version that has since been replaced says so and leads to the current one. In a chat, lines chosen in the source offer Copy and Add to chat under the selection, as a transcript's do; the quote carries the file and its lines. */
 

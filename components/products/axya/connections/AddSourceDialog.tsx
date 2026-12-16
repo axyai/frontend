@@ -1,24 +1,24 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronRight, Folder } from "@thry/ui/icons";
-import { BusyButton } from "@thry/ui/buttons/BusyButton";
-import { Button } from "@thry/ui/buttons/Button";
-import { Checkbox } from "@thry/ui/inputs/Checkbox";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { FileGlyph } from "@thry/ui/content/CodeSnippet";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
+import { ChevronRight, Folder } from "@razzui/ui/icons";
+import { BusyButton } from "@razzui/ui/buttons/BusyButton";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Checkbox } from "@razzui/ui/inputs/Checkbox";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { FileGlyph } from "@razzui/ui/content/CodeSnippet";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
 import { LoadFailure } from "@/components/feedback/LoadFailure";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Segmented } from "@thry/ui/inputs/Segmented";
-import { Select } from "@thry/ui/pickers/Select";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
+import { Select } from "@razzui/ui/pickers/Select";
 import { Skeleton } from "@/components/feedback/EmptyState";
 import { listBranches, listPlaces, previewLink, type LinkKind, type LinkTarget, type LinkedSource, type Owner, type Place, type Places, type Preview, type ProviderView } from "@/lib/api/connections";
 import { fileSize, linkSource } from "@/lib/axya/connections/LinkedSources";
-import { failureSentence } from "@thry/ui/lib/failure";
-import { cn } from "@thry/ui/lib/utils";
+import { failureSentence } from "@razzui/ui/lib/failure";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Choosing what to add from a connected provider: a repository at a branch, with a path filter and a list of what it would read, or a folder's files, opened like a file dialog, where a folder is linked whole or files are ticked one by one. Adding links it to the chat or the project and starts the read; the dialog closes on the link, whose progress shows where the sources are listed. Google Drive has no dialog here: its files are picked in Google's own window. */
 

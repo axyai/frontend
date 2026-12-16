@@ -1,13 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Check } from "@thry/ui/icons";
-import { annualSaving, formatMoney, type BillingPeriod, type PricingPlan } from "@thry/ui/account/PricingPlans";
-import { Badge } from "@thry/ui/feedback/Badge";
-import { Segmented } from "@thry/ui/inputs/Segmented";
-import { SlotText } from "@thry/ui/motion/SlotText";
+import { Check } from "@razzui/ui/icons";
+import { annualSaving, formatMoney, type BillingPeriod, type PricingPlan } from "@razzui/ui/account/PricingPlans";
+import { Badge } from "@razzui/ui/feedback/Badge";
+import { Segmented } from "@razzui/ui/inputs/Segmented";
+import { SlotText } from "@razzui/ui/motion/SlotText";
 import { axyaPlanPrice, axyaPricing, axyaYearlyCharge } from "@/lib/axya/Plans";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Axya's plan cards for the site, the pricing page's and the students page's, drawn in the account plans' own language at the site's size: quiet tinted wells, the recommended plan the one raised and lit card with the primary action and the Recommended badge, the Monthly or Annual switch naming the saving in its Annual pill, and a yearly price shown after the struck regular charge. Each card is a bordered card, the recommended one raised and lit; its rows (name with the badge, line, price, billing, a full-width action, then one list: the messages and the upload the server counts, then what the plan adds over the one below, and on Free what every plan does) sit level across the row through a subgrid, whatever the copy. Audio and video stay in the comparison, as rows. `student` shows half of each price after the regular one, struck. */
 

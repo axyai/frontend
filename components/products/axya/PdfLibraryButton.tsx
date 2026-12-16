@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Bookmark } from "@thry/ui/icons";
+import { Bookmark } from "@razzui/ui/icons";
 import { BookmarkCheck } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { toast } from "@thry/ui/feedback/Toast";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { Textarea } from "@thry/ui/inputs/Textarea";
-import { Dialog } from "@thry/ui/overlays/Modal";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Button } from "@razzui/ui/buttons/Button";
+import { toast } from "@razzui/ui/feedback/Toast";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Textarea } from "@razzui/ui/inputs/Textarea";
+import { Dialog } from "@razzui/ui/overlays/Modal";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { libraryForPdf, saveItem, saveOwnItem, type LibraryItem } from "@/lib/api/library";
 import { rememberSaved } from "@/lib/axya/LibrarySaved";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 import { openEntry } from "@/lib/navigation";
 
 /* The reader's quiet link to the library, beside Add a PDF: for the paper open in the reader, a filled bookmark when it is in the person's library (a press opens it there), else Save to library. A PDF brought in from arXiv or by its DOI is saved by that identifier, with the details the indexes give; a PDF the person uploaded is described in a short form (its title and authors start as the file names them in its own details, else the title starts as the file's name), and the saved paper opens this PDF in the reader. */

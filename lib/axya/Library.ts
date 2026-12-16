@@ -1,4 +1,4 @@
-import type { StatusState } from "@thry/ui/inputs/StatusCycle";
+import type { StatusState } from "@razzui/ui/inputs/StatusCycle";
 import type { LibraryFolder, LibraryItem, LibraryPaper, ReadStatus } from "@/lib/api/library";
 
 /* The library page's pure helpers: how a saved paper's place of publication, people, and reference read, and the folder tree from the flat list the server sends. */

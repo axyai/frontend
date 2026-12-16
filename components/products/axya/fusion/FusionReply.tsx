@@ -2,9 +2,9 @@
 
 import { useMemo, type ReactNode } from "react";
 import { GitMerge } from "@/components/AxyaIcons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Menu } from "@thry/ui/overlays/Menu";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Menu } from "@razzui/ui/overlays/Menu";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import type { ChatMessage, ChatReplyRequest } from "@/components/products/axya/ChatPanel";
 import { FusionLanes } from "@/components/products/axya/fusion/FusionLanes";
 import { FusionContext } from "@/components/products/axya/fusion/FusionParts";

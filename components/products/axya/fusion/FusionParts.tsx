@@ -3,12 +3,12 @@
 import { createContext, useContext } from "react";
 import { parseClaims, type DraftLabel, type FusionRecord } from "@/lib/axya/fusion/FusionFormat";
 import { BrandMark } from "@/components/products/Shared";
-import { ProductMark } from "@thry/ui/brand/ProductLogo";
+import { LogoMark } from "@razzui/ui/brand/Logo";
 import { modelProviders, providerBrands, type ModelProvider } from "@/lib/axya/Models";
 
 export { shortNames } from "@/lib/axya/fusion/FusionFormat";
 import type { FusionRun } from "@/lib/axya/fusion/FusionRuns";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The small shared pieces of Fusion on the page: each model's mark (its provider's own logo, as the model picker draws it), a lane's mark, a row of them, and the context a fused reply's marks and disagreement blocks read their models from. A model is told by its logo and its name, never by a colour of its own. */
 
@@ -17,7 +17,7 @@ export function ModelMark({ provider, className }: { provider?: string; classNam
   if (provider === "axya")
     return (
       <span aria-hidden="true" className="contents">
-        <ProductMark product="axya" className={cn("size-4 bg-current", className)} />
+        <LogoMark className={cn("size-4 bg-current", className)} />
       </span>
     );
   const brand = provider ? (providerBrands[provider] ?? modelProviders[provider as ModelProvider]?.brand) : undefined;

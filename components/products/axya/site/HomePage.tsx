@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { ArrowRight } from "@thry/ui/icons";
+import { ArrowRight } from "@razzui/ui/icons";
 import { ClosingCall } from "@/components/products/axya/site/ClosingCall";
 import { HomeBento } from "@/components/products/axya/site/HomeBento";
 import { HomeHero } from "@/components/products/axya/site/HomeHero";

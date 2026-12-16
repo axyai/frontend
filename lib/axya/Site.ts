@@ -23,7 +23,7 @@ export const axyaPages = {
 
 export type AxyaPageId = keyof typeof axyaPages;
 
-/* The picture a shared link shows: the brand's Open Graph banner (the lockup over the home page's title on the dark ground) at public/og/axya.png, twice the size link previews ask for. */
+/* The picture a shared link shows: the brand's Open Graph banner (the icon over the home page's title on the dark ground) at public/og/axya.png, twice the size link previews ask for. */
 const axyaShareImage = { url: "/og/axya.png", width: 2400, height: 1260, alt: "Axya: research at the speed of thought" };
 
 /* A page's metadata from the registry above, with its canonical address and the share picture. */

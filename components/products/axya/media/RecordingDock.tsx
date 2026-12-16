@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { Pause, Play } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Tooltip, TooltipGroup } from "@thry/ui/overlays/Tooltip";
-import { useShellControls } from "@thry/ui/workspace/Shell";
+import { Pause, Play } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Tooltip, TooltipGroup } from "@razzui/ui/overlays/Tooltip";
+import { useShellControls } from "@razzui/ui/workspace/Shell";
 import { onRecorderCard, recorderCardShown } from "@/components/products/axya/media/MediaDesk";
 import { showRecordings } from "@/lib/axya/media/MediaOpen";
 import { finishLecture, lectureElapsed, pauseLecture, resumeLecture, useLecture } from "@/lib/axya/media/Recorder";

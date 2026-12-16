@@ -2,21 +2,21 @@
 
 import { useId, useSyncExternalStore } from "react";
 import { GitMerge } from "@/components/AxyaIcons";
-import { SlidersHorizontal } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { SectionLabel } from "@thry/ui/foundations/SectionLabel";
-import { Checkbox } from "@thry/ui/inputs/Checkbox";
-import type { MenuSection } from "@thry/ui/overlays/Menu";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { Select } from "@thry/ui/pickers/Select";
-import { PaneFooter } from "@thry/ui/workspace/Pane";
+import { SlidersHorizontal } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { SectionLabel } from "@razzui/ui/foundations/SectionLabel";
+import { Checkbox } from "@razzui/ui/inputs/Checkbox";
+import type { MenuSection } from "@razzui/ui/overlays/Menu";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { Select } from "@razzui/ui/pickers/Select";
+import { PaneFooter } from "@razzui/ui/workspace/Pane";
 import { LaneDot } from "@/components/products/axya/fusion/FusionParts";
 import { candidateOf, chooseFusion, setFusionLineup, useFusionChoice } from "@/lib/axya/fusion/FusionChoice";
 import { DRAFT_LABELS } from "@/lib/axya/fusion/FusionFormat";
 import { openPlans } from "@/lib/axya/PlanUsage";
 import { openAxyaSettings } from "@/lib/axya/SettingsRequest";
 import type { FusionCandidate, FusionOptions, FusionRef } from "@/lib/api/fusion";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Choosing Fusion: its place in the composer's model menu (beside the single models, with what it does in one sentence; without the plan it stays visible, says which plan it comes with, and leads to the plans), the dialog where the person sees and changes which models draft and which one writes the answer, and the quiet line over the composer that says how many model calls a question makes. */
 

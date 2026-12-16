@@ -3,7 +3,7 @@ import { blockJson, withoutBlock } from "./StoredBlock";
 import { readGrounding, readResearch, withoutStoredBlocks } from "./research/StoredBlocks";
 import { plainAnswer, readFusion, SUPPORT_PATTERN, withoutFusionBlock } from "./fusion/FusionFormat";
 import { artifactOfFence, checkArtifact, fenceNames } from "./artifacts/Fence";
-import { parseMarkdown, settleStreaming } from "@thry/ui/content/MarkdownParser";
+import { parseMarkdown, settleStreaming } from "@razzui/ui/content/MarkdownParser";
 /* The server's own reader, so the page and the server leave out the same block. */
 import { withoutBlocks } from "../../../backend/src/ai/stored-block";
 

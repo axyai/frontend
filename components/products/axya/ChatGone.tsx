@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@thry/ui/buttons/Button";
-import { StarButton } from "@thry/ui/buttons/ActionButtons";
-import { ErrorPage } from "@thry/ui/special/ErrorPage";
+import { Button } from "@razzui/ui/buttons/Button";
+import { StarButton } from "@razzui/ui/buttons/ActionButtons";
+import { ErrorPage } from "@razzui/ui/special/ErrorPage";
 import { EmptyState } from "@/components/feedback/EmptyState";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
 import { getChatRow } from "@/lib/api/chats";
 import { navigateAxya, setAxyaChatStarred, useAxyaSidebarState } from "@/lib/axya/SidebarState";
 import { starShown } from "@/lib/axya/StarShown";

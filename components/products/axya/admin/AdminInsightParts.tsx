@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Clamp } from "@thry/ui/foundations/Clamp";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
 import { Skeleton, emptyState } from "@/components/feedback/EmptyState";
-import { Avatar } from "@thry/ui/people/Avatar";
+import { Avatar } from "@razzui/ui/people/Avatar";
 import type { PersonRef } from "@/lib/api/admin-insights";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 import { useAdmin } from "@/components/products/axya/admin/AdminContext";
 
 /* The pieces the Billing and Operations pages share: a list of rows on the page ground divided by hairlines, its empty line, a person who links to their page, and the words for counts and durations. */

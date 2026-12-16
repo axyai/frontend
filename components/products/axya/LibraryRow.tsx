@@ -1,23 +1,23 @@
 "use client";
 
 import { type DragEvent, type KeyboardEvent } from "react";
-import { MoreHorizontal } from "@thry/ui/icons";
-import { StarButton } from "@thry/ui/buttons/ActionButtons";
-import { Button } from "@thry/ui/buttons/Button";
-import { MathText, plainMath } from "@thry/ui/content/Math";
-import { Badge } from "@thry/ui/feedback/Badge";
+import { MoreHorizontal } from "@razzui/ui/icons";
+import { StarButton } from "@razzui/ui/buttons/ActionButtons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { MathText, plainMath } from "@razzui/ui/content/Math";
+import { Badge } from "@razzui/ui/feedback/Badge";
 import { Skeleton } from "@/components/feedback/EmptyState";
-import { Loader } from "@thry/ui/feedback/Loader";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { LabelChips, type Label } from "@thry/ui/lists/Labels";
+import { Loader } from "@razzui/ui/feedback/Loader";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { LabelChips, type Label } from "@razzui/ui/lists/Labels";
 import { projectRow, projectRowSelected } from "@/components/lists/ResourceList";
-import { SelectMark } from "@thry/ui/lists/Selection";
-import { ContextMenu } from "@thry/ui/overlays/ContextMenu";
-import { Menu, type MenuSection } from "@thry/ui/overlays/Menu";
-import { StatusCycle } from "@thry/ui/inputs/StatusCycle";
+import { SelectMark } from "@razzui/ui/lists/Selection";
+import { ContextMenu } from "@razzui/ui/overlays/ContextMenu";
+import { Menu, type MenuSection } from "@razzui/ui/overlays/Menu";
+import { StatusCycle } from "@razzui/ui/inputs/StatusCycle";
 import type { LibraryItem, ReadStatus } from "@/lib/api/library";
 import { authorsShort, LIBRARY_DRAG_TYPE, placeLine, READ_STATES } from "@/lib/axya/Library";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* One saved paper in the library's list, drawn as a list row like every other list's: the star, the title with its mathematics typeset, the people, where it appeared, and a quiet line of what the person keeps about it (tags in their hues, the arXiv category, a PDF in a chat, an import still being matched), with the reading state and the row's menu at the end. The title is the row's one tab stop; the arrows walk the rows, and the star and the reading state are pointer shortcuts for what the row's menu (and its right-click menu) also does. While selecting, the row is the target and the star gives way to the check. A row can be dragged onto a folder or a tag in the sidebar. */
 

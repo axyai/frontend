@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, FilePlus, StickyNote, ZoomIn, ZoomOut } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { Message, MessageMarkdown, MessageText, Reasoning } from "@thry/ui/chat/Conversation";
-import { Clamp } from "@thry/ui/foundations/Clamp";
-import { EditableTitle } from "@thry/ui/inputs/EditableTitle";
-import { TabStrip } from "@thry/ui/navigation/Tabs";
+import { ChevronDown, ChevronLeft, ChevronRight, FilePlus, StickyNote, ZoomIn, ZoomOut } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { Message, MessageMarkdown, MessageText, Reasoning } from "@razzui/ui/chat/Conversation";
+import { Clamp } from "@razzui/ui/foundations/Clamp";
+import { EditableTitle } from "@razzui/ui/inputs/EditableTitle";
+import { TabStrip } from "@razzui/ui/navigation/Tabs";
 import { DiagramArtifact } from "@/components/products/axya/Artifacts";
 import { CommentCard } from "@/components/products/axya/CommentCard";
 import { ReplyArtifact } from "@/components/products/axya/ReplyArtifacts";
@@ -15,8 +15,8 @@ import { deskCard } from "@/components/products/axya/panels/PanelDesk";
 import { KindGlyph } from "@/components/products/axya/panels/PanelParts";
 import { SiteComposer } from "@/components/products/axya/site/SiteComposer";
 import { PaperSheet } from "@/components/products/axya/site/PaperSheet";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { cn } from "@thry/ui/lib/utils";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { cn } from "@razzui/ui/lib/utils";
 import { demoChatTitle, demoCitedPage, demoConversation, demoFollowUp, demoLeanFollowUp, demoPlanFollowUp, demoReader, demoReaderPage } from "@/data/axya-demo";
 
 /* Axya's chat page as the hero's window shows it: the app's own shell (components/products/axya/Shell.tsx) in the floating style everyone starts with, on the sample session, so its sidebar, search, header, and desk are the app's; the chat's title (the star, the bell, and the chat's menu do nothing in a picture, so they are left out); and the desk open on the PDF reader in the desk's card, playing a short research scene on a loop, in three versions taken in turn: the reader types a follow-up (in TeX, why the smallest gap is of order n^(-4/3); a Lean proof that the first n odd numbers sum to n squared; the plan of Bourgade's proof), sends it, Axya thinks, and the answer streams back with its mathematics typeset and what it needs beside the words (a graph and a citation; Lean 4 with its goals; the proof's plan as a diagram and its citations); then, where the answer cites, the pointer presses the citation and the reader opens the paper on the passage it rests on, marked. Every part is the product's own (the shell, the thread's messages, reasoning, Markdown with KaTeX and citation chips, the reply's artifacts, the paper, the comment) or drawn with its classes (the composer, without the research modes the app does not have), fed by the fixtures in data/axya-demo.ts; nothing calls an API. The paper tabs switch when pressed (the host passes presses through, see useWheelThrough.ts), and the thread and the reader scroll under the wheel; a paper the visitor chose stays in front. It runs only while it is on screen, and under Reduced and Off it is the scene's last frame, still. */

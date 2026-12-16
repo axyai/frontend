@@ -1,10 +1,10 @@
 "use client";
 
 import { useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type Ref } from "react";
-import { CodeEditor, type CodeDecoration, type CodeEditorHandle, type CodeLineMark } from "@thry/ui/content/CodeEditor";
-import type { EditorSelection } from "@thry/ui/content/CodeEditorCommands";
-import type { GhostSuggest } from "@thry/ui/content/GhostCompletion";
-import { cn } from "@thry/ui/lib/utils";
+import { CodeEditor, type CodeDecoration, type CodeEditorHandle, type CodeLineMark } from "@razzui/ui/content/CodeEditor";
+import type { EditorSelection } from "@razzui/ui/content/CodeEditorCommands";
+import type { GhostSuggest } from "@razzui/ui/content/GhostCompletion";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* TeXeR's LaTeX source: the kit's one code field (content/CodeEditor, language `latex`) hosted with TeXeR's own editor themes, typography, and keys, so the kit has one editor rather than two. CodeEditor brings the grouped undo history (Mod+Z, Mod+Shift+Z, Mod+Y, and the host's inserts, completions, replacements, reindents, and applied reviews each one step), read-only, bracket pairing, LaTeX-aware indentation (a level in after \begin, back at \end), Tab and Shift+Tab, Mod+/ commenting with %, line numbers, the diagnostics' underlines and gutter marks with F8 and Shift+F8, and collaborators' selections and pointers; its LaTeX colors are CodeTokenizer's scan (tokenizeLibraryLatex), drawn here in the ten editor themes' own colors. The host's keys run first: Mod+S saves and Mod+Enter compiles through it, and Shift+Space and a completion list take theirs before the editor does. Smart indentation off is this host's own Enter, a bare line break, because CodeEditor always indents; the reader's typography arrives as custom properties. */
 

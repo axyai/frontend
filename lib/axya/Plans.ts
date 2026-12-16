@@ -1,6 +1,6 @@
-import type { BillingPeriod, PricingPlan } from "@thry/ui/account/PricingPlans";
+import type { BillingPeriod, PricingPlan } from "@razzui/ui/account/PricingPlans";
 /* A relative path, so the test that checks this table against the server's (Plans.test.ts) loads it without the app's path alias. */
-import { keyedPricing, row } from "@thry/ui/lib/pricing";
+import { keyedPricing, row } from "@razzui/ui/lib/pricing";
 
 /* Axya's plans and feature rows, the only place a price or a limit comes from. The prices, limits, and features are the owner's own pricing table (Free, then the plans once named Student, Plus, and Professor, now Pro, Max, and Ultra), set out as a ladder: each paid card opens with "Everything in <the plan below>, plus" and lists only what it adds, and the comparison groups every row by what it measures. Enterprise has no list price and is arranged by hand. Verified students pay half of Pro, Max, or Ultra. Local data; nothing here charges. */
 

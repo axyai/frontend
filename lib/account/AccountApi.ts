@@ -4,7 +4,7 @@ import type { BillingDto, InvoiceDto } from "@/lib/dto/billing";
 import type { Page, Product } from "@/lib/dto/common";
 import type { Delivery, NotificationPageDto } from "@/lib/dto/notifications";
 import { apiRequest, send, withQuery, type ListOptions } from "@/lib/account/ApiClient";
-import { answeredWithError, reach } from "@thry/ui/lib/failure";
+import { answeredWithError, reach } from "@razzui/ui/lib/failure";
 
 /* The browser side of the shared account, for one of the five people (each product's Settings names its person: Thry and TeXeR Razz, Axya Chris, Eigennote Marc). Settings reads and writes the profile, notification delivery, Security, and Connections through these (components/products/ProductSettings.tsx); the shells' bells read their feeds (lib/notifications.ts); Axya's and TeXeR's billing reads and changes the subscription (components/products/BillingDialog.tsx); faces are lib/account/AccountFaces.ts; API keys are account/ApiKeysSection.tsx; sign-in's second factor is lib/account/SignIn.ts. */
 

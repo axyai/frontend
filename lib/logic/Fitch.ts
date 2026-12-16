@@ -1,5 +1,5 @@
 import { failed, type Read } from "../axya/artifacts/Json";
-import { formulaTex, parseFormula, type Formula } from "@thry/ui/lib/logic/Propositional";
+import { formulaTex, parseFormula, type Formula } from "@razzui/ui/lib/logic/Propositional";
 import { checkStep, ruleTex, type StepCheck, type StepPart } from "./Rules";
 
 /* A Fitch-style proof written as numbered lines: `3 | | p    assumption`, the bars giving the depth of the subproof, the formula, then (after two spaces or a tab) the justification, a rule and the lines it cites (`→E 1, 3`, `→I 3-5`). Each subproof must open with an assumption; a cited line must still be in reach (not inside a subproof that has closed), and a cited range must be a whole closed subproof; each step whose rule is propositional is checked to be an instance of it. No React. */

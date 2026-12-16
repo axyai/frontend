@@ -1,21 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeftRight } from "@thry/ui/icons";
-import { Button } from "@thry/ui/buttons/Button";
-import { ChipGroup } from "@thry/ui/inputs/ChipGroup";
-import { Field } from "@thry/ui/inputs/Field";
-import { Input } from "@thry/ui/inputs/Input";
-import { Select } from "@thry/ui/pickers/Select";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { ArrowLeftRight } from "@razzui/ui/icons";
+import { Button } from "@razzui/ui/buttons/Button";
+import { ChipGroup } from "@razzui/ui/inputs/ChipGroup";
+import { Field } from "@razzui/ui/inputs/Field";
+import { Input } from "@razzui/ui/inputs/Input";
+import { Select } from "@razzui/ui/pickers/Select";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import {
   convertUnits,
   formatUnitResult,
   unitCategories,
   type UnitCategoryId,
-} from "@thry/ui/lib/units";
+} from "@razzui/ui/lib/units";
 
-/* Port of Eigennote's panels/UnitConverter.tsx, the body of the Unit Converter drawer: the categories as a ChipGroup, a value with its source unit, a swap button, and the converted value with its target unit, each labeled through the kit's Field. A value that is not a number says so under the field rather than showing a dash. Conversion is the local table in @thry/ui/lib/units; nothing is sent anywhere. */
+/* Port of Eigennote's panels/UnitConverter.tsx, the body of the Unit Converter drawer: the categories as a ChipGroup, a value with its source unit, a swap button, and the converted value with its target unit, each labeled through the kit's Field. A value that is not a number says so under the field rather than showing a dash. Conversion is the local table in @razzui/ui/lib/units; nothing is sent anywhere. */
 export function UnitConverter() {
   const [categoryId, setCategoryId] = useState<UnitCategoryId>("length");
   const category =

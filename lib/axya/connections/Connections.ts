@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { finishConnection, readConnections, startConnection, type ConnectionsOverview, type Finished, type LinkedSource, type ProviderId } from "@/lib/api/connections";
-import { failureSentence } from "@thry/ui/lib/failure";
+import { failureSentence } from "@razzui/ui/lib/failure";
 
 /* A person's connected accounts (GET /connections), read once a session and shared by Settings, the composer's Add from control, and the project's Sources pane, and the round trip that connects one. Connecting opens the provider in a small window: the provider sends that window back to the site's own page (/connect/<provider>), which finishes with the server and tells this page over a BroadcastChannel, then closes. When the browser will not open a window, this tab goes instead and comes back to where it was. */
 

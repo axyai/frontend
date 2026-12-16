@@ -1,14 +1,14 @@
 "use client";
 
 import type { ComponentType, KeyboardEvent, ReactNode, Ref, SVGProps } from "react";
-import { ColorField, colorPickerPreview } from "@thry/ui/pickers/ColorPicker";
-import { ColorRow, ColorSelect, swatchProps, type ColorOption, colorSwatchSolid, colorSwatch } from "@thry/ui/pickers/ColorSelect";
-import { Select } from "@thry/ui/pickers/Select";
-import { Slider } from "@thry/ui/inputs/Slider";
-import { Switch } from "@thry/ui/inputs/Switch";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { ColorField, colorPickerPreview } from "@razzui/ui/pickers/ColorPicker";
+import { ColorRow, ColorSelect, swatchProps, type ColorOption, colorSwatchSolid, colorSwatch } from "@razzui/ui/pickers/ColorSelect";
+import { Select } from "@razzui/ui/pickers/Select";
+import { Slider } from "@razzui/ui/inputs/Slider";
+import { Switch } from "@razzui/ui/inputs/Switch";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { quickColorOptions, TRANSPARENT_FILL } from "@/lib/eigennote/ToolSettings";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* Port of Eigennote's toolbar/SettingControls.tsx on the kit's controls: the rows every tool's settings popover is built from, the compact pieces of the quick-settings row, and the toolbar's divider. */
 
@@ -90,7 +90,7 @@ export function SliderSetting({
 export function SelectSetting<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string }[]; onChange: (value: T) => void }) {
   return (
     <SettingRow label={label}>
-      <Select aria-label={label} value={value} onValueChange={(next) => onChange(next as T)} options={options} className="tool-panel-select h-8 w-[100px] [.tool-popover_&]:[&.control]:h-8 [.tool-popover_&]:[&.control]:min-h-8 [.tool-popover_&]:[&.control]:rounded-(--radius) [.tool-popover_&]:[&.control]:text-[12px]!" />
+      <Select aria-label={label} value={value} onValueChange={(next) => onChange(next as T)} options={options} className="tool-panel-select h-8 w-[100px] [.tool-popover_&]:[&.control]:h-8 [.tool-popover_&]:[&.control]:min-h-8 [.tool-popover_&]:[&.control]:rounded-(--radius) [.tool-popover_&]:[&.control]:text-[12px]! [.tool-popover_&_*]:text-[12px]" />
     </SettingRow>
   );
 }

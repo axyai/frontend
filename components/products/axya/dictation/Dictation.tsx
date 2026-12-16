@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
-import { LiveWaveform } from "@thry/ui/voice/LiveWaveform";
-import { VoiceButton, type VoiceButtonState } from "@thry/ui/voice/VoiceButton";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
+import { LiveWaveform } from "@razzui/ui/voice/LiveWaveform";
+import { VoiceButton, type VoiceButtonState } from "@razzui/ui/voice/VoiceButton";
 import { DICTATION_LIMIT_MS, dictationClock, type DictationPhase } from "@/lib/axya/dictation/machine";
 import type { Dictation } from "@/components/products/axya/dictation/useDictation";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The composer's two pieces of dictation. The button sits among the tools and is the only control: the microphone at rest, a spinner while the browser asks for the microphone or the clip is transcribed, a red dot while recording. The meter takes the empty stretch of the toolbar between the tools and the model: while recording it draws what the microphone hears and counts the time, and is an empty spacer otherwise, so the composer keeps its size and nothing beside it moves. Where that stretch is too narrow to draw in (a phone), the button's ring swells with the voice instead: the level is shown once, by one of the two. */
 

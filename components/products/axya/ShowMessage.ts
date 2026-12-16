@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type Dispatch, type SetStateAction } from "react";
-import type { MessageScrollerCommands } from "@thry/ui/chat/MessageScroller";
-import { toast } from "@thry/ui/feedback/Toast";
+import type { MessageScrollerCommands } from "@razzui/ui/chat/MessageScroller";
+import { toast } from "@razzui/ui/feedback/Toast";
 import type { ChatMessage } from "@/components/products/axya/ChatPanel";
 import { nodeOfRow } from "@/lib/axya/live/ThreadFeed";
 import { reveal } from "@/lib/axya/MessageJump";

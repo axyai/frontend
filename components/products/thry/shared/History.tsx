@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CircleHelp } from "@thry/ui/icons";
-import { CodeDiff } from "@thry/ui/content/CodeDiff";
-import { AnimatedIcon } from "@thry/ui/buttons/AnimatedIcon";
-import { Avatar } from "@thry/ui/people/Avatar";
-import { Modal } from "@thry/ui/overlays/Modal";
-import { RelativeTime } from "@thry/ui/data-display/RelativeTime";
-import { ScrollFade } from "@thry/ui/foundations/ScrollFade";
-import { Tooltip } from "@thry/ui/overlays/Tooltip";
+import { CircleHelp } from "@razzui/ui/icons";
+import { CodeDiff } from "@razzui/ui/content/CodeDiff";
+import { AnimatedIcon } from "@razzui/ui/buttons/AnimatedIcon";
+import { Avatar } from "@razzui/ui/people/Avatar";
+import { Modal } from "@razzui/ui/overlays/Modal";
+import { RelativeTime } from "@razzui/ui/data-display/RelativeTime";
+import { ScrollFade } from "@razzui/ui/foundations/ScrollFade";
+import { Tooltip } from "@razzui/ui/overlays/Tooltip";
 import { SEED_NOW } from "@/lib/sample/people";
-import { cn } from "@thry/ui/lib/utils";
+import { cn } from "@razzui/ui/lib/utils";
 
 /* The history timeline's rail, an item, its dot (current, first), and a commit's hash chip, which Axya's version history and the frontmatter's history draw too. */
 export const timelineItem = "group/timeline-item";

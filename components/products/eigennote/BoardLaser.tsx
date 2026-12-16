@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type CSSProperties } from "react";
-import { useAppearance } from "@thry/ui/theme/ThemeProvider";
+import { useAppearance } from "@razzui/ui/theme/ThemeProvider";
 import { useToolSettings } from "@/lib/eigennote/ToolSettings";
 
 /* The laser pointer, after Notewise's pointer tool: three modes, a color, a dot size, and a fade-out delay for the two that leave a mark. Dot is a glowing dot that follows the pointer, hovering or pressed. Line draws a trail behind the pressed pointer whose tail fades the Line fade-out delay after each part was drawn, so the length of the trail is how far the pointer travels in that time. Delay draws a stroke that holds for as long as the pointer is down and, once it lifts, for the Delay fade-out delay, and then fades over half a second. It is an overlay, never an object: nothing is stored, selected, or undone. Positions are page units, so the dot keeps its place on the paper at any zoom. Under Reduced and Off the fades are cut: a mark is whole until it expires and then gone. The color arrives as --board-ink; the glow is in globals.css. */
